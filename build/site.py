@@ -1446,6 +1446,10 @@ National Center for Education Statistics publishes as the F-33 file, and the Cen
 <p>Each rate is the number of students in a category divided by the number in the group, times 100. The group for each measure is listed in the
 <a href="#dictionary">data dictionary</a>. Discipline rates count students, not incidents, and add students who received one suspension to those who received more than one.
 Spending per student is current spending divided by fall enrollment from the finance survey. Federal IDEA money per student is federal IDEA revenue the district received through the state, divided by its IDEA count.</p>
+<p><strong>Advanced courses and gifted programs</strong> use the 2023–24 civil rights data. For each program (Advanced Placement courses, gifted and talented programs,
+dual enrollment, and calculus), the counts are added up over the district's schools that offer the program. The page shows how many of every 100 students in the program have IEPs,
+beside how many of every 100 students at those same schools have IEPs. Comparing within the same schools keeps elementary schools, which offer no AP courses, out of the comparison.
+A figure is not shown when fewer than 10 students took part in the program.</p>
 <p>The map sorts districts into five shades from light to dark. Each shade holds about the same number of districts. When many districts report zero, zero has its own shade.
 Shades show more or less of something. They do not mean better or worse.</p></section>
 
