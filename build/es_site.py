@@ -310,6 +310,7 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
      pic=chart_es("settings", "Tiempo en una clase de educación general, estudiantes con IEP en edad escolar"), src="ambientes educativos de IDEA Parte B por distrito, 2024–25")}
 {sec("Al terminar la escuela", "s-leave", "<p>Estudiantes con IEP de 14 a 21 años que salieron de la escuela en 2023–24.</p>", ["grad_regular", "dropout"], ("leaving",),
      pic=chart_es("exit", "Cómo salieron de la escuela los estudiantes con IEP, 2023–24"), src="salidas de IDEA Parte B por distrito, 2023–24")}
+{__import__('access_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
 {sec("Disciplina y seguridad", "s-disc", "<p>Año escolar 2023–24.</p>", ["oos_idea", "oos_nodis", "oos_504", "expulsion_idea", "restraint_physical_idea", "restraint_mechanical_idea", "seclusion_idea", "referral_idea", "arrest_idea"],
      ("discipline", "504"), extra=ot("d", "Suspensión fuera de la escuela, estudiantes con IEP, por cada 100",
      "Aproximadamente {va} de cada 100 estudiantes con IEP recibieron una suspensión fuera de la escuela en {a}, comparado con aproximadamente {vb} en {b}.", sy),
