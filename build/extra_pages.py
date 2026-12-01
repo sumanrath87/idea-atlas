@@ -423,6 +423,10 @@ los planes de la Sección 504, los fondos y la pobreza infantil. No clasifica ni
 <section aria-labelledby="measures"><h2 id="measures">Cómo se calcula cada medida</h2>
 <p>Cada tasa es el número de estudiantes de una categoría dividido entre el número de estudiantes del grupo, multiplicado por 100. Las tasas de disciplina cuentan estudiantes, no incidentes.
 El gasto por estudiante es el gasto corriente dividido entre la inscripción de otoño. Los fondos federales de IDEA por estudiante son los ingresos federales de IDEA que el distrito recibió a través del estado, divididos entre su conteo de IDEA.</p>
+<p><strong>Los cursos avanzados y los programas para dotados</strong> usan los datos de derechos civiles de 2023–24. Para cada programa (cursos de Colocación Avanzada, programas para estudiantes dotados y talentosos,
+inscripción dual y cálculo), los conteos se suman en las escuelas del distrito que ofrecen el programa. La página muestra cuántos de cada 100 estudiantes del programa tienen un IEP,
+junto a cuántos de cada 100 estudiantes de esas mismas escuelas tienen un IEP. Comparar dentro de las mismas escuelas deja fuera a las escuelas primarias, que no ofrecen cursos AP.
+No se muestra una cifra cuando menos de 10 estudiantes participaron en el programa.</p>
 <p>El mapa agrupa los distritos en cinco tonos, de claro a oscuro, cada uno con más o menos el mismo número de distritos. Los tonos muestran más o menos de algo; no significan mejor o peor.</p></section>
 
 <section aria-labelledby="det"><h2 id="det">Calificaciones estatales</h2>
