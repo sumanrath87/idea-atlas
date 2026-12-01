@@ -999,3 +999,5 @@ ul.hbars.acc li + li:not(.acc-ctx) { margin-top: .55rem; }
 .sup-sec h3 { margin: 1.5em 0 .45em; }
 figure.sup-chart { margin-top: .4rem; }
 figure.sup-chart ul.hbars + ul.hbars { margin-top: .55rem; }
+/* Long web addresses (for example in "Cite this page") wrap instead of widening the page on phones */
+main p, main li, main dd { overflow-wrap: break-word; }

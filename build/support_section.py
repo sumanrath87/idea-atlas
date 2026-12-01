@@ -10,6 +10,7 @@ A figure is not shown when fewer than 10 students are in the group.
 from __future__ import annotations
 
 import html
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -154,7 +155,8 @@ def _bars(rows: list[tuple[str, float, bool]], fmt=_f) -> str:
 def _part(h3: str, lines: list[str], unit: str, rows: list) -> str:
     if not lines:
         return ""
-    bars = _bars(rows)
+    # a chart of nothing but zeros says nothing the sentences have not already said
+    bars = _bars(rows) if any(r[1] for r in rows) else ""
     fig = (f'<figure class="chart sup-chart" aria-hidden="true"><figcaption>{E(unit)}</figcaption>'
            f'<div class="chart-body">{bars}</div></figure>') if bars else ""
     return f'<h3>{E(h3)}</h3><ul class="plain">{"".join(f"<li>{x}</li>" for x in lines)}</ul>{fig}'
@@ -397,6 +399,9 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
                f'<a href="{base}methods/#sources">About the sources</a></p>')
     fb = (f'<a href="{base}#words-h">Qué significan estas palabras</a>' if es else f'<a href="{base}methods/#words">What these words mean</a>')
     terms = f'<div class="explainers" data-terms="harassment support_staff algebra8 retention"><p class="terms-fallback">{fb}</p></div>'
+    # "no X, compared with 0.0 of every 100 Y" reads better as "no X, and the same is true of Y"
+    body = re.sub(r", compared with 0\.0 (?:for|of) every [\d,]+ (students without [a-zA-Z ]+)\.", r", and the same is true of \1.", body)
+    body = re.sub(r", frente a 0\.0 (?:por|de) cada [\d,]+ (estudiantes sin [a-zA-Záéíóúñ ]+)\.", r", y lo mismo ocurre con los \1.", body)
     return f'<section aria-labelledby="{sid}" class="sup-sec"><h2 id="{sid}">{E(h2)}</h2>{intro}{body}{terms}{note}{src}</section>'
 
 
