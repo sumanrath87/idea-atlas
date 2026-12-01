@@ -317,6 +317,8 @@ def district_es(r, cd: dict, st_med, *, BASE, page, fmt, STATUS, pd, VERSION, AT
     fy = lambda y: f"{y - 1}–{str(y)[-2:]}"
 
     def sec(title, sid, intro, ks, terms, pic="", extra="", src=""):
+        if ks and ks[0] in ("id_rate", "env_80plus", "grad_regular", "oos_idea", "child_poverty"):
+            intro = intro + __import__("meaning").section_card(ks[0], r, state, True)
         return f"""
 <section aria-labelledby="{sid}">
   <h2 id="{sid}">{E(title)}</h2>

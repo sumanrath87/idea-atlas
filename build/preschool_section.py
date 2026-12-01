@@ -18,6 +18,7 @@ E = html.escape
 OK = ("ok", "ok_minimum")
 _DATA: dict[str, dict] = {}
 _STATE_MED: dict[str, dict] = {}
+_STATE_VALS: dict[str, dict] = {}   # every full figure in the state, for "higher than about 8 in 10 districts"
 _KEYS = ["reg", "regoth", "sep", "home", "spl", "dd", "speech", "autism"]
 # chart rows: key, English label, Spanish label
 _BARS = [("reg", "Regular program", "Programa regular"), ("sep", "Separate class or school", "Clase o escuela separada"),
@@ -41,6 +42,7 @@ def load(states: dict[str, str] | None = None) -> None:
         for k in _KEYS:   # "at least" figures are left out of the typical district
             ok = a[(a[k + "_status"] == "ok") & a[k + "_share"].notna()]
             for st, g in ok.groupby("st"):
+                _STATE_VALS.setdefault(st, {})[k] = [float(x) for x in g[k + "_share"]]
                 if len(g) >= 5:
                     _STATE_MED.setdefault(st, {})[k] = round(float(g[k + "_share"].median()), 1)
 
@@ -78,6 +80,16 @@ def _med_txt(state: str, k: str, st_name: str, es: bool) -> str:
             else f" In the typical district in {E(st_name)}: about <span class=\"med\">{_f(m)}</span>.")
 
 
+from plain_words import ev, versus   # noqa: E402
+
+
+def _vs(d: dict, state: str, k: str, st_name: str, es: bool) -> str:
+    """The standard comparison sentence, only for a full figure (an "at least" figure cannot be ranked)."""
+    if str(d.get(k + "_status")) != "ok":
+        return ""
+    return versus(float(d[k + "_share"]), _STATE_MED.get(state, {}).get(k), st_name, es)
+
+
 def _compare(v: float, m: float, es: bool) -> str:
     """more / fewer / about the same, in plain words, from the gap in children per 100."""
     if abs(v - m) < 5:
@@ -106,20 +118,21 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
                  "Of every 100 preschoolers with IEPs, <span class=\"fig\">none</span> attend a regular early childhood program for at least 10 hours a week "
                  "and get most of their services there.")
         else:
-            s = (f"De cada 100 niños de preescolar con IEP, {_fig(d, 'reg', es)} van a un programa regular de educación infantil al menos 10 horas a la semana "
-                 f"y reciben allí la mayor parte de sus servicios." if es else
-                 f"Of every 100 preschoolers with IEPs, {_fig(d, 'reg', es)} attend a regular early childhood program for at least 10 hours a week "
-                 f"and get most of their services there.")
-        lines.append(s + _med_txt(state, "reg", st_name, es))
+            v = float(d["reg_share"])
+            s = cap(f"{_fig(d, 'reg', es)} de cada 100 niños de preescolar con IEP van a un programa regular de educación infantil al menos 10 horas a la semana "
+                    f"y reciben allí la mayor parte de sus servicios{ev(v, es)}." if es else
+                    f"{_fig(d, 'reg', es)} of every 100 preschoolers with IEPs attend a regular early childhood program for at least 10 hours a week "
+                    f"and get most of their services there{ev(v, es)}.")
+        lines.append(s + _vs(d, state, "reg", st_name, es))
     if _ok(d, "regoth") and not z("regoth"):
         lines.append(cap(f"{_fig(d, 'regoth', es)} más van a un programa regular, pero menos de 10 horas a la semana o reciben la mayor parte de sus servicios en otro lugar." if es else
                          f"{_fig(d, 'regoth', es)} more attend a regular program, but for fewer than 10 hours a week or with most of their services somewhere else."))
     if _ok(d, "sep"):
         s = (("<span class=\"fig\">Ninguno</span> está en una clase de educación especial separada, una escuela separada ni un centro residencial." if es else
               "<span class=\"fig\">None</span> are in a separate special education class, a separate school, or a residential facility.") if z("sep") else
-             cap(f"{_fig(d, 'sep', es)} están en una clase de educación especial separada, una escuela separada o un centro residencial." if es else
-                 f"{_fig(d, 'sep', es)} are in a separate special education class, a separate school, or a residential facility."))
-        lines.append(s + _med_txt(state, "sep", st_name, es))
+             cap(f"{_fig(d, 'sep', es)} están en una clase de educación especial separada, una escuela separada o un centro residencial{ev(float(d['sep_share']), es)}." if es else
+                 f"{_fig(d, 'sep', es)} are in a separate special education class, a separate school, or a residential facility{ev(float(d['sep_share']), es)}."))
+        lines.append(s + _vs(d, state, "sep", st_name, es))
     where = {"home": ("en el hogar", "at home"), "spl": ("en el lugar de un proveedor de servicios, como el consultorio de un terapeuta",
                                                        "at a service provider's location, such as a therapist's office")}
     some = [k for k in ("home", "spl") if _ok(d, k) and not z(k)]
@@ -160,9 +173,10 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         joined = items[0] if len(items) == 1 else (", ".join(items[:-1]) + (" y " if es or len(items) == 2 else ", and ") + items[-1])
         lines.append((f"Por categoría federal, de cada 100 niños de preescolar con IEP: {joined}." if es
                       else f"By federal category, of every 100 preschoolers with IEPs: {joined}."))
+    least = ""
     if any(str(d.get(k + "_status")) == "ok_minimum" for k in _KEYS):
-        lines.append("«Al menos» quiere decir que parte de la cifra fue retenida para proteger la privacidad, así que el número real es igual o mayor." if es
-                     else "“At least” means part of the figure was withheld to protect privacy, so the true number is the same or higher.")
+        least = ('<p class="hint">«Al menos» quiere decir que parte de la cifra fue retenida para proteger la privacidad, así que el número real es igual o mayor.</p>' if es
+                 else '<p class="hint">“At least” means part of the figure was withheld to protect privacy, so the true number is the same or higher.</p>')
     bars = []
     vals = [float(d[k + "_share"]) for k, *_ in _BARS if _ok(d, k)] + [_STATE_MED.get(state, {}).get(k) or 0 for k, *_ in _BARS]
     mx = max(max(vals) * 1.1, 5.0)   # one scale for every bar
@@ -200,10 +214,22 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         note = ("<p class=\"note\">What these figures cannot show: they come from a count taken once a year. They show where each child gets most of their services, "
                 "not how many hours of services a child gets, how good a program is, or whether a setting is right for one child. "
                 "The IEP team decides each child's services and setting.</p>")
+    card = _card(d, state, st_name, es)
     fig = (f'<figure class="chart" aria-hidden="true"><figcaption>{E(cap)}</figcaption><div class="chart-body">'
            f'<ul class="hbars acc">{"".join(bars)}</ul></div></figure>') if bars else ""
-    return (f'<section aria-labelledby="{sid}" class="pre-sec"><h2 id="{sid}">{E(h2)}</h2>{intro}<ul class="plain">{"".join(f"<li>{x}</li>" for x in lines)}</ul>'
+    return (f'<section aria-labelledby="{sid}" class="pre-sec"><h2 id="{sid}">{E(h2)}</h2>{intro}{card}<ul class="plain">{"".join(f"<li>{x}</li>" for x in lines)}</ul>{least}'
             f'{fig}{_explainers(es, base)}{note}{src}</section>')
+
+
+def _card(d: dict, state: str, st_name: str, es: bool) -> str:
+    """Making sense of this: the meaning engine's paragraph about where preschoolers with IEPs learn."""
+    import meaning
+    if not _ok(d, "reg"):
+        return ""
+    f = meaning.Facts(v=float(d["reg_share"]), group=("preschoolers with IEPs", "niños de preescolar con IEP"), st_name=st_name,
+                      state_vals=_STATE_VALS.get(state, {}).get("reg", []), n=int(d["ec_total"]),
+                      minimum=str(d["reg_status"]) != "ok", leaid=str(d["leaid"]))
+    return meaning.card("pre_reg", f, es)
 
 
 # Glossary keys (TERMS in measures.py, TERMS_ES in es_site.py) explained under the figures.

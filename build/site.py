@@ -232,6 +232,9 @@ def figs(text: str) -> str:
     return re.sub(r"\((\$?[\d,]+(?:\.\d)?)\)", r'<span class="med">(\1)</span>', h)
 
 
+MEANING_LEAD = ("id_rate", "env_80plus", "grad_regular", "oos_idea", "child_poverty")   # sections whose lead measure gets a "Making sense" card
+
+
 def everyday(v: float) -> str:
     """A rate per 100 in words a family can picture: 'about 1 in 5', 'about half', 'nearly all'."""
     if v is None or pd.isna(v) or v <= 0:
@@ -514,6 +517,12 @@ def main() -> int:
     access_section.load(dict(zip(d.leaid, d.state)))
     __import__("schools_section").load(dict(zip(d.leaid, d.state)), nice_name)
     __import__("preschool_section").load(dict(zip(d.leaid, d.state)))
+    __import__("meaning").NAMES.update(dict(zip(d.leaid, d.display)))
+    _mg = __import__("meaning")
+    for _k in ("id_rate", "env_80plus", "grad_regular", "oos_idea", "child_poverty"):
+        if _k in d.columns:
+            _ok = d[d[_k + "_status"].astype(str).isin(["ok", "0"]) & d[_k].notna()]
+            _mg.STATE_VALS[_k] = {st: [float(x) for x in g[_k]] for st, g in _ok.groupby("state")}
     import seo_pages
     print(f"District pages with fewer than {seo_pages.MIN_FIGURES} figures: {seo_pages.mark_thin(d, [m[0] for m in MEASURES], STATUS):,}")
     __import__("support_section").load(dict(zip(d.leaid, d.state)))
@@ -1337,6 +1346,8 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
         return chart("range", f"Where this district sits among {st_name} districts", ",".join(ks))
 
     def sec(title, intro, ks, src, sid, unit_note, extra, terms, more="", pic=None, pic2="", trend=("", "")):
+        if ks and ks[0] in MEANING_LEAD:
+            intro = intro + __import__("meaning").section_card(ks[0], r, st_name, False)
         return section(title, intro, rows(ks), src, sid, unit_note, extra, plain=plain_lines(r, ks, st_med), terms=terms, more=trend[1] + more,
                        pic=rng(ks) if pic is None else pic, pic2=pic2, trend=trend[0], keys=ks)
 

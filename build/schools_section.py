@@ -29,6 +29,7 @@ MIN_N = 10
 _SCH: dict[str, list] = {}
 _EL: dict[str, dict] = {}
 _EL_MED: dict[str, float] = {}
+_EL_VALS: dict[str, list] = {}
 _NICE = [lambda s: s]
 _DL = [""]   # file name of the full school list on the download page, once written
 
@@ -51,6 +52,7 @@ def load(states: dict[str, str] | None = None, nice=None) -> None:
             a["st"] = a.leaid.map(states)
             ok = a[a.el_status.isin(["ok", "ok_partial"]) & a.el_iep_share.notna()]
             for st, g in ok.groupby("st"):
+                _EL_VALS[st] = [float(x) for x in g.el_iep_share]
                 if len(g) >= 5:
                     _EL_MED[st] = round(float(g.el_iep_share.median()), 1)
 
@@ -106,12 +108,6 @@ def section(leaid: str, lang: str, name: str, base: str) -> str:
     n, shown = len(rows), rows[:MAX_ROWS]
     root = base[:-3] if base.endswith("es/") else base
     nm = E(name)
-    body = []
-    for sname, gr, enr, iep, oos, rp in shown:
-        g = _grades(gr, es)
-        g = f'<span class="sg">{E(g)}</span>' if g else ""
-        body.append(f'<tr><th scope="row">{E(_NICE[0](sname))}{g}</th><td>{_cnt(enr, es)}</td><td>{_rate(iep, enr, es)}</td>'
-                    f'<td>{_rate(oos, iep, es)}</td><td>{_cnt(rp, es)}</td></tr>')
     more = n - len(shown)
     if es:
         h2 = "Escuelas de este distrito"
@@ -153,9 +149,26 @@ def section(leaid: str, lang: str, name: str, base: str) -> str:
                 "If you have questions about your child’s school, you can ask the school for its figures or talk with the IEP team.</p>")
         src = (f'<p class="source">Source: Civil Rights Data Collection, 2023–24, school-level files. '
                f'<a href="{base}methods/#sources">About the sources</a></p>')
+    body = []
+    short = (["Estudiantes", "Con IEP, por cada 100", "Suspendidos, por cada 100 con IEP", "Sujetados físicamente"] if es
+             else ["Students", "With IEPs, per 100", "Suspended, per 100 with IEPs", "Physically restrained"])
+    for sname, gr, enr, iep, oos, rp in shown:
+        g = _grades(gr, es)
+        g = f'<span class="sg">{E(g)}</span>' if g else ""
+        vals = [_cnt(enr, es), _rate(iep, enr, es), _rate(oos, iep, es), _cnt(rp, es)]
+        tds = "".join(f'<td data-label="{E(short[i])}">{v}</td>' for i, v in enumerate(vals))
+        body.append(f'<tr><th scope="row">{E(_NICE[0](sname))}{g}</th>{tds}</tr>')
     th = "".join(f'<th scope="col">{E(h)}</th>' for h in head)
     table = (f'<div class="table-wrap" role="region" tabindex="0" aria-labelledby="sch-cap"><table class="profile sch">'
              f'<caption id="sch-cap">{E(cap)}</caption><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
+    import meaning
+    mrows = []
+    for sname, gr, enr, iep, oos, rp in rows:
+        e_, i_, o_, r_ = _num(enr), _num(iep), _num(oos), _num(rp)
+        share = 100 * i_ / e_ if (e_ and i_ is not None and e_ >= MIN_N) else None
+        osh = 100 * o_ / i_ if (i_ and o_ is not None and i_ >= MIN_N) else None
+        mrows.append((_NICE[0](sname), e_ or 0, share, osh, r_))
+    lead += meaning.schools_card(mrows, es, leaid)
     det = f'<details class="full sch-d"><summary>{E(summ)}</summary><p class="hint">{E(hint)}</p>{table}</details>'
     return f'<section aria-labelledby="s-sch" class="sch-sec"><h2 id="s-sch">{h2}</h2>{lead}{det}{note}{src}</section>'
 
@@ -181,20 +194,22 @@ def el_section(leaid: str, lang: str, state: str, st_name: str, base: str) -> st
     tw = _times(a, b, es) if (b and d["iep_el"] >= 5 and d["el"] >= MIN_N) else None
     ep = d["elprog_share"]
     S = E(st_name)
+    from plain_words import ev, versus
     if es:
         s1 = (f"<span class=\"fig\">Ninguno</span> de los estudiantes con IEP aprende inglés." if not d["iep_el"] else
-              f"De cada 100 estudiantes con IEP, alrededor de <span class=\"fig\">{_f(a)}</span> están aprendiendo inglés.")
-        if b is not None:
-            s1 += f" Entre todos los estudiantes del distrito, {_f(b)} de cada 100 están aprendiendo inglés."
-        if tw:
-            s1 += f" Es decir, los estudiantes que aprenden inglés tienen un IEP {tw} los estudiantes en general."
-        elif 0 < d["iep_el"] < 5:
-            s1 += " Con tan pocos casos, uno más o uno menos cambiaría mucho esta cifra."
+              f"Alrededor de <span class=\"fig\">{_f(a)}</span> de cada 100 estudiantes con IEP están aprendiendo inglés{ev(a, True)}.")
+        s1 += versus(a, med, st_name, True)
         lines = [s1]
-        if med is not None:
-            lines.append(f"En el distrito típico de {S}, alrededor de <span class=\"med\">{_f(med)}</span> de cada 100 estudiantes con IEP están aprendiendo inglés.")
+        if b is not None:
+            s2 = f"Entre todos los estudiantes del distrito, alrededor de <span class=\"fig\">{_f(b)}</span> de cada 100 están aprendiendo inglés{ev(b, True)}."
+            if tw:
+                s2 += f" Es decir, los estudiantes que aprenden inglés tienen un IEP {tw} los estudiantes en general."
+            elif 0 < d["iep_el"] < 5:
+                s2 += " Con tan pocos casos, uno más o uno menos cambiaría mucho esta cifra."
+            lines.append(s2)
         if not pd.isna(ep):
-            lines.append(f"De los estudiantes con IEP que aprenden inglés, {_f(float(ep))} de cada 100 estaban inscritos en un programa para aprender inglés.")
+            lines.append(f"De los estudiantes con IEP que aprenden inglés, alrededor de <span class=\"fig\">{_f(float(ep))}</span> de cada 100 "
+                         f"estaban inscritos en un programa para aprender inglés{ev(float(ep), True)}.")
         h2 = "Estudiantes con IEP que aprenden inglés"
         intro = ("<p>Año escolar 2023–24. Un estudiante que está aprendiendo inglés también puede tener una discapacidad, y tiene derecho a recibir ayuda con el inglés "
                  "y educación especial al mismo tiempo.</p>")
@@ -206,18 +221,19 @@ def el_section(leaid: str, lang: str, state: str, st_name: str, base: str) -> st
         partial = " Algunas escuelas no informaron, así que la cifra del distrito puede estar incompleta."
     else:
         s1 = (f"<span class=\"fig\">None</span> of the students with IEPs are English learners." if not d["iep_el"] else
-              f"Of every 100 students with IEPs, about <span class=\"fig\">{_f(a)}</span> are English learners.")
-        if b is not None:
-            s1 += f" Among all students in the district, {_f(b)} of every 100 are English learners."
-        if tw:
-            s1 += f" In other words, English learners have IEPs {tw} students overall."
-        elif 0 < d["iep_el"] < 5:
-            s1 += " With so few cases, one more or one fewer would change this figure a lot."
+              f"About <span class=\"fig\">{_f(a)}</span> of every 100 students with IEPs are English learners{ev(a, False)}.")
+        s1 += versus(a, med, st_name, False)
         lines = [s1]
-        if med is not None:
-            lines.append(f"In the typical district in {S}, about <span class=\"med\">{_f(med)}</span> of every 100 students with IEPs are English learners.")
+        if b is not None:
+            s2 = f"Among all students in the district, about <span class=\"fig\">{_f(b)}</span> of every 100 are English learners{ev(b, False)}."
+            if tw:
+                s2 += f" In other words, English learners have IEPs {tw} students overall."
+            elif 0 < d["iep_el"] < 5:
+                s2 += " With so few cases, one more or one fewer would change this figure a lot."
+            lines.append(s2)
         if not pd.isna(ep):
-            lines.append(f"Of the English learners with IEPs, {_f(float(ep))} of every 100 were enrolled in a program to learn English.")
+            lines.append(f"Of the English learners with IEPs, about <span class=\"fig\">{_f(float(ep))}</span> of every 100 "
+                         f"were enrolled in a program to learn English{ev(float(ep), False)}.")
         h2 = "English learners with IEPs"
         intro = ("<p>School year 2023–24. A student who is still learning English can also have a disability, and has a right to help with English "
                  "and to special education at the same time.</p>")
@@ -230,7 +246,36 @@ def el_section(leaid: str, lang: str, state: str, st_name: str, base: str) -> st
     if str(d.get("el_status")) == "ok_partial":
         lines[0] += partial
     lis = "".join(f"<li>{x}</li>" for x in lines)
-    return f'<section aria-labelledby="s-el" class="sup-sec el-sec"><h2 id="s-el">{h2}</h2>{intro}<ul class="plain">{lis}</ul>{note}{src}</section>'
+    # Making sense of this: the meaning engine, with the comparison to all students as its own sentence
+    import meaning
+    side = ""
+    if b is not None and d["iep_el"] >= 5 and d["el"] >= MIN_N and b > 0:
+        r = a / b
+        if es:
+            side = ("Entre todos los estudiantes del distrito, la proporción que aprende inglés es casi la misma, así que tener un IEP no es ni más ni menos común entre ellos." if 0.8 <= r <= 1.25 else
+                    "Entre todos los estudiantes del distrito, la proporción que aprende inglés es mayor, así que los estudiantes que aprenden inglés tienen un IEP con menos frecuencia que los demás." if r < 0.8 else
+                    "Entre todos los estudiantes del distrito, la proporción que aprende inglés es menor, así que los estudiantes que aprenden inglés tienen un IEP con más frecuencia que los demás.")
+        else:
+            side = ("Among all students the English learner share is about the same, so having an IEP is no more or less common among English learners." if 0.8 <= r <= 1.25 else
+                    "Among all students the English learner share is larger, so English learners have IEPs less often than other students." if r < 0.8 else
+                    "Among all students the English learner share is smaller, so English learners have IEPs more often than other students.")
+    card = meaning.card("el_iep", meaning.Facts(v=a, group=("students with IEPs", "estudiantes con IEP"), st_name=st_name,
+                                                state_vals=_EL_VALS.get(state, []), side=side, leaid=leaid), es) if d["iep_el"] else ""
+    bars = []
+    rowsb = [((("Estudiantes con IEP" if es else "Students with IEPs"), a, False)),
+             ((("Todos los estudiantes" if es else "All students"), b, True)),
+             (((f"Típico en {st_name}, estudiantes con IEP") if es else f"Typical in {st_name}, students with IEPs"), med, True)]
+    rowsb = [x for x in rowsb if x[1] is not None]
+    if len(rowsb) > 1 and d["iep_el"]:
+        mx = max(max(x[1] for x in rowsb) * 1.1, 5.0)
+        for lab, v, ctx in rowsb:
+            bars.append(f'<li{" class=\"acc-ctx\"" if ctx else ""}><span class="hl">{E(lab)}</span><span class="ht"><span style="width:{100 * v / mx:.1f}%"></span></span>'
+                        f'<span class="hv">{_f(v)}</span></li>')
+    cap = ("Estudiantes que aprenden inglés por cada 100, 2023–24" if es else "English learners per 100 students, 2023–24")
+    fig = (f'<figure class="chart" aria-hidden="true"><figcaption>{E(cap)}</figcaption><div class="chart-body">'
+           f'<ul class="hbars acc">{"".join(bars)}</ul></div></figure>') if bars else ""
+    return (f'<section aria-labelledby="s-el" class="sup-sec el-sec"><h2 id="s-el">{h2}</h2>{intro}{card}<ul class="plain">{lis}</ul>'
+            f'{fig}{note}{src}</section>')
 
 
 def el_faq(leaid: str, lang: str, name: str) -> tuple[str, str] | None:
