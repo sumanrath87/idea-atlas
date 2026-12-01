@@ -65,6 +65,34 @@ TERMS_ES = {
                "necesita intervención o necesita intervención sustancial. La calificación es sobre el estado, no sobre un distrito en particular."),
     "years": ("¿Por qué los años escolares son distintos?",
               "Cada fuente federal se publica en su propio calendario, por eso el año más reciente no es igual para todas. Cada cifra indica su propio año."),
+    "ap": ("¿Qué son los cursos de Colocación Avanzada (AP)?",
+           "Los cursos AP son clases de nivel universitario que se dan en la escuela secundaria, con programas que fija el College Board. Al final del curso, los estudiantes pueden presentar un examen AP; "
+           "según la calificación y la universidad, pueden recibir créditos universitarios. Los estudiantes con IEP pueden tomar cursos AP, y el equipo del IEP puede planear apoyos para esos cursos; las adaptaciones para el examen AP se piden al College Board."),
+    "gifted": ("¿Qué es un programa para estudiantes dotados y talentosos?",
+               "Un programa para estudiantes que la escuela identifica con gran capacidad o potencial en una o más áreas, como lectura, matemáticas o artes. "
+               "Cada estado o distrito decide quién califica y qué ofrece el programa; la ley federal no exige que exista. Un estudiante puede ser dotado y tener una discapacidad al mismo tiempo "
+               "(a veces se le llama doblemente excepcional)."),
+    "dual_enroll": ("¿Qué es la inscripción dual?",
+                    "La inscripción dual permite que estudiantes de secundaria tomen cursos universitarios, por lo general mediante un acuerdo con una universidad local, y reciban créditos de secundaria y de universidad al mismo tiempo. "
+                    "Los cursos pueden darse en la escuela secundaria, en el campus de la universidad o en línea."),
+    "in_program": ("¿Cómo se leen los «estudiantes con IEP de cada 100 en un programa»?",
+                   "Cada programa muestra dos cifras. La primera: de cada 100 estudiantes en el programa, cuántos tienen un IEP. La segunda: de cada 100 estudiantes en las mismas escuelas, cuántos tienen un IEP. "
+                   "Si los estudiantes con IEP participaran tanto como los demás, las dos cifras serían parecidas. Por ejemplo, 3 en el programa y 12 en las mismas escuelas "
+                   "quiere decir que los estudiantes con IEP participan aproximadamente una cuarta parte de lo esperado. Las cifras cuentan la inscripción, no cómo les va a los estudiantes."),
+    "harassment": ("¿Qué es el acoso o el bullying por motivo de discapacidad?",
+                   "Una conducta no deseada hacia un estudiante, como insultos, amenazas, exclusión o agresión física, por causa de una discapacidad. "
+                   "Las escuelas informan a la Colección de Datos de Derechos Civiles cuántos estudiantes fueron reportados como víctimas de acoso o bullying por motivo de discapacidad. "
+                   "Las cifras muestran lo que las escuelas registraron, no todo lo que ocurrió, así que una cifra baja puede significar poco acoso o pocos reportes."),
+    "support_staff": ("¿Cómo se leen las proporciones de psicólogos, consejeros y trabajadores sociales escolares?",
+                      "Las escuelas informan cuántos psicólogos, consejeros, trabajadores sociales y enfermeros escolares emplean, en equivalentes de tiempo completo (dos personas de medio tiempo cuentan como una). "
+                      "El atlas los muestra por cada 1,000 estudiantes: 2.5 por cada 1,000 equivale a aproximadamente 1 por cada 400 estudiantes, así que cada profesional de tiempo completo atiende, en promedio, a unos 400 estudiantes. "
+                      "Más personal por cada 1,000 estudiantes quiere decir más tiempo del personal para cada estudiante. El personal contratado por medio de empresas externas puede no contarse."),
+    "algebra8": ("¿Por qué importa tomar Álgebra I en la escuela intermedia?",
+                 "Álgebra I suele ser el primer curso de matemáticas de la secundaria. Los estudiantes que lo toman en 8.º grado o antes pueden llegar con más facilidad a matemáticas avanzadas, como cálculo, antes de graduarse. "
+                 "La cifra cuenta a los estudiantes inscritos en Álgebra I en la escuela intermedia, no si aprobaron."),
+    "retention": ("¿Qué es la repetición de grado?",
+                  "La repetición de grado quiere decir que un estudiante no pasa de grado y repite el mismo grado el año escolar siguiente. Las escuelas informan cuántos estudiantes repitieron cada grado. "
+                  "Para un estudiante con IEP, el equipo del IEP puede hablar de si deben cambiar los servicios o apoyos, en lugar de repetir el grado o junto con ello."),
 }
 
 PLAIN_ES = {
@@ -311,6 +339,7 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
 {sec("Al terminar la escuela", "s-leave", "<p>Estudiantes con IEP de 14 a 21 años que salieron de la escuela en 2023–24.</p>", ["grad_regular", "dropout"], ("leaving",),
      pic=chart_es("exit", "Cómo salieron de la escuela los estudiantes con IEP, 2023–24"), src="salidas de IDEA Parte B por distrito, 2023–24")}
 {__import__('access_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
+{__import__('support_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
 {sec("Disciplina y seguridad", "s-disc", "<p>Año escolar 2023–24.</p>", ["oos_idea", "oos_nodis", "oos_504", "expulsion_idea", "restraint_physical_idea", "restraint_mechanical_idea", "seclusion_idea", "referral_idea", "arrest_idea"],
      ("discipline", "504"), extra=ot("d", "Suspensión fuera de la escuela, estudiantes con IEP, por cada 100",
      "Aproximadamente {va} de cada 100 estudiantes con IEP recibieron una suspensión fuera de la escuela en {a}, comparado con aproximadamente {vb} en {b}.", sy),
@@ -365,7 +394,7 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
     job = enrich.og_job(r, name, state, "es")
     if job:
         __import__("site_og").JOBS.append((enrich.og_rel(r.leaid, "es"), job))
-    return page(f"{name}, {state}", body, seo_title=f"{name}, {state}: datos de educación especial", desc=desc,
+    return page(f"{name}, {state}", body, seo_title=(f"{name}, {state}: datos de educación especial" if len(name + state) <= 30 else f"{name}, {r.state}: datos de educación especial"), desc=desc,
                 path=f"{BASE}es/distrito/{r.leaid}/", scripts=("atlas.js",), lang="es", alt=en, crumbs=crumbs,
                 extra_head=enrich.district_ld(r, name, state, "es", desc, faq_),
                 og_image=enrich.og_rel(r.leaid, "es") if job else "assets/og.png")

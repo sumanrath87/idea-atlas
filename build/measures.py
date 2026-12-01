@@ -154,6 +154,34 @@ TERMS = {
                "needs intervention, or needs substantial intervention. The rating is about the state, not any one district."),
     "years": ("Why are the school years different?",
               "Each federal source is released on its own schedule, so the newest available year differs. Every figure shows its own year."),
+    "ap": ("What are Advanced Placement (AP) courses?",
+           "AP courses are college-level classes taught in high school, with course outlines set by the College Board. Students can take an AP exam at the end of the course; "
+           "depending on the score and the college, it may earn college credit. Students with IEPs can take AP courses, and the IEP team can plan supports for them; accommodations on the AP exam itself are requested from the College Board."),
+    "gifted": ("What is a gifted and talented program?",
+               "A program for students the school identifies as having high ability or potential in one or more areas, such as reading, math, or the arts. "
+               "Each state or district decides who qualifies and what the program offers; federal law does not require one. A student can be gifted and have a disability at the same time "
+               "(sometimes called twice-exceptional)."),
+    "dual_enroll": ("What is dual enrollment?",
+                    "Dual enrollment lets high school students take college courses, usually through a partnership with a local college, and earn high school and college credit at the same time. "
+                    "Courses may be taught at the high school, on a college campus, or online."),
+    "in_program": ("How do I read “students with IEPs per 100 in a program”?",
+                   "Each program shows two figures. The first: of every 100 students in the program, how many have IEPs. The second: of every 100 students at the same schools, how many have IEPs. "
+                   "If students with IEPs took part as often as other students, the two figures would be about the same. For example, 3 in the program and 12 at the same schools "
+                   "means students with IEPs take part about a quarter as often. The figures count enrollment, not how students do."),
+    "harassment": ("What is harassment or bullying on the basis of disability?",
+                   "Unwelcome conduct toward a student, such as name-calling, threats, exclusion, or physical aggression, because of a disability. "
+                   "Schools report to the Civil Rights Data Collection how many students were reported as harassed or bullied on the basis of disability. "
+                   "The counts show what schools recorded, not everything that happened, so a low figure can mean little bullying or little reporting."),
+    "support_staff": ("How are school psychologist, counselor, and social worker ratios read?",
+                      "Schools report how many full-time-equivalent school psychologists, counselors, social workers, and nurses they employ (two half-time staff count as one). "
+                      "The atlas shows them per 1,000 students: 2.5 per 1,000 is the same as about 1 for every 400 students, so each full-time staff member serves about 400 students on average. "
+                      "More staff per 1,000 students means more staff time for each student. Staff hired through outside contracts may not be counted."),
+    "algebra8": ("Why does Algebra I in middle school matter?",
+                 "Algebra I is usually the first high school math course. Students who take it in grade 8 or earlier can more easily reach advanced math, such as calculus, before graduating. "
+                 "The figure counts students enrolled in Algebra I in middle school, not whether they passed."),
+    "retention": ("What is grade retention?",
+                  "Grade retention means a student is held back to repeat the same grade the next school year. Schools report how many students were retained in each grade. "
+                  "For a student with an IEP, the IEP team can discuss whether services or supports should change instead of, or along with, repeating a grade."),
 }
 
 # Plain sentence for each measure. {v} is the formatted figure.
@@ -195,21 +223,27 @@ def data_desc(r, name: str, state: str, lang: str, fmt, STATUS, pd) -> str:
     if lang == "en":
         parts = [
             ("id_rate", "{v} of every 100 students have an IEP"),
-            ("env_80plus", "{v} of 100 students with IEPs spend 80% or more of the day in general classes"),
-            ("grad_regular", "{v} of 100 leaving school earned a regular diploma"),
-            ("oos_idea", "{v} of 100 were suspended out of school"),
+            ("env_80plus", "{v} of 100 with IEPs in general classes 80%+ of the day"),
+            ("oos_idea", "{v} of 100 with IEPs suspended out of school"),
+            ("grad_regular", "{v} of 100 leaving with a regular diploma"),
         ]
-        tail = " Compare with the state, plus advanced courses, Section 504, funding and child poverty."
+        tail = " Compare with the state."
     else:
         parts = [
             ("id_rate", "{v} de cada 100 estudiantes tienen un IEP"),
-            ("env_80plus", "{v} de cada 100 estudiantes con IEP pasan el 80 % o más del día en clases generales"),
-            ("grad_regular", "{v} de cada 100 que dejaron la escuela obtuvieron un diploma regular"),
-            ("oos_idea", "{v} de cada 100 fueron suspendidos fuera de la escuela"),
+            ("env_80plus", "{v} de cada 100 con IEP en clases generales el 80 % o más del día"),
+            ("oos_idea", "{v} de cada 100 con IEP fueron suspendidos"),
+            ("grad_regular", "{v} de cada 100 salieron con diploma regular"),
         ]
-        tail = " Compare con el estado, además de cursos avanzados, la Sección 504, los fondos y la pobreza infantil."
+        tail = " Compare con el estado."
     got = [t.format(v=val(k)) for k, t in parts if val(k)]
     if len(got) < 2:
         return ""
-    out = f"{name}, {state}: " + "; ".join(got) + "."
-    return out + tail if len(out + tail) <= 300 else out
+    # Search results show about 155-160 characters: keep the first two figures, then add more only while they fit.
+    head = f"{name}, {state}: "
+    keep = got[:1]
+    for g in got[1:]:
+        if len(head + "; ".join(keep + [g]) + ".") <= 160:
+            keep.append(g)
+    out = head + "; ".join(keep) + "."
+    return out + tail if len(out + tail) <= 160 else out

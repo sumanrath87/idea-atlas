@@ -21,6 +21,8 @@ event names starting with `ask/`.
    a phrase that points to a guide (`guideHints`, or a word pattern in `hintRx`), a glossary alias (`glossAlias`), an
    off-topic cue (`offtopic`), or a common word that must not be read as a district name (`generic` / `stop` / `filler`).
    Definitions come from the bold terms in the glossary guides, so a new glossary entry is answered automatically.
+   Topics that have their own district-page section and are not in `values.json` (advanced courses, `s-acc`; safety and support, `s-sup`)
+   are listed in `sectionWords`, with the section in `sectionOf`; the box reads that section's sentences from the district's page.
 3. Add the question to `ops/ask_questions.json` so it stays answered in future.
 4. Build locally (`ATLAS_FAST=1 python build/site.py`), serve `site/` on port 8765, and run `python ops/ask_test.py`. Read every answer.
 5. Run the full check: `python ops/ask_corpus.py && python ops/ask_eval.py`. It grades about 20,000 generated questions in English and

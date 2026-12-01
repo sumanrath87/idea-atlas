@@ -111,6 +111,24 @@ reviewed: 2026-11-17
 
 **OSEP.** La Oficina de Programas de Educación Especial (Office of Special Education Programs), la parte del Departamento de Educación de EE. UU. que supervisa IDEA.
 
+## Cursos avanzados y datos de derechos civiles
+
+**Colocación Avanzada (Advanced Placement, AP).** Cursos de nivel universitario que se dan en la escuela secundaria, con programas que fija el College Board. Al final del curso, el estudiante puede presentar un examen AP, y algunas universidades dan créditos por una calificación suficiente. Los estudiantes con IEP pueden tomar cursos AP; el equipo del IEP puede planear los apoyos, y las adaptaciones para el examen AP se piden al College Board.
+
+**Programa para estudiantes dotados y talentosos (gifted and talented program).** Un programa para estudiantes identificados con gran capacidad o potencial en una o más áreas. Cada estado o distrito fija sus propias reglas sobre quién califica y qué ofrece el programa. Un estudiante puede ser dotado y tener una discapacidad al mismo tiempo; a veces se le llama doblemente excepcional.
+
+**Inscripción dual (dual enrollment).** Cursos universitarios que toman estudiantes de secundaria, por lo general mediante un acuerdo con una universidad local, y que pueden contar como créditos de secundaria y de universidad al mismo tiempo.
+
+**Estudiantes con IEP de cada 100 en un programa.** El atlas muestra dos cifras para cada programa avanzado: cuántos de cada 100 estudiantes en el programa tienen un IEP, y cuántos de cada 100 estudiantes en las mismas escuelas tienen un IEP. Cuando la primera es mucho más baja que la segunda, los estudiantes con IEP participan menos de lo que se esperaría según su parte de esas escuelas. Las cifras cuentan la inscripción, no cómo les va a los estudiantes.
+
+**Acoso o bullying por motivo de discapacidad (disability harassment).** Una conducta no deseada hacia un estudiante, como insultos, amenazas, exclusión o agresión física, por causa de una discapacidad. Las escuelas informan a la Recopilación de Datos de Derechos Civiles cuántos estudiantes fueron reportados como víctimas de acoso o bullying por este motivo. Las cifras muestran lo que las escuelas registraron, no todo lo que ocurrió.
+
+**Proporción de personal de apoyo (support staff ratio).** Cuántos psicólogos escolares, consejeros escolares, trabajadores sociales escolares y enfermeros de tiempo completo informa un distrito para su número de estudiantes. El atlas los muestra por cada 1,000 estudiantes: 2.5 por cada 1,000 equivale a aproximadamente 1 por cada 400 estudiantes. Más personal por cada 1,000 estudiantes quiere decir más tiempo del personal para cada estudiante. El personal contratado por medio de empresas externas puede no contarse.
+
+**Álgebra I en la escuela intermedia (Algebra I in middle school).** Álgebra I suele ser el primer curso de matemáticas de la secundaria. Tomarlo en 8.º grado o antes facilita llegar a matemáticas avanzadas, como cálculo, antes de graduarse. La cifra cuenta a los estudiantes inscritos, no si aprobaron.
+
+**Repetición de grado (grade retention).** Cuando un estudiante no pasa de grado y repite el mismo grado el año escolar siguiente. Las escuelas informan cuántos estudiantes repitieron cada grado.
+
 ## Fuentes
 
 - 34 CFR Parte 300 (reglamento de la Parte B de IDEA), incluidas las secciones 300.5–300.6, 300.8, 300.28, 300.39, 300.106, 300.156, 300.320, 300.518 y 300.530–300.531.

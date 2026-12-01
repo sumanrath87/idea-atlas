@@ -995,3 +995,7 @@ ul.hbars.acc li.acc-ctx .ht span { background: var(--nodata); }
 ul.hbars.acc li.acc-ctx .hl { font-size: .8rem; color: var(--muted); }
 ul.hbars.acc li.acc-ctx .hv { font-weight: 400; color: var(--muted); }
 ul.hbars.acc li + li:not(.acc-ctx) { margin-top: .55rem; }
+/* Safety, support and staying on track: small headed parts, each with its own bar group */
+.sup-sec h3 { margin: 1.5em 0 .45em; }
+figure.sup-chart { margin-top: .4rem; }
+figure.sup-chart ul.hbars + ul.hbars { margin-top: .55rem; }

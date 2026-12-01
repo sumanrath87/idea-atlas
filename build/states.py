@@ -337,8 +337,8 @@ def _page_en(name, path, alt, cd, ind_rows, drows, sm, *, BASE, page, fmt, figs,
 <p class="hint">These figures describe what was reported. They are not grades. See <a href="{BASE}methods/">about the data</a> for how each one is made.</p>"""
     cdj = json.dumps(cd, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     body = f'<script type="application/json" id="chart-data">{cdj}</script>' + body
-    desc = (f"Special education in {name}: students with IEPs, where they learn, graduation, discipline, federal indicator results, "
-            f"and every school district, from public federal data.")
+    desc = (f"Special education in {name}: students with IEPs, where they learn, graduation, discipline, federal indicators, "
+            f"and every school district, from federal data.")
     return page(f"Special education in {name}", body, seo_title=f"{name} Special Education Data by School District", desc=desc[:300], path=BASE + path, scripts=("atlas.js",),
                 crumbs=[("IDEA Atlas", BASE), ("States", BASE + "states/")], alt=BASE + alt)
 
@@ -511,7 +511,7 @@ def _page_es(name, path, alt, cd, ind_rows, drows, sm, *, BASE, page, fmt, es_si
     cdj = json.dumps(cd, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     body = f'<script type="application/json" id="chart-data">{cdj}</script>' + body
     desc = f"Educación especial en {name}: estudiantes con IEP, dónde aprenden, graduación, disciplina, indicadores federales y todos los distritos escolares."
-    return page(f"Educación especial en {name}", body, desc=desc[:300], path=BASE + path, scripts=("atlas.js",),
+    return page(f"Educación especial en {name}", body, seo_title=f"Datos de educación especial en {name} por distrito escolar", desc=desc[:300], path=BASE + path, scripts=("atlas.js",),
                 crumbs=[("IDEA Atlas", BASE + "es/"), ("Estados", BASE + "es/estados/")], lang="es", alt=BASE + alt)
 
 

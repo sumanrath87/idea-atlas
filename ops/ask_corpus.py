@@ -318,9 +318,9 @@ for lang in META:
                 add(lang, q, "info", intent=k)
 
 # ---------------------------------------------------------------- 7. data the atlas does not have
-UNS = {"en": ["test scores", "reading scores", "teacher ratio", "class size", "bus transportation", "bullying", "attendance", "chronic absenteeism", "teacher salaries",
+UNS = {"en": ["test scores", "reading scores", "teacher ratio", "class size", "bus transportation", "bus schedule", "attendance", "chronic absenteeism", "teacher salaries",
               "private school tuition", "vouchers", "school ratings", "covid", "lunch menu", "graduation date", "school start time", "how many teachers"],
-       "es": ["calificaciones de exámenes", "tamaño de la clase", "transporte escolar", "acoso escolar", "asistencia", "salario de maestros", "escuela privada", "menú del almuerzo"]}
+       "es": ["calificaciones de exámenes", "tamaño de la clase", "transporte escolar", "horario de entrada", "asistencia", "salario de maestros", "escuela privada", "menú del almuerzo"]}
 for lang, n in (("en", 500), ("es", 250)):
     for _ in range(n):
         u = R.choice(UNS[lang]); d = R.choice(DIST) if R.random() < .6 else None
@@ -354,6 +354,24 @@ if sit.exists():
                 if w:
                     q = q.rstrip(" .?!") + ". " + w.format(p=R.choice(place_forms(d, lang)))
                 add(lang, q, "situation", rels=it["rels"])
+
+# ---------------------------------------------------------------- 10. topics with their own district-page section (advanced courses;
+# safety and support): with a place, the district's section; without one, a card saying where the figures are.
+# (Bullying and harassment moved here from "data the atlas does not have" in November 2026.) Its own random stream,
+# so the questions above stay the same.
+R2 = random.Random(20261130)
+SEC = {"en": ["AP classes", "do kids with IEPs take AP classes", "students with IEPs in AP courses", "gifted program", "gifted and talented", "dual enrollment",
+              "calculus", "advanced courses", "bullying", "harassment of students with disabilities", "school counselors", "school psychologists",
+              "social workers", "school nurses", "algebra in 8th grade", "kids held back a grade", "grade retention"],
+       "es": ["cursos AP", "clases AP", "programas para dotados", "superdotados", "inscripción dual", "cálculo", "cursos avanzados", "acoso escolar",
+              "consejeros escolares", "psicólogos escolares", "enfermeras escolares", "álgebra", "repetir el grado"]}
+for lang, n in (("en", 300), ("es", 150)):
+    for _ in range(n):
+        d = R2.choice([x for x in DIST if x["unique"]]); t = R2.choice(SEC[lang])
+        p = R2.choice(place_forms(d, lang))
+        add(lang, (f"{t} in {p}" if lang == "en" else f"{t} en {p}"), "district", ok=d["ok"])
+    for t in SEC[lang]:
+        add(lang, t, "info", intent="section")
 
 for lang in Q:
     seen, out = set(), []

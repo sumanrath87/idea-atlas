@@ -152,7 +152,23 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
     fig = (f'<figure class="chart" aria-hidden="true"><figcaption>{E(cap)}</figcaption><div class="chart-body">'
            f'<ul class="hbars acc">{"".join(bars)}</ul></div></figure>')
     return (f'<section aria-labelledby="{sid}"><h2 id="{sid}">{E(h2)}</h2>{intro}<ul class="plain">{"".join(lines)}</ul>'
-            f'{fig}{note}{src}</section>')
+            f'{fig}{_explainers([p[0] for p in progs], es, base)}{note}{src}</section>')
+
+
+# Glossary keys (TERMS in measures.py, TERMS_ES in es_site.py) explained under the figures.
+TERM_KEYS = {"ap": "ap", "gt": "gifted", "dual": "dual_enroll"}
+
+
+def _explainers(progs: list[str], es: bool, base: str) -> str:
+    """The same compact marker that explain() and explain_es() write on district pages: atlas.js fills in the
+    open/close questions from data/terms_q*.json and data/terms*.json; without scripts the link leads to the glossary."""
+    keys = ["in_program"] + [TERM_KEYS[k] for k in progs if k in TERM_KEYS]
+    if es:
+        home = base if base.endswith("es/") else base + "es/"
+        fb = f'<a href="{home}#words-h">Qué significan estas palabras</a>'
+    else:
+        fb = f'<a href="{base}methods/#words">What these words mean</a>'
+    return f'<div class="explainers" data-terms="{" ".join(keys)}"><p class="terms-fallback">{fb}</p></div>'
 
 
 def faq(leaid: str, lang: str, name: str) -> tuple[str, str] | None:
@@ -173,3 +189,77 @@ def faq(leaid: str, lang: str, name: str) -> tuple[str, str] | None:
     return (f"How many students with IEPs take AP courses in {name}?",
             f"In 2023–24, about {_f(sh)} of every 100 students in Advanced Placement (AP) courses in {name} had IEPs, "
             f"compared with {_f(float(en))} of every 100 students at the same schools. In other words, students with IEPs take part {tail}")
+
+
+# ---------------------------------------------------------------- download file and data dictionary
+
+_ACC_FIELDS = [  # suffix, English, Spanish ({p} = program name)
+    ("schools", "Schools in the district that offer {p}", "Escuelas del distrito que ofrecen {p}"),
+    ("part", "Students in {p}", "Estudiantes en {p}"),
+    ("part_idea", "Students with IEPs in {p}", "Estudiantes con IEP en {p}"),
+    ("share", "Students with IEPs per 100 students in {p}", "Estudiantes con IEP por cada 100 estudiantes en {p}"),
+    ("enr_share", "Students with IEPs per 100 students enrolled at the schools that offer {p}",
+     "Estudiantes con IEP por cada 100 inscritos en las escuelas que ofrecen {p}"),
+    ("status", "Whether the {p} figures are shown, or why not (ok, ok_partial = a minimum, small, hidden, not_reported)",
+     "Si se muestran las cifras de {p}, o por qué no (ok, ok_partial = un mínimo, small, hidden, not_reported)"),
+]
+_MORE_WORDS = {  # plain words for column-name pieces in crdc_more.csv, English and Spanish
+    "harass": ("harassment or bullying", "acoso o intimidación"), "bully": ("bullying", "intimidación"),
+    "support": ("support staff", "personal de apoyo"), "counsel": ("counselors", "consejeros"),
+    "psych": ("psychologists", "psicólogos"), "social": ("social workers", "trabajadores sociales"),
+    "nurse": ("nurses", "enfermeros"), "alg": ("Algebra I", "Álgebra I"), "algebra": ("Algebra I", "Álgebra I"),
+    "retain": ("students held back a grade", "estudiantes que repitieron un grado"),
+    "retention": ("students held back a grade", "estudiantes que repitieron un grado"),
+}
+
+
+def _more_desc(col: str) -> tuple[str, str]:
+    base = col[:-7] if col.endswith("_status") else col
+    hit = next((v for k, v in _MORE_WORDS.items() if k in base.lower()), None)
+    en_t, es_t = (hit or (base.replace("_", " "), base.replace("_", " ")))
+    if col.endswith("_status"):
+        return (f"Whether the {en_t} figure ({base}) is shown, or why not", f"Si se muestra la cifra de {es_t} ({base}), o por qué no")
+    if "idea" in base.lower() or "iep" in base.lower():
+        return (f"{en_t.capitalize()}: students with IEPs ({base})", f"{es_t.capitalize()}: estudiantes con IEP ({base})")
+    return (f"{en_t.capitalize()} ({base})", f"{es_t.capitalize()} ({base})")
+
+
+def download_columns() -> list[tuple[str, str, str, str]]:
+    """Extra columns for the main download file, in file order: (column, English, group, Spanish).
+    Read from the headers of clean/output/access.csv and, if present, clean/output/crdc_more.csv."""
+    cols: list[tuple[str, str, str, str]] = []
+    p = ROOT / "clean/output/access.csv"
+    if p.exists():
+        head = pd.read_csv(p, nrows=0).columns
+        for key, en_p, _s, es_p, _ss in PROGRAMS:
+            for suf, en, es in _ACC_FIELDS:
+                c = f"{key}_{suf}"
+                if c in head:
+                    grp = ("Students in the program" if suf == "share"
+                           else "All students at schools that offer the program" if suf == "enr_share" else "")
+                    cols.append((c, en.format(p=en_p) + " (Civil Rights Data Collection 2023–24)", grp, es.format(p=es_p)))
+    m = ROOT / "clean/output/crdc_more.csv"
+    if m.exists():
+        have = {c[0] for c in cols}
+        for c in pd.read_csv(m, nrows=0).columns:
+            if c != "leaid" and c not in have:
+                en, es = _more_desc(c)
+                cols.append((c, en + " (Civil Rights Data Collection 2023–24)", "", es))
+    return cols
+
+
+def add_download(out: pd.DataFrame) -> pd.DataFrame:
+    """Append the access.csv and crdc_more.csv columns to the end of the district download, matched on leaid.
+    Columns already in the file are left alone, so older columns keep their place."""
+    for fn in ("access.csv", "crdc_more.csv"):
+        p = ROOT / "clean/output" / fn
+        if not p.exists():
+            continue
+        x = pd.read_csv(p, dtype={"leaid": str})
+        x = x[[c for c in x.columns if c == "leaid" or c not in out.columns]].drop_duplicates("leaid")
+        if x.shape[1] > 1:
+            out = out.merge(x, on="leaid", how="left")
+    for c in out.columns:  # counts read as floats because of blanks; write them as whole numbers
+        if c.endswith(("_schools", "_part", "_part_idea")) and out[c].dtype.kind == "f":
+            out[c] = out[c].round().astype("Int64")
+    return out

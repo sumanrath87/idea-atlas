@@ -382,6 +382,15 @@ def page(title: str, body: str, *, desc: str, path: str, scripts: tuple[str, ...
     foot_cols = "".join(f'<div class="foot-col"><h2 class="foot-h">{E(h)}</h2><ul>' + "".join(_fl(a, t) for a, t in items) + "</ul></div>"
                         for h, items in u["foot_cols"])
     st = seo_title or title
+    # Social cards: the page's language, and the other language when the page has a translation.
+    loc = {"en": "en_US", "es": "es_US"}
+    og_loc = f'<meta property="og:locale" content="{loc[lang]}">' + (f'<meta property="og:locale:alternate" content="{loc[other]}">' if alt else "")
+    # Search engines: breadcrumbs as structured data too, unless the page already gives its own.
+    if crumbs and "BreadcrumbList" not in extra_head and "/embed/" not in path:
+        _items = [(t, u_) for t, u_ in crumbs] + [(title, path)]
+        extra_head += ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": t, "item": (u_ if u_.startswith("http") else ATLAS_ORIGIN + u_)} for i, (t, u_) in enumerate(_items)]},
+            ensure_ascii=False).replace("</", "<\\/") + "</script>")
     og_text = "" if "og:title" in extra_head else (f'<meta property="og:title" content="{E(st)}">'
                                                    f'<meta property="og:description" content="{E(desc)}">')
     counter = (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
@@ -398,7 +407,7 @@ def page(title: str, body: str, *, desc: str, path: str, scripts: tuple[str, ...
 <meta name="description" content="{E(desc)}">
 {robots}
 <link rel="canonical" href="{ATLAS_ORIGIN}{path}">{alt_head}
-<meta property="og:type" content="website"><meta property="og:site_name" content="IDEA Atlas"><meta property="og:url" content="{ATLAS_ORIGIN}{path}">{og_text}<meta property="og:image" content="{ATLAS_ORIGIN}{BASE}{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">{extra_head}{counter}
+<meta property="og:type" content="website"><meta property="og:site_name" content="IDEA Atlas"><meta property="og:url" content="{ATLAS_ORIGIN}{path}">{og_loc}{og_text}<meta property="og:image" content="{ATLAS_ORIGIN}{BASE}{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">{extra_head}{counter}
 <script src="{BASE}assets/display.js"></script>
 <link rel="stylesheet" href="{BASE}assets/atlas.css">{css}
 {js}
@@ -503,6 +512,7 @@ def main() -> int:
     d = d.sort_values(["state", "display"]).reset_index(drop=True)
     import access_section
     access_section.load(dict(zip(d.leaid, d.state)))
+    __import__("support_section").load(dict(zip(d.leaid, d.state)))
     keys = [m[0] for m in MEASURES]
     units = {m[0]: m[4] for m in MEASURES}
 
@@ -590,6 +600,7 @@ def main() -> int:
     out = d.drop(columns=["display"]).copy()
     if not det0.empty:
         out = add_counts(out, det0)
+    out = __import__("access_section").add_download(out)  # advanced courses and more CRDC columns, appended at the end
     out.to_csv(dl / fname, index=False)
     dname = ""
     if not det0.empty:
@@ -781,7 +792,7 @@ def dataset_ld() -> str:
     ld = {"@context": "https://schema.org", "@type": "Dataset",
           "name": "IDEA Atlas: Special education data for every U.S. school district",
           "description": ("Public federal data on special education for every U.S. public school district: students served under IDEA and Section 504, "
-                          "where students with IEPs learn, how they leave school, discipline and safety, funding, and child poverty, "
+                          "where students with IEPs learn, how they leave school, discipline and safety, access to advanced courses and gifted programs, funding, and child poverty, "
                           "with district trends and national and state history since 1975. Explained in plain language, in English and Spanish."),
           "url": f"{ATLAS_ORIGIN}{BASE}", "sameAs": f"https://doi.org/{DOI}", "identifier": f"https://doi.org/{DOI}", "version": VERSION,
           "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True, "inLanguage": ["en", "es"],
@@ -790,6 +801,7 @@ def dataset_ld() -> str:
           "creator": {"@type": "Person", "name": "Suman Rath", "url": SITE + "/", "sameAs": "https://orcid.org/0000-0002-7497-6335",
                       "affiliation": {"@type": "Organization", "name": "Montclair State University"}},
           "spatialCoverage": {"@type": "Place", "name": "United States"}, "temporalCoverage": "1975/2025",
+          "variableMeasured": [m[2] for m in MEASURES] + [x[1] for x in __import__("access_section").download_columns() if x[0].endswith(("_share", "_enr_share"))],
           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{ATLAS_ORIGIN}{BASE}download/"},
                            {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": f"https://doi.org/{DOI}"}]}
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
@@ -1013,6 +1025,9 @@ every learning setting, every way students left special education, civil rights 
 <h2>Main file</h2>
 <p>One row per district ({n:,} rows). Each measure has three companions: <code>_status</code> says whether the figure is a real number or why it is not shown;
 <code>_count</code> and <code>_group</code> give the number of students counted and the size of the group, so you can recompute a rate or pool districts.</p>
+<p>The last columns, from the Civil Rights Data Collection 2023–24, show how often students with IEPs take part in Advanced Placement (AP) courses, gifted and talented programs,
+dual enrollment, and calculus (<code>ap_</code>, <code>gt_</code>, <code>dual_</code>, <code>calc_</code>): <code>_share</code> is students with IEPs per 100 students in the program,
+and <code>_enr_share</code> is students with IEPs per 100 students at the schools that offer it. The <a href="{BASE}methods/#dictionary">data dictionary</a> lists each column.</p>
 <p><a class="button" href="{BASE}download/{fname}" download>Download {E(fname)}</a></p>
 {explain("status")}
 <p class="note">If you use these files in research or teaching, a five-minute survey asks how. Answers help improve the atlas and may be used in published research. <a href="https://www.sumanrath.org/tools/idea-atlas/#feedback">Take the survey</a>.</p>
@@ -1029,7 +1044,7 @@ See <a href="{BASE}methods/#trends">how the trends are made</a>.</p>
 Code and processed data are shared under a Creative Commons Attribution 4.0 license. The original federal data are in the public domain.</p>
 <p>Please <a href="{BASE}methods/#cite">cite IDEA Atlas</a> with its version number ({VERSION}) so others can find the same figures.</p>
 """
-    return page("Download the data", body, desc="Download the full IDEA Atlas data set as CSV files: district measures with counts, and a full detail file.",
+    return page("Download the data", body, desc="Download IDEA Atlas special education data as CSV files: every district's measures with counts, advanced course access, trends, and a full detail file.",
                 path=BASE + "download/", crumbs=[("IDEA Atlas", BASE)], extra_head=dataset_ld())
 
 
@@ -1418,6 +1433,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 {sec("Where students learn", "<p>School-age students with IEPs, 2024–25.</p>", ["env_80plus", "env_lt40", "env_separate"], ["idea_env"], "s-where", "per 100 students with IEPs, ages 5 to 21", full_where(dr), ("settings",), pic=chart("settings", "Time in a general class, school-age students with IEPs"), pic2=rng(["env_80plus", "env_lt40", "env_separate"]))}
 {sec("Leaving school", "<p>Students with IEPs, ages 14 to 21, who left school in 2023–24.</p>", ["grad_regular", "dropout"], ["idea_exit"], "s-leave", "per 100 students with IEPs who left school", full_leave(dr), ("leaving",), pic=chart("exit", "How students with IEPs left school, 2023–24"), pic2=rng(["grad_regular", "dropout"]))}
 {__import__('access_section').section(r.leaid, 'en', r.state, st_name, BASE)}
+{__import__('support_section').section(r.leaid, 'en', r.state, st_name, BASE)}
 {sec("Discipline and safety", "<p>School year 2023–24.</p>" + check + partial, ["oos_idea", "oos_nodis", "oos_504", "expulsion_idea", "restraint_physical_idea", "restraint_mechanical_idea", "seclusion_idea", "referral_idea", "arrest_idea"], ["crdc"], "s-disc", "per 100 students in each group", full_disc(dr) + grp_block("oos", cd), ("discipline", "504"), trend=ot_dc)}
 {sec("Funding", "<p>Fiscal year 2024.</p>", ["spend_per_pupil", "idea_federal_per_student"], ["fin", "idea_cc"], "s-fund", "dollars", full_fund(dr), ("spending", "idea_money"), trend=ot_sp)}
 {sec("Community", "<p>2024 estimate.</p>", ["child_poverty"], ["saipe"], "s-comm", "per 100 children ages 5 to 17", full_comm(dr), ("poverty",), trend=ot_pv)}
@@ -1472,7 +1488,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
     job = enrich.og_job(r, name, st_full, "en")
     if job:
         __import__("site_og").JOBS.append((enrich.og_rel(r.leaid, "en"), job))
-    return page(f"{name}, {st_full}", body, seo_title=f"{name}, {st_full}: Special Education Data", desc=desc, path=f"{BASE}district/{r.leaid}/", scripts=("atlas.js",), alt=f"{BASE}es/distrito/{r.leaid}/",
+    return page(f"{name}, {st_full}", body, seo_title=(f"{name}, {st_full}: Special Education Data" if len(name + st_full) <= 34 else f"{name}, {r.state}: Special Education Data"), desc=desc, path=f"{BASE}district/{r.leaid}/", scripts=("atlas.js",), alt=f"{BASE}es/distrito/{r.leaid}/",
                 crumbs=crumbs, extra_head=enrich.district_ld(r, name, st_full, "en", desc, faq_),
                 og_image=enrich.og_rel(r.leaid, "en") if job else "assets/og.png")
 
@@ -1482,6 +1498,7 @@ def methods_page() -> str:
     PRIVACY = extra_pages.privacy_section(bool(GOATCOUNTER))
     src_rows = "".join(f"<tr><th scope=\"row\">{E(v[0])}</th><td>{E(v[1])}</td><td>{E(v[2])}</td></tr>" for v in SOURCES.values())
     dict_rows = "".join(f"<tr><th scope=\"row\"><code>{m[0]}</code></th><td>{E(m[2])}</td><td>{E(m[6])}</td></tr>" for m in MEASURES)
+    dict_rows += "".join(f"<tr><th scope=\"row\"><code>{c}</code></th><td>{E(en)}</td><td>{E(g)}</td></tr>" for c, en, g, _es in __import__("access_section").download_columns())
     status_rows = "".join(f"<tr><th scope=\"row\"><code>{k}</code></th><td>{E(v[1] or 'A real figure')}</td></tr>" for k, v in STATUS.items())
     body = f"""
 <h1>Methods and sources</h1>
@@ -1527,6 +1544,14 @@ Spending per student is current spending divided by fall enrollment from the fin
 dual enrollment, and calculus), the counts are added up over the district's schools that offer the program. The page shows how many of every 100 students in the program have IEPs,
 beside how many of every 100 students at those same schools have IEPs. Comparing within the same schools keeps elementary schools, which offer no AP courses, out of the comparison.
 A figure is not shown when fewer than 10 students took part in the program.</p>
+<p><strong>Safety, support and staying on track</strong> also uses the 2023–24 civil rights data, added up over all of the district's schools. Harassment and bullying count students
+who reported it to school staff: those harassed because of a disability per 1,000 students, and reports about students with and without IEPs (because of sex, race or disability, so a student
+harassed for two reasons counts twice) per 1,000 students in each group, with students disciplined for harassing others. Support staff are full-time-equivalent school counselors,
+psychologists, social workers and nurses per 1,000 students. Special education teachers are full-time-equivalent teachers fully certified in special education, whatever they teach,
+per 100 students with IEPs. Because the data have no enrollment by grade, Algebra I in grades 7 and 8 is compared like the advanced courses: students with IEPs per 100 Algebra I students,
+beside students with IEPs per 100 students at the same schools. Being held back a grade (kindergarten to grade 12) and corporal punishment are per 100 students with IEPs and per 100 other students;
+corporal punishment is shown only for districts that report using it in states whose law allowed it. "Students without IEPs" includes students with only a 504 plan.
+A figure is not shown when a group has fewer than 10 students.</p>
 <p>The map sorts districts into five shades from light to dark. Each shade holds about the same number of districts. When many districts report zero, zero has its own shade.
 Shades show more or less of something. They do not mean better or worse.</p></section>
 

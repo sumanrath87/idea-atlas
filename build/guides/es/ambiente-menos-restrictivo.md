@@ -61,6 +61,20 @@ Estar en un aula no es lo mismo que ser parte de la clase. La cifra federal no p
 - ¿Cómo se compara la cifra del distrito con la del estado, y sabe el distrito por qué?
 - ¿Los estudiantes de clases especiales comparten el almuerzo, el recreo, los clubes y las excursiones con los demás?
 
+## Cursos avanzados y programas para dotados
+
+Aprender junto a los compañeros incluye también las clases más exigentes. Un IEP y los cursos avanzados pueden ir juntos: un estudiante puede necesitar instrucción especialmente diseñada o adaptaciones en un área y estar listo para un curso de Colocación Avanzada (AP), un programa para estudiantes dotados y talentosos o la inscripción dual en otra. Las adaptaciones cambian cómo aprende el estudiante o cómo muestra lo que sabe, no lo que se espera que aprenda, así que pueden usarse en una clase avanzada. Algunos estudiantes son dotados y tienen una discapacidad al mismo tiempo; a veces se les llama doblemente excepcionales.
+
+En cualquier página de distrito, abra «Cursos avanzados y programas para dotados». Para el año escolar 2023–24, muestra cuántos de cada 100 estudiantes en cada programa tienen un IEP, junto a cuántos de cada 100 estudiantes en las mismas escuelas tienen un IEP. Si los estudiantes con IEP participaran tanto como los demás, las dos cifras serían parecidas. Cuando la primera es mucho más baja, los estudiantes con IEP están inscritos menos de lo que se esperaría según su parte de esas escuelas. Las cifras cuentan la inscripción, no cómo les va a los estudiantes, y las escuelas que no ofrecen un programa quedan fuera de su cifra.
+
+Preguntas que las familias pueden hacer al equipo del IEP:
+
+- ¿En qué materias está listo mi hijo o hija para un reto mayor, y qué haría que funcione un curso avanzado?
+- ¿Qué adaptaciones y apoyos del IEP se usarán en la clase avanzada, y cómo los conocerá el maestro?
+- ¿Cómo se califica aquí para los cursos AP, el programa para dotados o la inscripción dual, y cómo se está considerando a mi hijo o hija?
+- ¿Quién en la escuela pide al College Board las adaptaciones para los exámenes AP, y antes de qué fecha?
+- ¿Cómo se compara la cifra del distrito de estudiantes con IEP en cursos avanzados con su parte de las mismas escuelas, y sabe el distrito por qué?
+
 ## Más allá del cumplimiento
 
 Thomas Skrtic describió la educación especial como una de las maneras en que las escuelas, organizadas en torno a programas estándar, manejan a los estudiantes que no encajan en esos programas: llevándolos a otro lugar (Skrtic, 1991a). Desde esa mirada, una cifra baja tiene menos que ver con cada estudiante y más con cómo está organizada la escuela, y más papeleo no la cambiará. Skrtic propuso escuelas que funcionen como equipos que resuelven problemas juntos (Skrtic, 1991b).
@@ -78,3 +92,4 @@ Dianne Ferguson, Elizabeth Kozleski y Anne Smith plantearon las escuelas inclusi
 - Skrtic, T. M. (1991a). *Behind special education: A critical analysis of professional culture and school organization*. Love Publishing.
 - Skrtic, T. M. (1991b). The special education paradox: Equity as the way to excellence. *Harvard Educational Review, 61*(2), 148–206.
 - Departamento de Educación de EE. UU., datos de lugares de aprendizaje de IDEA Parte B, 2024–25.
+- Departamento de Educación de EE. UU., Oficina de Derechos Civiles, Recopilación de Datos de Derechos Civiles, 2023–24 (cursos avanzados y programas para dotados).

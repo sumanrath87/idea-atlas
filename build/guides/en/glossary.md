@@ -111,6 +111,24 @@ reviewed: 2026-11-17
 
 **OSEP.** The Office of Special Education Programs, the part of the U.S. Department of Education that oversees IDEA.
 
+## Advanced courses and civil rights data
+
+**Advanced Placement (AP).** College-level courses taught in high school, with course outlines set by the College Board. A student can take an AP exam at the end of the course, and some colleges give credit for a qualifying score. Students with IEPs can take AP courses; the IEP team can plan the supports, and accommodations on the AP exam are requested from the College Board.
+
+**Gifted and talented program.** A program for students identified as having high ability or potential in one or more areas. Each state or district sets its own rules for who qualifies and what the program offers. A student can be gifted and have a disability at the same time, sometimes called twice-exceptional.
+
+**Dual enrollment.** College courses taken by high school students, usually through a partnership with a local college, that can count for high school and college credit at the same time.
+
+**Students with IEPs per 100 in a program.** The atlas shows two figures for each advanced program: how many of every 100 students in the program have IEPs, and how many of every 100 students at the same schools have IEPs. When the first is much lower than the second, students with IEPs take part less often than their share of those schools would suggest. The figures count enrollment, not how students do.
+
+**Harassment or bullying on the basis of disability.** Unwelcome conduct toward a student, such as name-calling, threats, exclusion, or physical aggression, because of a disability. Schools report to the Civil Rights Data Collection how many students were reported as harassed or bullied on this basis. The counts show what schools recorded, not everything that happened.
+
+**Student support staff ratio.** How many full-time-equivalent school psychologists, school counselors, school social workers, and nurses a district reports for its number of students. The atlas shows them per 1,000 students: 2.5 per 1,000 is the same as about 1 for every 400 students. More staff per 1,000 students means more staff time for each student. Staff hired through outside contracts may not be counted.
+
+**Algebra I in middle school.** Algebra I is usually the first high school math course. Taking it in grade 8 or earlier makes it easier to reach advanced math, such as calculus, before graduating. The figure counts students enrolled, not whether they passed.
+
+**Grade retention.** Holding a student back to repeat the same grade the next school year. Schools report how many students were retained in each grade.
+
 ## Sources
 
 - 34 CFR Part 300 (IDEA Part B regulations), including §§ 300.5–300.6, 300.8, 300.28, 300.39, 300.106, 300.156, 300.320, 300.518, and 300.530–300.531.

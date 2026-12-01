@@ -386,6 +386,7 @@ def compare_es(*, page, BASE, explain_es) -> str:
 def about_es(*, page, BASE, SITE, ATLAS_ORIGIN, VERSION, DOI, SOURCES, MEASURES, es_site, counter_on: bool) -> str:
     src_rows = "".join(f'<tr><th scope="row">{E(v[0])}</th><td>{E(v[1])}</td><td>{E(v[2])}</td></tr>' for v in SOURCES.values())
     dict_rows = "".join(f'<tr><th scope="row"><code>{m[0]}</code></th><td>{E(es_site.SHORT_ES.get(m[0], m[3]))}</td></tr>' for m in MEASURES)
+    dict_rows += "".join(f'<tr><th scope="row"><code>{c}</code></th><td>{E(sp)}</td></tr>' for c, _en, _g, sp in __import__("access_section").download_columns())
     status_rows = "".join(f'<tr><th scope="row">{E(k)}</th><td>{E(v.capitalize())}</td></tr>' for k, v in es_site.STATUS_ES.items())
     notes = "".join(f"<li>{E(v)}</li>" for v in es_site.STATE_NOTES_ES.values())
     terms = "".join(f'<dt>{E(q)}</dt><dd>{E(a)}</dd>' for q, a in es_site.TERMS_ES.values())
@@ -427,6 +428,14 @@ El gasto por estudiante es el gasto corriente dividido entre la inscripción de 
 inscripción dual y cálculo), los conteos se suman en las escuelas del distrito que ofrecen el programa. La página muestra cuántos de cada 100 estudiantes del programa tienen un IEP,
 junto a cuántos de cada 100 estudiantes de esas mismas escuelas tienen un IEP. Comparar dentro de las mismas escuelas deja fuera a las escuelas primarias, que no ofrecen cursos AP.
 No se muestra una cifra cuando menos de 10 estudiantes participaron en el programa.</p>
+<p><strong>Seguridad, apoyo y avance escolar</strong> también usa los datos de derechos civiles de 2023–24, sumados en todas las escuelas del distrito. El acoso y la intimidación cuentan a los
+estudiantes que lo informaron al personal escolar: los acosados por motivo de una discapacidad por cada 1,000 estudiantes, y los informes sobre estudiantes con y sin IEP (por sexo, raza o
+discapacidad, así que un estudiante acosado por dos motivos cuenta dos veces) por cada 1,000 estudiantes de cada grupo, junto con los estudiantes disciplinados por acosar a otros.
+El personal de apoyo son consejeros escolares, psicólogos, trabajadores sociales y enfermeros de tiempo completo equivalente por cada 1,000 estudiantes. Los maestros de educación especial son
+maestros de tiempo completo equivalente con certificación completa en educación especial, enseñen lo que enseñen, por cada 100 estudiantes con IEP. Como no hay inscripción por grado,
+Álgebra I en 7.º y 8.º grado se compara igual que los cursos avanzados: estudiantes con IEP por cada 100 estudiantes de Álgebra I, junto a estudiantes con IEP por cada 100 estudiantes de las mismas escuelas.
+Repetir el grado (de kínder a 12.º) y el castigo corporal se dan por cada 100 estudiantes con IEP y por cada 100 de los demás; el castigo corporal solo se muestra en distritos que informan usarlo
+en estados cuya ley lo permitía. Los «estudiantes sin IEP» incluyen a quienes solo tienen un plan 504. No se muestra una cifra cuando un grupo tiene menos de 10 estudiantes.</p>
 <p>El mapa agrupa los distritos en cinco tonos, de claro a oscuro, cada uno con más o menos el mismo número de distritos. Los tonos muestran más o menos de algo; no significan mejor o peor.</p></section>
 
 <section aria-labelledby="det"><h2 id="det">Calificaciones estatales</h2>

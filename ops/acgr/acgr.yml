@@ -1,0 +1,47 @@
+name: Graduation rates (ACGR, students with disabilities)
+
+# Downloads the EDFacts LEA adjusted cohort graduation rate file from ED Data Express,
+# keeps the children-with-disabilities rows, and saves clean/output/acgr.csv.
+# Optional input: direct Data Library ZIP link(s), comma-separated, if the automatic search fails.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Direct ACGR file URL(s), comma-separated (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  acgr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy requests playwright && python -m playwright install --with-deps chromium
+      - name: Download
+        env:
+          ACGR_URLS: ${{ github.event.inputs.urls }}
+        run: python fetch/acgr.py
+      - name: Clean
+        run: python clean/acgr.py
+      - name: Keep the original file for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acgr-raw
+          path: fetch/raw/acgr__*
+          if-no-files-found: ignore
+      - name: Save output
+        run: |
+          git config user.name "IDEA Atlas bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clean/output/acgr.csv
+          git diff --cached --quiet || git commit -m "Graduation rates [skip ci]"
+          git pull --rebase
+          git push

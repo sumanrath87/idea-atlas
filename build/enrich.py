@@ -220,6 +220,9 @@ def faq_items(r, name: str, state: str, lang: str, st_med) -> list[tuple[str, st
     a = access_section.faq(r.leaid, lang, name)
     if a:
         q.append(a)
+    a = __import__("support_section").faq(r.leaid, lang, name)
+    if a:
+        q.append(a)
     return q
 
 
@@ -265,9 +268,11 @@ def district_ld(r, name: str, state: str, lang: str, desc: str, faq) -> str:
                        "license": "https://creativecommons.org/licenses/by/4.0/", "creator": CREATOR},
           "creator": CREATOR,
           "variableMeasured": (["Estudiantes con IEP por cada 100 inscritos", "Estudiantes con IEP en clases generales el 80 % o más del día",
-                                "Diploma regular", "Suspensión fuera de la escuela", "Gasto por estudiante", "Pobreza infantil"] if es else
+                                "Diploma regular", "Suspensión fuera de la escuela", "Estudiantes con IEP en cursos AP y programas para dotados",
+                                "Gasto por estudiante", "Pobreza infantil"] if es else
                                ["Students with IEPs per 100 enrolled", "Students with IEPs in general classes 80% or more of the day",
-                                "Regular diploma", "Out-of-school suspension", "Spending per student", "Child poverty"]),
+                                "Regular diploma", "Out-of-school suspension", "Students with IEPs in AP courses and gifted programs",
+                                "Spending per student", "Child poverty"]),
           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{o}{B}download/"}]}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "IDEA Atlas", "item": home},
@@ -395,8 +400,8 @@ def county_page(key, lang: str, *, page) -> str:
 {other_html}
 </main>"""
     title = f"{cty}, {stn}"
-    desc = (f"Datos de educación especial de los {n} distritos escolares con sede en {cty}, {stn}: estudiantes con IEP, tiempo en clases generales, diplomas y suspensiones, distrito por distrito." if es
-            else f"Special education data for the {n} school districts based in {cty}, {stn}: students with IEPs, time in general classes, diplomas and suspensions, district by district.")
+    desc = (f"Educación especial en los {n} distritos escolares de {cty}, {stn}: estudiantes con IEP, clases generales, diplomas y suspensiones, uno por uno." if es
+            else f"Special education data for the {n} school districts in {cty}, {stn}: students with IEPs, general classes, diplomas and suspensions, one by one.")
     home = f"{B}es/" if es else B
     st_path = B + C["SN"][0].path(st, es=es)
     o = C["ORIGIN"]

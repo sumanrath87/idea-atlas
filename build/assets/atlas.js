@@ -1424,6 +1424,50 @@
       idea_federal_per_student: ["federal IDEA money came to {v} per student with an IEP", "los fondos federales de IDEA fueron de {v} por estudiante con IEP"],
       child_poverty: ["{v} of every 100 children ages 5 to 17 lived in poverty", "{v} de cada 100 niños de 5 a 17 años vivían en pobreza"]
     },
+    // Topics shown in their own district-page sections rather than in values.json: [English phrases, Spanish phrases].
+    // The answer reads the sentences from the district's page (section id in sectionOf), so it always matches the page.
+    sectionWords: {
+      acc: [["ap", "ap class", "ap classes", "ap course", "ap courses", "ap exam", "ap exams", "advanced placement", "advanced placement courses", "gifted", "gifted and talented", "gifted program", "gifted programs",
+             "gifted classes", "talented", "gate program", "gt program", "twice exceptional", "dual enrollment", "dual enrolment", "dual credit", "college credit", "college courses in high school", "calculus", "calc",
+             "advanced courses", "advanced classes", "advanced coursework", "advanced programs", "accelerated classes", "accelerated courses"],
+            ["ap", "cursos ap", "clases ap", "examen ap", "examenes ap", "colocacion avanzada", "dotados", "dotado", "dotada", "superdotado", "superdotados", "superdotada", "dotados y talentosos", "talentosos",
+             "programa para dotados", "programas para dotados", "gifted", "doblemente excepcional", "inscripcion dual", "doble inscripcion", "matricula dual", "creditos universitarios", "credito universitario", "calculo",
+             "cursos avanzados", "clases avanzadas", "cursos acelerados"]],
+      harass: [["harassment", "harassed", "harass", "disability harassment", "bullying", "bullied", "bully", "bullies", "being bullied"],
+               ["acoso", "acoso escolar", "acosado", "acosada", "acosan", "hostigamiento", "intimidacion", "bullying", "le hacen bullying"]],
+      staff: [["counselor", "counselors", "school counselor", "school counselors", "guidance counselor", "guidance counselors", "psychologist", "psychologists", "school psychologist", "school psychologists",
+               "social worker", "social workers", "school social worker", "school social workers", "nurse", "nurses", "school nurse", "school nurses", "support staff",
+               "special education teachers", "special ed teachers", "sped teachers", "certified special education teachers"],
+              ["consejero", "consejeros", "consejera", "consejeras", "consejeros escolares", "orientador", "orientadores", "psicologo", "psicologos", "psicologa", "psicologo escolar", "psicologos escolares",
+               "trabajador social", "trabajadores sociales", "trabajadora social", "enfermera", "enfermeras", "enfermero", "enfermeros", "personal de apoyo", "maestros de educacion especial"]],
+      alg: [["algebra", "algebra 1", "algebra i", "algebra one", "8th grade algebra", "eighth grade algebra", "algebra in 8th grade", "algebra in middle school", "early algebra"],
+            ["algebra", "algebra 1", "algebra i", "algebra en 8", "algebra en octavo"]],
+      ret: [["held back", "hold back", "holding back", "kept back", "retention", "retained", "grade retention", "repeat a grade", "repeat the grade", "repeating a grade", "repeating the grade", "repeated a grade",
+             "repeat grade", "corporal punishment", "paddling", "paddled"],
+            ["repetir el grado", "repetir de grado", "repiten el grado", "repitio el grado", "repetir grado", "repetir el ano", "repite el ano", "repiten el ano", "castigo corporal", "castigos corporales"]]
+    },
+    sectionOf: {acc: "s-acc", harass: "s-sup", staff: "s-sup", alg: "s-sup", ret: "s-sup"},
+    // Which part (h3) of the support section answers each topic.
+    sectionPart: {harass: /harass|bull|acoso|intimid/i, staff: /staff|personal/i, alg: /lgebra/i, ret: /held back|repetir|corporal/i},
+    // The program a question names comes first: [question pattern (normalized text), sentence pattern].
+    sectionFocus: [[/\b(ap|advanced placement|colocacion avanzada)\b/, /\(AP\)/], [/\b(gifted|talented|dotad\w*|superdotad\w*|talentosos)\b/, /gifted|dotados/i],
+                   [/\b(dual|college credit|credito universitario|creditos universitarios)\b/, /dual/i], [/\b(calc|calculus|calculo)\b/, /calculus|cálculo/i]],
+    // Words in "unsupported" that these sections now answer when they appear with a section topic.
+    sectionCovers: ["bullying", "bullied", "acoso escolar", "staff", "staffing", "personal", "teacher", "teachers", "maestro", "maestros"],
+    sectionText: {
+      "s-acc": {t: ["Advanced courses and gifted programs", "Cursos avanzados y programas para dotados"],
+                about: ["Students with IEPs can take AP courses, join gifted programs, and take college courses in high school, and the IEP team can plan the supports. Each district page shows, for 2023–24, how many of every 100 students in AP courses, gifted programs, dual enrollment, and calculus have IEPs, beside how many of every 100 students at the same schools have IEPs. Name a district to see its figures, for example “AP classes in Newark, NJ”.",
+                        "Los estudiantes con IEP pueden tomar cursos AP, estar en programas para dotados y tomar cursos universitarios en la secundaria, y el equipo del IEP puede planear los apoyos. Cada página de distrito muestra, para 2023–24, cuántos de cada 100 estudiantes en cursos AP, programas para dotados, inscripción dual y cálculo tienen un IEP, junto a cuántos de cada 100 estudiantes en las mismas escuelas tienen un IEP. Nombre un distrito para ver sus cifras, por ejemplo «cursos AP en Newark, NJ»."],
+                none: ["The district's page has no figures on advanced courses or gifted programs for 2023–24. Its schools may not offer them, or the numbers were too small to show without risking students' privacy.",
+                       "La página del distrito no tiene cifras sobre cursos avanzados ni programas para dotados para 2023–24. Puede que sus escuelas no los ofrezcan, o que los números fueran demasiado pequeños para mostrarlos sin poner en riesgo la privacidad de los estudiantes."],
+                guide: ["guides/least-restrictive-environment/#advanced-courses-and-gifted-programs", "es/guias/ambiente-menos-restrictivo/#cursos-avanzados-y-programas-para-dotados"],
+                gt: ["Questions to ask the IEP team about advanced courses", "Preguntas para el equipo del IEP sobre cursos avanzados"]},
+      "s-sup": {t: ["Safety, support and staying on track", "Seguridad, apoyo y avance escolar"],
+                about: ["Each district page shows, for 2023–24, how many students were reported as harassed or bullied because of a disability, how many school counselors, psychologists, social workers, and nurses there are per 1,000 students, how many students with IEPs took Algebra I by grade 8, and how many were held back a grade, each beside other students. Name a district to see its figures, for example “bullying in Newark, NJ”.",
+                        "Cada página de distrito muestra, para 2023–24, cuántos estudiantes fueron reportados como víctimas de acoso o bullying por motivo de discapacidad, cuántos consejeros, psicólogos, trabajadores sociales y enfermeros escolares hay por cada 1,000 estudiantes, cuántos estudiantes con IEP tomaron Álgebra I en 8.º grado o antes y cuántos repitieron el grado, cada cifra junto a la de otros estudiantes. Nombre un distrito para ver sus cifras, por ejemplo «acoso escolar en Newark, NJ»."],
+                none: ["The district's page has no figures on this for 2023–24. The schools may not have reported it, or the numbers were too small to show without risking students' privacy.",
+                       "La página del distrito no tiene cifras sobre esto para 2023–24. Puede que las escuelas no lo informaran, o que los números fueran demasiado pequeños para mostrarlos sin poner en riesgo la privacidad de los estudiantes."]}
+    },
     // Words that are part of many district names, so they do not identify one district on their own.
     generic: "school schools district districts dist public isd sd usd cusd ccsd esd hsd psd ps msd rsd csd cisd cud ud sch schs cons consol ind indep unified consolidated independent city county central union elementary elem high local community comm area regional township twp boro borough board education of the joint r no co inc cs charter academy and for".split(" "),
     // Names that look like schools of choice; a plain place name usually means the public district instead.
@@ -1529,7 +1573,11 @@
       [/\b(state rating|determination|meets requirements|needs assistance|needs intervention|spp|apr|indicator|indicador|monitoring|monitoreo|supervision|supervis|oversight|ssip|systemic improvement|mejora sistemica)/,
        ["indicators", "indicators/18-general-supervision", "indicators/17-state-systemic-improvement-plan"], ["indicadores", "indicadores/18-supervision-general", "indicadores/17-plan-estatal-de-mejora-sistemica"]],
       [/\b(compliance|cumplimiento|quality of services|calidad de los servicios|is my district good|actually help|really working|beyond the numbers)/, ["beyond-compliance"], []],
-      [/\b(acronym|acronyms|acronimo|siglas|jargon|vocabulary|vocabulario|terms they use|words they use|palabras que usan|all these terms)/, ["glossary"], ["glosario"]]
+      [/\b(acronym|acronyms|acronimo|siglas|jargon|vocabulary|vocabulario|terms they use|words they use|palabras que usan|all these terms)/, ["glossary"], ["glosario"]],
+      [/\b(504 instead|instead of (an )?iep|504 (or|vs|versus) (an )?iep|iep (or|vs|versus) (a )?504|504 en (lugar|vez) de|en (lugar|vez) de (un )?iep)/, ["glossary", "indicators/11-timely-evaluation"], ["glosario", "indicadores/11-evaluacion-a-tiempo"]],
+      [/\b(gifted|talented|dotad|superdotad|talentos|2e|twice exceptional|doblemente excepcional|advanced placement|colocacion avanzada|ap (class|classes|course|courses|exam|exams)|(clases|calses|cursos|examen) ap|honors|honores|dual (enrollment|enrolment|credit)|inscripcion dual|advanced (class|classes|course|courses|coursework)|cursos avanzados|clases avanzadas|accelerated (class|classes|course|courses)|calculus|calculo\b)/,
+       ["least-restrictive-environment", "iep-meeting-questions"], ["ambiente-menos-restrictivo", "preguntas-reunion-iep"]],
+      [/\b(bull(y|ied|ies|ying)|bullynig|harass|acos(o|ado|ada|an)|hostiga|picked on|pick on|se burlan|teased|teasing)/, ["iep-meeting-questions", "dispute-resolution"], ["preguntas-reunion-iep", "resolucion-de-disputas"]]
     ],
     rankWords: [["best", "worst", "rank", "ranking", "ranked", "top", "highest", "lowest", "most", "least", "better", "good", "bad", "quality", "should i move", "which district is"],
                 ["mejor", "mejores", "peor", "peores", "ranking", "clasificacion", "mas alto", "mas baja", "mas bajo", "mas alta", "buena", "bueno", "mala", "malo", "calidad", "deberia mudarme"]],
@@ -1614,7 +1662,7 @@
       QA.stop.concat(QA.generic).forEach(function (w) { COMMON[w] = 1; });
       var addW = function (ph) { norm(ph).split(" ").forEach(function (w) { if (w.length > 2) COMMON[w] = 1; }); };
       var walk = function (o) { if (typeof o === "string") addW(o); else if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { walk(o[k]); }); };
-      [QA.topics, QA.groupWords, QA.definitions, QA.rankWords, QA.legalWords, QA.trendWords, QA.nationWords, QA.enrollWords, QA.catWords, QA.unsupported, QA.intents].forEach(walk);
+      [QA.topics, QA.groupWords, QA.definitions, QA.rankWords, QA.legalWords, QA.trendWords, QA.nationWords, QA.enrollWords, QA.catWords, QA.unsupported, QA.intents, QA.sectionWords].forEach(walk);
       QA.guideHints.forEach(function (h) { walk(h[0]); walk(h[1]); });
       (GUIDES || []).forEach(function (g) { g.s.forEach(function (x) { norm(x.h + " " + x.x).split(" ").forEach(function (w) { if (w.length > 1) COMMON[w] = 1; }); }); });
       return COMMON;
@@ -1824,6 +1872,44 @@
         (e != null ? " · " + e.toLocaleString("en-US") + tr(" students", " estudiantes") : "") + "</p>" + districtSentences(i, keys) +
         '<p class="qa-more"><a href="' + BASE + (ES ? "es/distrito/" : "district/") + DATA.ids[i] + '/">' + tr("Open the full district profile", "Abrir el perfil completo del distrito") + "</a></p></section>";
     }
+    // Topics with their own section on the district page (advanced courses; safety and support) are not in values.json:
+    // the answer reads the section's sentences from the district's page, so it always says what the page says.
+    var PAGES = {};
+    function secIds(topics) { var o = []; topics.forEach(function (k) { var s = QA.sectionOf[k]; if (s && o.indexOf(s) < 0) o.push(s); }); return o; }
+    function sectionLines(i, topics, q) {
+      var url = BASE + (ES ? "es/distrito/" : "district/") + DATA.ids[i] + "/";
+      if (!PAGES[url]) PAGES[url] = fetch(url).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; });
+      return PAGES[url].then(function (h) {
+        var doc = h ? new DOMParser().parseFromString(h, "text/html") : null, out = {};
+        var txt = function (el) { return el.textContent.replace(/\s+/g, " ").trim(); };
+        secIds(topics).forEach(function (sid) {
+          var h2 = doc && doc.getElementById(sid), sec = h2 && h2.closest("section"), lines = [];
+          if (sec) {
+            var want = topics.filter(function (k) { return QA.sectionOf[k] === sid && QA.sectionPart[k]; }), h3s = sec.querySelectorAll("h3");
+            if (want.length && h3s.length) {
+              Array.prototype.forEach.call(h3s, function (h3) {
+                var ul = h3.nextElementSibling;
+                if (ul && ul.matches("ul.plain") && want.some(function (k) { return QA.sectionPart[k].test(h3.textContent); }))
+                  Array.prototype.forEach.call(ul.children, function (li) { lines.push(txt(li)); });
+              });
+            } else Array.prototype.forEach.call(sec.querySelectorAll("ul.plain > li"), function (li) { lines.push(txt(li)); });
+          }
+          var focus = QA.sectionFocus.filter(function (f) { return f[0].test(q || ""); }).map(function (f) { return f[1]; });
+          var hit = function (x) { return focus.some(function (rx) { return rx.test(x); }) ? 0 : 1; };
+          if (focus.length) lines = lines.map(function (x, n) { return [x, n]; }).sort(function (a, b) { return hit(a[0]) - hit(b[0]) || a[1] - b[1]; }).map(function (a) { return a[0]; });
+          out[sid] = lines.slice(0, 8);
+        });
+        return out;
+      });
+    }
+    function sectionCard(i, sid, lines) {
+      var S = QA.sectionText[sid], u = BASE + (ES ? "es/distrito/" : "district/") + DATA.ids[i] + "/" + (lines.length ? "#" + sid : "");
+      return '<section class="qa-card" aria-label="' + esc(DATA.names[i][0]) + '"><h4>' + districtLink(i) + '</h4><p class="sub">' + esc(place(i)) + " · " + esc(S.t[L]) + " · 2023–24</p>" +
+        (lines.length ? '<ul class="qa-list">' + lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(S.none[L]) + "</p>") +
+        '<p class="qa-more"><a href="' + u + '">' + (lines.length ? tr("See the chart and what these figures mean", "Ver el gráfico y qué significan estas cifras") : tr("Open the full district profile", "Abrir el perfil completo del distrito")) + "</a>" +
+        (S.guide ? ' · <a href="' + BASE + S.guide[L] + '">' + esc(S.gt[L]) + "</a>" : "") + "</p></section>";
+    }
+    function sectionAbout(sid) { var S = QA.sectionText[sid]; return linkCard(esc(S.t[L]), esc(S.about[L]), S.guide ? [[BASE + S.guide[L], esc(S.gt[L])]] : []); }
     function compareTable(list, keys) {
       var st = DATA.names[list[0]][1], same = list.every(function (i) { return DATA.names[i][1] === st; }), ss = same ? stateStats(st) : null;
       var h = '<div class="table-wrap" tabindex="0" role="region" aria-label="' + tr("Comparison", "Comparación") + '"><table class="qa-table"><caption>' +
@@ -1958,7 +2044,7 @@
     function allPhrases() {
       if (ALLPH) return ALLPH;
       var out = [], walk = function (o) { if (typeof o === "string") out.push(norm(o)); else if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { walk(o[k]); }); };
-      [QA.topics, QA.groupWords, QA.enrollWords, QA.catWords, QA.unsupported, QA.intents, QA.rankWords, QA.trendWords, QA.nationWords, QA.offtopic].forEach(walk);
+      [QA.topics, QA.groupWords, QA.enrollWords, QA.catWords, QA.unsupported, QA.intents, QA.rankWords, QA.trendWords, QA.nationWords, QA.offtopic, QA.sectionWords].forEach(walk);
       ALLPH = out.filter(function (x) { return x; }).sort(function (a, b) { return b.length - a.length; });
       return ALLPH;
     }
@@ -2078,12 +2164,23 @@
         });
       });
       var enroll = has(text, both(QA.enrollWords)), cat = has(text, both(QA.catWords)), unsup = has(text, both(QA.unsupported));
+      // Topics answered from their own district-page sections (AP, gifted, bullying, counselors, algebra, held back).
+      var secs = [], secPh = [];
+      Object.keys(QA.sectionWords).forEach(function (k) {
+        if (!has(text, both(QA.sectionWords[k]))) return;
+        secs.push(k); both(QA.sectionWords[k]).forEach(function (p) { if ((" " + text + " ").indexOf(" " + p + " ") >= 0 && secPh.indexOf(p) < 0) secPh.push(p); });
+      });
+      if (secs.length) {
+        if (unsup && QA.sectionCovers.indexOf(unsup) >= 0) unsup = "";
+        if (enroll && secPh.some(function (p) { return (" " + p + " ").indexOf(" " + enroll + " ") >= 0; })) enroll = "";
+      }
       var intent = {}; Object.keys(QA.intents).forEach(function (k) { var h = has(text, both(QA.intents[k])); if (h) intent[k] = h; });
       // 1. what topics were asked about
       var keys = [], t = text;
       if (enroll) t = strip(t, enroll);
       if (cat) t = strip(t, cat);
       if (unsup) t = strip(t, unsup);
+      secPh.sort(function (a, b) { return b.length - a.length; }).forEach(function (p) { while ((" " + t + " ").indexOf(" " + p + " ") >= 0) t = strip(t, p); });
       var phrases = [];
       Object.keys(QA.topics).forEach(function (k) { QA.topics[k][L].concat(L ? QA.topics[k][0] : QA.topics[k][1]).forEach(function (p) { phrases.push([p, "m", k]); }); });
       Object.keys(QA.groupWords).forEach(function (g) { QA.groupWords[g][L].concat(L ? QA.groupWords[g][0] : QA.groupWords[g][1]).forEach(function (p) { phrases.push([p, "g", g]); }); });
@@ -2100,6 +2197,8 @@
       groupsHit.forEach(function (g) { if (g !== "overview") QA.groups[g].forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
       if (enroll) { keys.unshift("_enroll"); if (keys.indexOf("id_rate") < 0) keys.splice(1, 0, "id_rate"); }
       if (cat && keys.indexOf("id_rate") < 0) keys.push("id_rate");
+      // "Do kids with IEPs take AP classes?": the IEP words name the students the section is about, not a second question.
+      if (secs.length && keys.every(function (k) { return k === "id_rate" || k === "_enroll"; })) keys = [];
       Object.keys(intent).forEach(function (k) { both(QA.intents[k]).forEach(function (ph) { if ((" " + t + " ").indexOf(" " + ph + " ") >= 0) t = strip(t, ph); }); });
       var rank = has(t, both(QA.rankWords)), legal = has(text, both(QA.legalWords)), trend = has(t, both(QA.trendWords)), nation = has(t, both(QA.nationWords));
       var off = has(text, both(QA.offtopic)); if (off) t = strip(t, off);
@@ -2166,7 +2265,7 @@
         if (!pickId && pmc && INDEX[pmc[1]] != null && list.length >= 1 && list.length < 4 && list.indexOf(INDEX[pmc[1]]) < 0 &&
             (intent.compare || /\b(compare|compared|comparison|vs|versus|against|comparar|comparado|comparacion|contra|frente)\b/.test(text))) { list.unshift(INDEX[pmc[1]]); ctxUsed = true; }
         // A place name with words the atlas does not know ("how do I cook rice"): ask before showing a district's figures.
-        var suggest = !ctxUsed && !pickId && list.length === 1 && aliasList.indexOf(list[0]) < 0 && !zips.length && !keys.length && !stHit && !Object.keys(intent).length && !legal && !cat && !unsup && !rank && !trend && !gloss.length && left.length >= 1;
+        var suggest = !ctxUsed && !pickId && list.length === 1 && aliasList.indexOf(list[0]) < 0 && !zips.length && !keys.length && !stHit && !Object.keys(intent).length && !legal && !cat && !unsup && !rank && !trend && !gloss.length && !secs.length && left.length >= 1;
         if (off && !keys.length && !legal && !gloss.length && !cat) { kind = "offtopic"; }
         if (!keys.length && pickId && lastKeys) keys = lastKeys;
         lastKeys = keys.slice();
@@ -2209,9 +2308,17 @@
         var stWords = {}; Object.keys(STATES).forEach(function (f) { norm(STATES[f][1] + " " + (ST_ES[STATES[f][1]] || "")).split(" ").forEach(function (w) { stWords[w] = 1; }); });
         var extra = placeWords(text).filter(function (w) { return w.length > 2 && !fl2[w] && !nameToks[w] && !stWords[w] && (!stHit || w !== stHit.phrase); });
         var situational = story || (rxRels.length > 0 && extra.length >= 1 && text.split(" ").length >= 6);
+        // "How many kids with IEPs take AP classes in Newark" asks for figures, not about a situation.
+        if (secs.length && placeAnswer && !story && /\b(how many|how often|percent|percentage|share|rate|rates|number|figures|data|stats|statistics|do (kids|students|children)|are (kids|students|children)|take|taking|enrolled|participate|access|cuantos|cuantas|porcentaje|cifras|datos|tasa|estadisticas|toman|participan|estan en|tienen acceso)\b/.test(text)) situational = false;
+        var secOnly = secs.length > 0 && !keys.length, secAbout = false;
         var gRes = (ambiguous && !list.length && !story) || intentOnly || quiet ? [] : (legal || situational || listHints.length || (hintRels.length && !placeAnswer) || (!list.length && !stHit && !nation && !keys.length && !defKey && text.split(" ").length > 4) || (keys.length && !list.length && !stHit && !nation && !defKey)) ? guideSearch(text, hintRels) : [];
         var defP = defKey && !gloss.length && kind !== "offtopic" ? termBlock(defKey) : Promise.resolve("");
-        return defP.then(function (defHTML) {
+        var secTargets = secs.length && kind !== "offtopic" && !suggest && !(ambiguous && !list.length) ? list.slice(0, 4) : [];
+        var secP = secTargets.length ? Promise.all(secTargets.map(function (i) { return sectionLines(i, secs, text); })) : Promise.resolve(null);
+        var secPush = function (i) { var d = secData && secData[secTargets.indexOf(i)]; if (d) secIds(secs).forEach(function (sid) { parts.push(sectionCard(i, sid, d[sid] || [])); }); };
+        var secData = null;
+        return Promise.all([defP, secP]).then(function (pr) {
+          var defHTML = pr[0]; secData = pr[1];
           if (defHTML) parts.push(defHTML);
           if (gloss.length) parts.push(glossCard(gloss));
           if (rank && kind !== "offtopic") notes.push(tr("IDEA Atlas does not rank or grade districts. The figures describe what was reported, not the quality of a district's services, so the closest answer is to show where a district sits next to the typical district.",
@@ -2229,13 +2336,16 @@
           } else if (list.length >= 2) {
             if (ambiguous) notes.push(tr("One name matched several districts, so it was left out. Add the state to include it.", "Un nombre coincidió con varios distritos y se dejó fuera. Agregue el estado para incluirlo."));
             if (list.length > 4) notes.push(tr("Up to four districts fit side by side, so the first four are shown.", "Caben hasta cuatro distritos lado a lado, así que se muestran los primeros cuatro."));
-            kind = "compare"; parts.push(compareTable(list.slice(0, 4), showKeys));
+            kind = "compare"; if (!secOnly) parts.push(compareTable(list.slice(0, 4), showKeys)); list.slice(0, 4).forEach(secPush);
             summary = tr("Comparison of ", "Comparación de ") + list.slice(0, 4).length + tr(" districts.", " distritos.");
           } else if (list.length === 1 && !(allStates.length >= 2 && !pickId)) {
-            kind = "district"; parts.push(districtBlock(list[0], showKeys));
+            kind = "district"; if (!secOnly) parts.push(districtBlock(list[0], showKeys)); secPush(list[0]);
             if (trend) parts.push('<p class="qa-more">' + tr("Trend lines for this district are on its profile, and national and state trends are on the ", "Las tendencias de este distrito están en su perfil, y las del país y los estados en la página de ") +
               '<a href="' + BASE + (ES ? "es/historia/" : "history/") + '">' + tr("History page", "Historia") + "</a>.</p>");
             summary = tr("Figures for ", "Cifras de ") + DATA.names[list[0]][0] + ".";
+          } else if (secOnly && !gloss.length && !story) {
+            kind = "info"; secAbout = true; secIds(secs).forEach(function (sid) { parts.push(sectionAbout(sid)); });
+            summary = tr("Where to find these figures.", "Dónde encontrar estas cifras.");
           } else if (allStates.length >= 2) {
             kind = "states"; parts.push('<section class="qa-card"><h4>' + (function (a) { return a.length > 1 ? a.slice(0, -1).join(", ") + tr(" and ", " y ") + a[a.length - 1] : a[0]; })(allStates.slice(0, 4).map(function (x) { return esc(stName(x.code)); })) + "</h4>" + stateCompare(allStates.slice(0, 4), showKeys) + "</section>");
             summary = tr("State comparison.", "Comparación de estados.");
@@ -2257,8 +2367,8 @@
           if (cat) notes.push(H("Counts by disability category, such as autism or specific learning disabilities, are on each district's profile, in the section on federal categories.",
                                 "Las cifras por categoría de discapacidad, como autismo o discapacidades específicas de aprendizaje, están en el perfil de cada distrito, en la sección de categorías federales.") +
             (list.length === 1 ? ' <a href="' + BASE + (ES ? "es/distrito/" : "district/") + DATA.ids[list[0]] + '/#categories">' + H("Open the categories for ", "Abrir las categorías de ") + esc(DATA.names[list[0]][0]) + "</a>." : ""));
-          if (unsup) notes.push(H("IDEA Atlas does not have figures on " + esc(unsup) + ". It covers who receives special education services, where students learn, graduation and dropping out, discipline, restraint and seclusion, Section 504 plans, spending, and child poverty.",
-                                  "IDEA Atlas no tiene cifras sobre " + esc(unsup) + ". Cubre quiénes reciben servicios de educación especial, dónde aprenden, la graduación y el abandono escolar, la disciplina, la sujeción y el aislamiento, los planes 504, el gasto y la pobreza infantil."));
+          if (unsup) notes.push(H("IDEA Atlas does not have figures on " + esc(unsup) + ". It covers who receives special education services, where students learn, graduation and dropping out, discipline, restraint and seclusion, Section 504 plans, advanced courses and gifted programs, bullying, support staff, Algebra I, being held back, spending, and child poverty.",
+                                  "IDEA Atlas no tiene cifras sobre " + esc(unsup) + ". Cubre quiénes reciben servicios de educación especial, dónde aprenden, la graduación y el abandono escolar, la disciplina, la sujeción y el aislamiento, los planes 504, los cursos avanzados y programas para dotados, el acoso escolar, el personal de apoyo, Álgebra I, la repetición de grado, el gasto y la pobreza infantil."));
           var slugOf = function (fips) { return norm(ES ? (ST_ES[STATES[fips][1]] || STATES[fips][1]) : STATES[fips][1]).replace(/ /g, "-"); };
           if (intent.about) parts.push(linkCard(H("Where the figures come from", "De dónde vienen las cifras"),
             H("Every figure comes from public federal data: the IDEA reports states file each year, the Civil Rights Data Collection, the Census Bureau's finance and poverty estimates, and school district directories. Each figure shows its own school year. The atlas is checked monthly and rebuilt when agencies post new files.",
@@ -2291,8 +2401,8 @@
           if (!parts.length && !gRes.length && intent.thanks && fewWords) parts.push(/thank|thx|gracias/.test(text) ? linkCard(H("You're welcome", "De nada"), H("Ask another question any time.", "Haga otra pregunta cuando quiera."), [])
             : linkCard(H("Anything else?", "¿Algo más?"), H("Ask about a district, a state, or a situation, in your own words.", "Pregunte sobre un distrito, un estado o una situación, con sus propias palabras."), []));
           if (!parts.length && !gRes.length && intent.help) parts.push(linkCard(H("What you can ask", "Qué puede preguntar"),
-            H("Name a district, a ZIP code, a state, or “nationally”, and a topic: students with IEPs, 504 plans, general classes or separate settings, graduation, dropping out, suspensions, restraint and seclusion, police referrals, spending, or poverty. Or describe a situation, and the right guide sections will appear.",
-              "Nombre un distrito, un código postal, un estado o «todo el país», y un tema: estudiantes con IEP, planes 504, clase general o lugares separados, graduación, abandono escolar, suspensiones, sujeción y aislamiento, remisiones a la policía, gasto o pobreza. O describa una situación y aparecerán las secciones de las guías que corresponden."),
+            H("Name a district, a ZIP code, a state, or “nationally”, and a topic: students with IEPs, 504 plans, general classes or separate settings, graduation, dropping out, suspensions, restraint and seclusion, police referrals, AP and gifted programs, bullying, counselors, spending, or poverty. Or describe a situation, and the right guide sections will appear.",
+              "Nombre un distrito, un código postal, un estado o «todo el país», y un tema: estudiantes con IEP, planes 504, clase general o lugares separados, graduación, abandono escolar, suspensiones, sujeción y aislamiento, remisiones a la policía, cursos AP y programas para dotados, acoso escolar, consejeros, gasto o pobreza. O describa una situación y aparecerán las secciones de las guías que corresponden."),
             [[BASE + (ES ? "es/ayuda/" : "help/"), H("Help using the atlas", "Ayuda para usar el atlas")]]));
           if ((defHTML || gloss.length) && kind === "nomatch") kind = "definition";
           if (parts.length && kind === "nomatch") kind = "info";
@@ -2338,6 +2448,7 @@
           else if (kind === "definition") lead = tr("Here’s what that means, in plain language.", "Esto es lo que significa, en palabras sencillas.");
           else if (kind === "choose") lead = tr("A few districts share that name. Which one did you mean?", "Varios distritos tienen ese nombre. ¿Cuál quiso decir?");
           else if (kind === "guides") lead = tr("These parts of the guides should help.", "Estas partes de las guías pueden ayudar.");
+          else if (secAbout) lead = tr("Here’s what the atlas shows on this, district by district.", "Esto es lo que muestra el atlas sobre esto, distrito por distrito.");
           var bodyHTML = (lead ? '<p class="qa-lead">' + lead + "</p>" : "") + notes.map(function (n) { return '<p class="qa-note">' + n + "</p>"; }).join("") + parts.join("");
           if (dry) return {kind: kind, lead: lead, html: bodyHTML, summary: summary, n: list.length, ids: list.map(function (i) { return DATA.ids[i]; }), amb: ambiguous ? ambiguous.length : 0,
             guides: gRes.map(function (d) { return d.g.r; }), st: stHit ? stHit.code : "", sts: allStates.map(function (x) { return x.code; }), unsup: unsup || "", def: defKey || "", defn: gloss.map(function (e) { return e.t; }).join(" | "),

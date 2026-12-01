@@ -63,6 +63,20 @@ The figure also says nothing about preschool. Children ages 3 to 5 are measured 
 - How does the district's figure compare with its state, and does the district know why?
 - Are students in special classes taking part in lunch, recess, clubs, and field trips with everyone else?
 
+## Advanced courses and gifted programs
+
+Learning alongside classmates includes the most demanding classes. An IEP and advanced coursework can go together: a student can need specially designed instruction or accommodations in one area and be ready for an Advanced Placement (AP) course, a gifted and talented program, or dual enrollment in another. Accommodations change how a student learns or shows what they know, not what they are expected to learn, so they can fit an advanced class. Some students are both gifted and have a disability, sometimes called twice-exceptional.
+
+On any district page, open "Advanced courses and gifted programs." For the 2023–24 school year, it shows how many of every 100 students in each program have IEPs, beside how many of every 100 students at the same schools have IEPs. If students with IEPs took part as often as other students, the two figures would be about the same. When the first is much lower, students with IEPs are enrolled less often than their share of those schools would suggest. The figures count enrollment, not how students do, and schools that do not offer a program are left out of its figure.
+
+Questions families can ask the IEP team:
+
+- In which subjects is my child ready for more challenge, and what would make an advanced course work?
+- Which accommodations and supports in the IEP will carry into the advanced class, and how will the teacher learn about them?
+- How do students qualify for AP courses, the gifted program, or dual enrollment here, and how is my child being considered?
+- Who at the school asks the College Board for accommodations on AP exams, and by when?
+- How does the district's figure for students with IEPs in advanced courses compare with their share of the same schools, and does the district know why?
+
 ## Beyond compliance
 
 Thomas Skrtic described special education as one way that schools, organized around standard programs, handle students who do not fit those programs: by moving them somewhere else (Skrtic, 1991a). On that view, a low figure is less about individual students and more about how the school is organized, and more paperwork will not change it. Skrtic argued for schools that work as collaborative problem-solving teams instead (Skrtic, 1991b).
@@ -80,3 +94,4 @@ Dianne Ferguson, Elizabeth Kozleski, and Anne Smith treated inclusive schooling 
 - Skrtic, T. M. (1991a). *Behind special education: A critical analysis of professional culture and school organization*. Love Publishing.
 - Skrtic, T. M. (1991b). The special education paradox: Equity as the way to excellence. *Harvard Educational Review, 61*(2), 148–206.
 - U.S. Department of Education, IDEA Part B educational environments data, 2024–25, as shown in IDEA Atlas.
+- U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection, 2023–24 (advanced courses and gifted programs), as shown in IDEA Atlas.
