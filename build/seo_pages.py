@@ -1,7 +1,10 @@
 """Search helpers for district pages, shared by the English and Spanish builders.
 
-- thin(): a district page with almost no reported figures. It stays on the site for visitors, but carries
-  "noindex, follow" and is left out of the sitemaps, so search engines spend their time on pages with data.
+- mark_thin(): a district page with almost no reported figures (FEW). Each one opens with "About this
+  organization" (build/agency_section.py): what the organization is, where its students' figures are counted,
+  and how to reach it. reindex() then keeps "noindex, follow" (and leaves out of the sitemaps, THIN) every
+  few-figure page without content of its own beyond that template: indexable only with a linked list of member
+  districts, civil rights figures, or at least one open school and a working website.
 - lead(): a plain opening sentence built from the district's own figures, so no two pages open alike and the
   words people search with ("special education", "IEP", the district's name and town) come first.
 - seo_title(): the browser and search-result title, with "IEP" where it fits.
@@ -14,7 +17,8 @@ import pandas as pd
 
 E = html.escape
 MIN_FIGURES = 3          # fewer reported figures than this = a thin page
-THIN: set[str] = set()   # filled by site.py main()
+FEW: set[str] = set()    # fewer than MIN_FIGURES reported figures; filled by site.py main()
+THIN: set[str] = set()   # noindex and left out of the sitemaps: FEW pages with nothing else of substance
 
 
 def count_figures(r, keys, STATUS) -> int:
@@ -27,12 +31,21 @@ def count_figures(r, keys, STATUS) -> int:
 
 
 def mark_thin(d, keys, STATUS) -> int:
-    THIN.clear()
+    FEW.clear(); THIN.clear()
     for r in d.itertuples(index=False):
         rr = r._asdict()
         if count_figures(rr, keys, STATUS) < MIN_FIGURES:
-            THIN.add(rr["leaid"])
-    return len(THIN)
+            FEW.add(rr["leaid"])
+    THIN.update(FEW)
+    return len(FEW)
+
+
+def reindex(substantive) -> tuple[int, int]:
+    """substantive(leaid) -> True when a few-figure page has content of its own (agency_section.substantive).
+    Returns (indexable, noindex)."""
+    THIN.clear()
+    THIN.update(x for x in FEW if not substantive(x))
+    return len(FEW) - len(THIN), len(THIN)
 
 
 def robots(leaid: str) -> str:

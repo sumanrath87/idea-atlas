@@ -513,8 +513,11 @@ def main() -> int:
     import access_section
     access_section.load(dict(zip(d.leaid, d.state)))
     import seo_pages
-    print(f"Thin district pages (noindex, left out of sitemaps): {seo_pages.mark_thin(d, [m[0] for m in MEASURES], STATUS):,}")
+    print(f"District pages with fewer than {seo_pages.MIN_FIGURES} figures: {seo_pages.mark_thin(d, [m[0] for m in MEASURES], STATUS):,}")
     __import__("support_section").load(dict(zip(d.leaid, d.state)))
+    __import__("agency_section").load(d)
+    print("  of these, indexable (member list, civil rights figures, or open schools and a website): {:,}; "
+          "noindex and out of the sitemaps: {:,}".format(*seo_pages.reindex(__import__("agency_section").substantive)))
     keys = [m[0] for m in MEASURES]
     units = {m[0]: m[4] for m in MEASURES}
 
@@ -1427,6 +1430,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 {__import__("seo_pages").lead(r, name, (r.city.title() + ", " + st_full) if isinstance(r.city, str) and r.city else st_full, (gl if gl == gh else f"{gl} to {gh}") if gl and gh else "", st_med["id_rate"].get(r.state), "en")}
 <dl class="facts">{''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in meta)}</dl>
 {enrich.byline_html("en")}
+{__import__('agency_section').section(r.leaid, 'en', r, BASE)}
 <div class="page-tools"><button type="button" data-print>Print this page</button>
   <button type="button" data-expand>Show all detail</button>
   <a class="button secondary" href="{BASE}compare/?ids={r.leaid}">Compare with other districts</a></div>

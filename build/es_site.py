@@ -134,10 +134,11 @@ CAT_ES = {"Specific learning disability": "Discapacidad específica del aprendiz
 STATUS_ES = {"at least": "al menos", "Withheld for privacy": "retenido por privacidad", "Fewer than 10 students": "menos de 10 estudiantes",
              "Flagged for data quality": "marcado por la calidad de los datos", "Not reported": "no se informó", "No students in this group": "no hay estudiantes en este grupo"}
 TYPE_ES = {"Regular public school district that is not a component of a supervisory union": "Distrito escolar público",
-           "Regular public school district that is a component of a supervisory union": "Distrito escolar público (parte de una unión supervisora)",
+           "Regular public school district that is a component of a supervisory union": "Distrito escolar público (parte de una unión de supervisión)",
            "Independent charter district": "Distrito de escuelas chárter", "Service agency": "Agencia regional de servicios",
            "Specialized public school district": "Distrito escolar público especializado", "Other local education agency": "Otra agencia educativa local",
            "State operated agency": "Agencia escolar del estado", "Federal operated agency": "Agencia escolar federal",
+           "Supervisory union": "Unión de supervisión",
            "Combined record of 32 districts": "Registro combinado de 32 distritos"}
 DET_ES = {"Meets requirements": "Cumple los requisitos", "Needs assistance": "Necesita ayuda", "Needs intervention": "Necesita intervención",
           "Needs substantial intervention": "Necesita intervención sustancial", "Not available": "No disponible"}
@@ -325,6 +326,7 @@ def district_es(r, cd: dict, st_med, *, BASE, page, fmt, STATUS, pd, VERSION, AT
 {__import__("seo_pages").lead(r, name, (r.city.title() + ", " + state) if isinstance(r.city, str) and r.city else state, (gl if gl == gh else f"{gl} a {gh}") if gl and gh else "", st_med["id_rate"].get(r.state), "es")}
 <dl class="facts">{''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in facts)}</dl>
 {enrich.byline_html("es")}
+{__import__('agency_section').section(r.leaid, 'es', r, BASE)}
 <div class="page-tools"><button type="button" data-print>Imprimir esta página</button>
   <a class="button secondary" href="{en}" hreflang="en">Ver todas las cifras y tablas (en inglés)</a></div>
 {parent_note}{nice_kids}

@@ -1019,3 +1019,26 @@ section[aria-labelledby="s-acc"] > .note, .sup-sec > .note { font-size: .95rem; 
 }
 /* Long web addresses (for example in "Cite this page") wrap instead of widening the page on phones */
 main p, main li, main dd { overflow-wrap: break-word; }
+/* About this organization (build/agency_section.py): first on pages with few figures. Headings, sentences and the
+   quiet note follow the Safety and support section (.sup-sec); member districts reuse the nearby-district list. */
+.org-sec { margin-bottom: 2.2rem; }
+.org-sec > p { max-width: var(--measure); }
+.org-sec .fig { font-weight: 600; color: var(--ink); }
+.org-sec .org-hint { font-size: .88rem; color: var(--muted); margin: -.1rem 0 .4rem; }
+.org-sec ul.org-members { max-width: 40rem; margin: .2rem 0 1rem; }
+dl.org-contact { margin: .2rem 0 1rem; padding: 0; max-width: 40rem; border-top: 1px solid var(--rule); }
+dl.org-contact div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+dl.org-contact dt { flex: 0 0 8.5rem; font-size: .84rem; color: var(--muted); }
+dl.org-contact dd { flex: 1 1 14rem; margin: 0; min-width: 0; color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.org-places { font-size: .95rem; }
+.org-sec + .page-tools { margin-top: 0; }
+/* The compact contact line under the byline on pages with figures */
+.org-line { margin: -.7rem 0 1.3rem; font-size: .86rem; line-height: 1.5; color: var(--muted); max-width: 46rem; }
+.org-line-k { color: var(--ink-2); }
+.org-line a { color: var(--ink-2); text-underline-offset: .18em; }
+.org-line a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+@media (max-width: 34rem) { dl.org-contact dt { flex-basis: 100%; } }
+@media print { .org-line a, dl.org-contact a { text-decoration: none; } dl.org-contact div { break-inside: avoid; } }
+
+/* Long names without spaces (for example "Clay/Cwford/Jsper/Lwrnce/Rhland") wrap instead of widening the page on phones */
+main h1, main h2 { overflow-wrap: break-word; }
