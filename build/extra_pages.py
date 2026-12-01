@@ -694,3 +694,38 @@ def not_found_page(*, page, BASE) -> str:
 """
     return page("Page not found", body, desc="This page could not be found. Search for a district or start from the IDEA Atlas home page.",
                 path=BASE + "404.html", scripts=("atlas.js",), extra_head='<meta name="robots" content="noindex">')
+
+
+def not_found_page_es(*, page, BASE) -> str:
+    """The Spanish site's page-not-found (build/split_es.py moves it to the Spanish site's /404.html)."""
+    body = f"""
+<h1>No encontramos esa página</h1>
+<p class="lede">Puede que la dirección esté mal escrita o que la página se haya movido. Puede buscar un distrito abajo o empezar en una de estas páginas.</p>
+<section aria-labelledby="find-h" class="panel">
+  <h2 id="find-h">Buscar un distrito</h2>
+  <form id="search-form" role="search" novalidate>
+    <label for="q">Código postal o nombre del distrito</label>
+    <div class="row">
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="q-hint">
+      <button type="submit">Buscar</button>
+    </div>
+    <p id="q-hint" class="hint">Por ejemplo, 07042 o Montclair.</p>
+  </form>
+  <div id="results" aria-live="polite"></div>
+</section>
+<section aria-labelledby="go-h">
+  <h2 id="go-h">Otros lugares para empezar</h2>
+  <ul>
+    <li><a href="{BASE}es/">La página principal del atlas</a></li>
+    <li><a href="{BASE}es/estados/">Todos los estados</a></li>
+    <li><a href="{BASE}es/guias/">Guías en palabras sencillas</a></li>
+    <li><a href="{BASE}es/informe/">Preparar un informe</a></li>
+  </ul>
+</section>
+<section aria-labelledby="en-h" lang="en">
+  <h2 id="en-h">Looking for the English version?</h2>
+  <p>We could not find that page. You can <a href="{BASE}">search for a district in English</a> or see <a href="{BASE}states/">every state</a>.</p>
+</section>
+"""
+    return page("Página no encontrada", body, desc="No se encontró esta página. Busque un distrito o empiece en la página principal de IDEA Atlas.",
+                path=BASE + "es/404.html", scripts=("atlas.js",), lang="es", extra_head='<meta name="robots" content="noindex">')

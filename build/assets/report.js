@@ -111,7 +111,14 @@
     p.go = "1";
     return new URLSearchParams(p).toString();
   }
-  function reportLink(es) { return location.origin + BASE + ((es == null ? ES : es) ? "es/informe/" : "report/") + "?" + params(); }
+  // The Spanish pages live on their own site (es.atlas.sumanrath.org); the English pages stay on the main one.
+  function originFor(es) {
+    var o = location.origin, onEs = /^es\./.test(location.hostname);
+    if (onEs && !es) return o.replace("//es.", "//");
+    if (!onEs && es && /(^|\.)sumanrath\.org$/.test(location.hostname)) return o.replace("//", "//es.");
+    return o;
+  }
+  function reportLink(es) { es = es == null ? ES : es; return originFor(es) + BASE + (es ? "es/informe/" : "report/") + "?" + params(); }
 
   function init() {
     A = window.ATLAS; if (!A) return;
@@ -711,7 +718,7 @@
           tr("Civil rights figures are summed from schools to districts; a count of -9 in 2023–24 is read as zero.", "Las cifras de derechos civiles se suman de las escuelas al distrito; un conteo de -9 en 2023–24 se lee como cero."),
           tr("Medians and the middle half (25th to 75th percentile) use districts with a figure.", "Las medianas y la mitad central (percentiles 25 a 75) usan los distritos con cifra."),
           tr("Trend years where a state reported in an unusual way are left out. Spending is in 2024 dollars (CPI-U).", "Los años de tendencia en que un estado informó de forma inusual se omiten. El gasto está en dólares de 2024 (IPC-U).")
-        ].map(esc)) + "<p>" + tr("Full methods: ", "Métodos completos: ") + "<strong>" + location.origin + BASE + "methods/</strong>. " + tr("Data files: ", "Archivos de datos: ") + "<strong>" + location.origin + BASE + "download/</strong> " + tr("and", "y") + " <strong>https://doi.org/" + DOI + "</strong>.</p>");
+        ].map(esc)) + "<p>" + tr("Full methods: ", "Métodos completos: ") + "<strong>" + originFor(false) + BASE + "methods/</strong>. " + tr("Data files: ", "Archivos de datos: ") + "<strong>" + originFor(false) + BASE + "download/</strong> " + tr("and", "y") + " <strong>https://doi.org/" + DOI + "</strong>.</p>");
     }
 
     var tocHtml = '<nav class="rpt-toc" aria-labelledby="r-toc-h"><h2 id="r-toc-h">' + tr("Contents", "Contenido") + "</h2><ol>" + toc.map(function (x) { return '<li><a href="#' + x[0] + '">' + esc(x[1]) + "</a></li>"; }).join("") + "</ol>" +

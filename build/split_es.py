@@ -126,7 +126,7 @@ def rewrite_es(text: str) -> str:
 
     def local(m):
         attr, path = m.group(1), m.group(2)
-        if path.startswith(KEEP_LOCAL) or path == "":
+        if path.startswith(KEEP_LOCAL):
             return m.group(0)
         return f'{attr}="{EN}/{path}"'
     return re.sub(r'\b(href|action)="/(?!/)([^"]*)"', local, text)
@@ -142,6 +142,11 @@ def main() -> int:
     src = SITE / "es"
     if not src.is_dir():
         print("No site/es folder: run build/site.py first", file=sys.stderr)
+        return 1
+    first = src / "index.html"
+    if first.exists() and 'http-equiv="refresh"' in first.read_text(encoding="utf-8"):
+        # a second run would copy the forwarding pages over the Spanish site
+        print("site/es holds forwarding pages already (split done): run build/site.py first", file=sys.stderr)
         return 1
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -225,8 +230,11 @@ def main() -> int:
     (OUT / "llms.txt").write_text(LLMS_ES.format(en=EN, es=ES), encoding="utf-8")
     (OUT / "CNAME").write_text(ES.split("://", 1)[1] + "\n", encoding="utf-8")
     (OUT / "index.html").write_text(STUB.format(u=html.escape(f"{ES}/es/")), encoding="utf-8")
-    nf = OUT / "es" / "404.html"
-    if not nf.exists() and (SITE / "404.html").exists():
+    nf = OUT / "es" / "404.html"            # GitHub Pages serves only /404.html: the Spanish one goes there
+    if nf.exists():
+        (OUT / "404.html").write_text(nf.read_text(encoding="utf-8").replace(f"{ES}/es/404.html", f"{ES}/404.html"), encoding="utf-8")
+        nf.unlink()
+    elif (SITE / "404.html").exists():
         shutil.copy2(SITE / "404.html", OUT / "404.html")
         (OUT / "404.html").write_text(rewrite_es((OUT / "404.html").read_text(encoding="utf-8")), encoding="utf-8")
     print(f"Spanish site: {n_pages:,} pages in {OUT}; {len(es_locs):,} sitemap addresses")

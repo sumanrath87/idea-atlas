@@ -62,8 +62,12 @@ def _f(v: float) -> str:
     return f"{v:,.1f}"
 
 
-def _ratio_words(r: float, es: bool) -> str:
-    """How often students with IEPs take part, compared with their share of the same schools, in everyday words."""
+def _ratio_words(r: float, es: bool) -> str | None:
+    """How often students with IEPs take part, compared with their share of the same schools, in everyday words.
+    None means about as often (within about a tenth either way); otherwise the end of the sentence."""
+    if r > 1.11:
+        return ("más de lo que se esperaría según su parte de esas escuelas" if es
+                else "more often than their share of those schools would suggest")
     if r >= 0.9:
         return None
     for cut, en, sp in [(0.7, "about three-quarters as often", "aproximadamente tres cuartas partes de lo"),
@@ -75,7 +79,7 @@ def _ratio_words(r: float, es: bool) -> str:
                         (0.075, "about a tenth as often", "aproximadamente una décima parte de lo"),
                         (-1, "less than a tenth as often", "menos de una décima parte de lo")]:
         if r >= cut:
-            return sp if es else en
+            return (sp + " que se esperaría según su parte de esas escuelas") if es else (en + " as their share of those schools would suggest")
 
 
 def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
@@ -97,25 +101,27 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         rw = _ratio_words(sh / en, es) if en else None
         n0 = int(d[key + "_part_idea"]) == 0
         if es:
-            s = (f"En {es_long}, <span class=\"fig\">ninguno</span> de los estudiantes tenía un IEP." if n0 else
+            s = (f"En {es_long}, <span class=\"fig\">ninguno</span> de los estudiantes tiene un IEP." if n0 else
                  f"En {es_long}, alrededor de <span class=\"fig\">{_f(sh)}</span> de cada 100 estudiantes tienen un IEP.")
             if en is not None:
                 s += f" En las mismas escuelas, {_f(en)} de cada 100 estudiantes tienen un IEP."
                 if not n0:
                     s += (" Es decir, los estudiantes con IEP participan más o menos tanto como los demás." if rw is None else
-                          f" Es decir, los estudiantes con IEP participan {rw} que se esperaría según su parte de esas escuelas.")
+                          f" Es decir, los estudiantes con IEP participan {rw}.")
             if med is not None:
-                s += f" En el distrito típico de {E(st_name)}, la cifra del programa es <span class=\"med\">({_f(med)})</span>."
+                s += (f" En el distrito típico de {E(st_name)}, <span class=\"med\">ninguno</span> de los estudiantes en este programa tiene un IEP." if med == 0 else
+                      f" En el distrito típico de {E(st_name)}, alrededor de <span class=\"med\">{_f(med)}</span> de cada 100 estudiantes en este programa tienen un IEP.")
         else:
-            s = (f"In {en_long}, <span class=\"fig\">none</span> of the students had IEPs." if n0 else
+            s = (f"In {en_long}, <span class=\"fig\">none</span> of the students have IEPs." if n0 else
                  f"In {en_long}, about <span class=\"fig\">{_f(sh)}</span> of every 100 students have IEPs.")
             if en is not None:
                 s += f" At the same schools, {_f(en)} of every 100 students have IEPs."
                 if not n0:
                     s += (" In other words, students with IEPs take part about as often as other students." if rw is None else
-                          f" In other words, students with IEPs take part {rw} as their share of those schools would suggest.")
+                          f" In other words, students with IEPs take part {rw}.")
             if med is not None:
-                s += f" In the typical district in {E(st_name)}, the program figure is <span class=\"med\">({_f(med)})</span>."
+                s += (f" In the typical district in {E(st_name)}, <span class=\"med\">none</span> of the students in this program have IEPs." if med == 0 else
+                      f" In the typical district in {E(st_name)}, about <span class=\"med\">{_f(med)}</span> of every 100 students in this program have IEPs.")
         if str(d.get(key + "_status")) == "ok_partial":
             s += (" Algunas escuelas no informaron, así que la cifra puede ser incompleta." if es
                   else " Some schools did not report, so this figure may be incomplete.")
@@ -180,13 +186,18 @@ def faq(leaid: str, lang: str, name: str) -> tuple[str, str] | None:
     if pd.isna(en) or not en:
         return None
     rw = _ratio_words(sh / float(en), lang == "es")
+    n0 = int(d["ap_part_idea"]) == 0
     if lang == "es":
-        tail = ("más o menos tanto como los demás estudiantes." if rw is None else f"{rw} que se esperaría según su parte de esas escuelas.")
+        tail = ("más o menos tanto como los demás estudiantes." if rw is None else f"{rw}.")
         return (f"¿Cuántos estudiantes con IEP toman cursos AP en {name}?",
+                f"En 2023–24, ninguno de los estudiantes en cursos de Colocación Avanzada (AP) de {name} tenía un IEP, "
+                f"frente a {_f(float(en))} de cada 100 de todos los estudiantes en las mismas escuelas." if n0 else
                 f"En 2023–24, alrededor de {_f(sh)} de cada 100 estudiantes en cursos de Colocación Avanzada (AP) de {name} tenían un IEP, "
                 f"frente a {_f(float(en))} de cada 100 de todos los estudiantes en las mismas escuelas. Es decir, los estudiantes con IEP participan {tail}")
-    tail = ("about as often as other students." if rw is None else f"{rw} as their share of those schools would suggest.")
+    tail = ("about as often as other students." if rw is None else f"{rw}.")
     return (f"How many students with IEPs take AP courses in {name}?",
+            f"In 2023–24, none of the students in Advanced Placement (AP) courses in {name} had IEPs, "
+            f"compared with {_f(float(en))} of every 100 students at the same schools." if n0 else
             f"In 2023–24, about {_f(sh)} of every 100 students in Advanced Placement (AP) courses in {name} had IEPs, "
             f"compared with {_f(float(en))} of every 100 students at the same schools. In other words, students with IEPs take part {tail}")
 

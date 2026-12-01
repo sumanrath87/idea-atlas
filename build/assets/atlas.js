@@ -1285,7 +1285,8 @@
   function initEmbed() {
     var el = document.querySelector("[data-embed]"); if (!el) return;
     var id = el.getAttribute("data-embed"), name = el.getAttribute("data-name") || "";
-    var origin = location.origin.indexOf("localhost") >= 0 ? "https://atlas.sumanrath.org" : location.origin;
+    // the embed card is on the English site, also for Spanish pages (es.atlas.sumanrath.org)
+    var origin = location.origin.indexOf("localhost") >= 0 ? "https://atlas.sumanrath.org" : location.origin.replace("//es.", "//");
     var src = origin + BASE + "embed/?id=" + id + (ES ? "&lang=es" : "");
     var title = ES ? "Datos de educación especial de " + name + ", IDEA Atlas" : "Special education data for " + name + ", IDEA Atlas";
     var code = '<iframe src="' + src + '" title="' + esc(title) + '" width="100%" height="430" style="border:0;max-width:480px" loading="lazy"></iframe>';

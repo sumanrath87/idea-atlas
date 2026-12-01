@@ -743,6 +743,7 @@ def main() -> int:
 
     extra_pages.shared_blocks(OUT, es_site)
     write("404.html", extra_pages.not_found_page(page=page, BASE=BASE))
+    write("es/404.html", extra_pages.not_found_page_es(page=page, BASE=BASE))
     shutil.copy(ASSETS / "favicon.ico", OUT / "favicon.ico")
     write("teaching/index.html", extra_pages.teaching_page(page=page, BASE=BASE, SITE=SITE, VERSION=VERSION, DOI=DOI))
     write("for-reporters/index.html", extra_pages.reporters_page(page=page, BASE=BASE, ATLAS_ORIGIN=ATLAS_ORIGIN, SITE=SITE, VERSION=VERSION, DOI=DOI, n_districts=len(d)))
