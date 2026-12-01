@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: "discover or download"
+        description: "discover, download, more, state, apr, or disc"
         required: true
         default: "discover"
 
@@ -37,6 +37,21 @@ jobs:
       - name: State reports (PDF)
         if: inputs.step == 'apr'
         run: python fetch/history/download_apr_pdfs.py
+      - name: Discipline history for district pages (CRDC 2009-10 to 2021-22)
+        if: inputs.step == 'disc'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install pandas openpyxl
+          mkdir -p raw/crdc
+          gh release download history-raw -p '*-crdc-data.zip' -D raw/crdc --clobber
+          python history/build_disc_hist.py raw/crdc
+          git config user.name "IDEA Atlas bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build/history/district_disc_hist.json.gz
+          git diff --cached --quiet || git commit -m "Discipline history for district pages [skip ci]"
+          git pull --rebase
+          git push
       - name: Keep the extra files
         if: inputs.step == 'more' || inputs.step == 'state' || inputs.step == 'apr'
         env:

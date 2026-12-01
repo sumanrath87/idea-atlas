@@ -333,7 +333,7 @@ def _page_en(name, path, alt, cd, ind_rows, drows, sm, *, BASE, page, fmt, figs,
   <ul>{glance}</ul>
   {explain("iep", "per100")}
 </section>
-{trend}{compare}{ind}{dsp}{rating}{guide_box}{dl}{report}
+{trend}{compare}{ind}{__import__("dispute_section").section(code, "en", name, BASE, g.get("disputes"), explain) or dsp}{rating}{guide_box}{dl}{report}
 <p class="hint">These figures describe what was reported. They are not grades. See <a href="{BASE}methods/">about the data</a> for how each one is made.</p>"""
     cdj = json.dumps(cd, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     body = f'<script type="application/json" id="chart-data">{cdj}</script>' + body
@@ -506,7 +506,7 @@ def _page_es(name, path, alt, cd, ind_rows, drows, sm, *, BASE, page, fmt, es_si
   <ul>{glance}</ul>
   {ex("iep", "per100")}
 </section>
-{trend}{compare}{ind}{dsp}{rating}{dl}{report}
+{trend}{compare}{ind}{__import__("dispute_section").section(code, "es", name, BASE + "es/", None, ex) or dsp}{rating}{dl}{report}
 <p class="hint">Estas cifras describen lo que se informó. No son calificaciones.</p>"""
     cdj = json.dumps(cd, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     body = f'<script type="application/json" id="chart-data">{cdj}</script>' + body

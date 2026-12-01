@@ -93,6 +93,25 @@ TERMS_ES = {
     "retention": ("¿Qué es la repetición de grado?",
                   "La repetición de grado quiere decir que un estudiante no pasa de grado y repite el mismo grado el año escolar siguiente. Las escuelas informan cuántos estudiantes repitieron cada grado. "
                   "Para un estudiante con IEP, el equipo del IEP puede hablar de si deben cambiar los servicios o apoyos, en lugar de repetir el grado o junto con ello."),
+    "sig_disp": ("¿Qué es la desproporción significativa?",
+                 "Una determinación que hace un estado sobre un distrito cuando los niños de una raza o etnia son identificados para educación especial, identificados en una categoría de discapacidad en particular, "
+                 "ubicados en un ambiente educativo en particular o disciplinados con una tasa mucho más alta que otros niños, más allá de un límite que fija el estado. "
+                 "Los estados revisan estas cifras de cada distrito cada año. Un distrito con esta determinación debe reservar el 15% de sus fondos de IDEA Parte B para servicios integrales de intervención temprana coordinada."),
+    "ceis": ("¿Qué son los servicios de intervención temprana coordinada (CEIS)?",
+             "Ayuda académica y de conducta adicional pagada con parte de los fondos de IDEA Parte B de un distrito, sobre todo para estudiantes que no han sido declarados elegibles para educación especial "
+             "pero necesitan más apoyo para salir adelante en una clase de educación general. Un distrito puede decidir usar hasta el 15% de estos fondos para CEIS. "
+             "Cuando los CEIS son obligatorios por una desproporción significativa (CEIS integrales), pueden atender a niños desde los 3 años hasta el 12.º grado, incluidos niños con discapacidades, "
+             "y deben atender las causas que encuentre el distrito."),
+    "state_complaint": ("¿Qué es una queja ante el estado?",
+                        "Una queja escrita y firmada ante la agencia estatal de educación que dice que una escuela o un distrito no cumplió una regla de educación especial. Cualquier persona puede presentarla, no solo un padre o una madre. "
+                        "El estado la investiga y emite un informe escrito, que puede encontrar incumplimiento, es decir, que no se cumplió una regla."),
+    "mediation": ("¿Qué es la mediación?",
+                  "Una reunión gratuita y voluntaria en la que una persona capacitada y neutral ayuda a una familia y a una escuela a llegar a un acuerdo. Las dos partes deben aceptar participar. "
+                  "El acuerdo al que se llega en la mediación se pone por escrito y se firma."),
+    "due_process": ("¿Qué es una demanda de debido proceso?",
+                    "Una solicitud formal de un padre, una madre o una escuela para tener una audiencia ante un funcionario imparcial sobre la identificación, la evaluación, la ubicación o los servicios de un niño. "
+                    "Antes suele haber una reunión de resolución, en la que las dos partes pueden llegar a un acuerdo por escrito. Si no lo hacen, el caso puede llegar a una audiencia que termina con una decisión por escrito. "
+                    "Una demanda expedita es un proceso más rápido para algunos desacuerdos sobre disciplina."),
     "ec_program": ("¿Qué es un programa regular de educación infantil?",
                    "Una clase de preescolar en la que al menos la mitad de los niños no tienen discapacidades, como el prekínder público, Head Start o una guardería. "
                    "El conteo federal muestra si un niño de preescolar con IEP asiste a uno al menos 10 horas a la semana, y si recibe allí la mayor parte de sus servicios de educación especial o en otro lugar."),
@@ -356,10 +375,12 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
      pic=chart_es("exit", "Cómo salieron de la escuela los estudiantes con IEP, 2023–24"), src="salidas de IDEA Parte B por distrito, 2023–24")}
 {__import__('access_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
 {__import__('support_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
+{__import__('ceis_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
 {sec("Disciplina y seguridad", "s-disc", "<p>Año escolar 2023–24.</p>", ["oos_idea", "oos_nodis", "oos_504", "expulsion_idea", "restraint_physical_idea", "restraint_mechanical_idea", "seclusion_idea", "referral_idea", "arrest_idea"],
      ("discipline", "504"), extra=ot("d", "Suspensión fuera de la escuela, estudiantes con IEP, por cada 100",
-     "Aproximadamente {va} de cada 100 estudiantes con IEP recibieron una suspensión fuera de la escuela en {a}, comparado con aproximadamente {vb} en {b}.", sy),
-     src="Civil Rights Data Collection (Oficina de Derechos Civiles), 2023–24; años anteriores desde 2013–14")}
+     "Aproximadamente {va} de cada 100 estudiantes con IEP recibieron una suspensión fuera de la escuela en {a}, comparado con aproximadamente {vb} en {b}.", sy)
+     + __import__("disc_hist").block(r.leaid, "es", __import__("disc_hist").LAST),
+     src="Civil Rights Data Collection (Oficina de Derechos Civiles), 2023–24; años anteriores desde 2009–10 (una muestra de unos 7,000 distritos ese año)")}
 {sec("Fondos", "s-fund", "<p>Año fiscal 2024.</p>", ["spend_per_pupil", "idea_federal_per_student"], ("spending", "idea_money"),
      extra=ot("s", "Gasto por estudiante, en dólares de 2024", "Ajustado por la inflación, el distrito gastó aproximadamente {va} por estudiante en {a} y aproximadamente {vb} en {b}.", fy),
      src="Encuesta Anual de Finanzas de los Sistemas Escolares (Oficina del Censo), año fiscal 2024")}

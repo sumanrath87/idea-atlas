@@ -1,0 +1,68 @@
+name: IDEA CEIS and dispute resolution files
+
+# Downloads two IDEA Part B Section 618 files from data.ed.gov and cleans them:
+#   - LEA Maintenance of Effort Reduction and Coordinated Early Intervening Services (CEIS), one row per district
+#     -> clean/output/moe_ceis.csv
+#   - State Dispute Resolution, one row per state -> clean/output/dispute.csv
+# Each script prints which address worked. A copy of each original file goes to the "idea-618-raw" release.
+# Run by hand; the site build skips each section when its csv is missing.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "fetch/edgov_find.py"
+      - "fetch/idea_moe_ceis.py"
+      - "fetch/idea_dispute.py"
+      - "clean/idea_moe_ceis.py"
+      - "clean/idea_dispute.py"
+      - ".github/workflows/new_idea_files.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas openpyxl
+      - name: Download
+        run: |
+          set +e
+          python fetch/idea_moe_ceis.py; echo "moe_ceis exit $?"
+          python fetch/idea_dispute.py; echo "dispute exit $?"
+          ls -la fetch/raw || true
+      - name: Clean
+        run: |
+          set +e
+          python clean/idea_moe_ceis.py; echo "moe_ceis exit $?"
+          python clean/idea_dispute.py; echo "dispute exit $?"
+          ls -la clean/output
+      - name: Keep the original files as a release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ls fetch/raw/idea_* >/dev/null 2>&1 || exit 0
+          TAG="idea-618-raw"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "IDEA Section 618 files (CEIS, dispute resolution)" \
+            --notes "Unchanged copies of the federal files used for clean/output/moe_ceis.csv and clean/output/dispute.csv." --prerelease
+          gh release upload "$TAG" fetch/raw/idea_* --clobber
+      - name: Save outputs and reports
+        if: always()
+        run: |
+          git config user.name "IDEA Atlas bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p clean/reports clean/output
+          for f in clean/output/moe_ceis.csv clean/output/dispute.csv clean/reports/moe_ceis.md clean/reports/dispute.md; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --cached --quiet || git commit -m "IDEA CEIS and dispute resolution files [skip ci]"
+          git pull --rebase
+          git push

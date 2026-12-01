@@ -226,6 +226,9 @@ def faq_items(r, name: str, state: str, lang: str, st_med) -> list[tuple[str, st
     a = __import__("support_section").faq(r.leaid, lang, name)
     if a:
         q.append(a)
+    a = __import__("ceis_section").faq(r.leaid, lang, name)
+    if a:
+        q.append(a)
     for a in (__import__("schools_section").el_faq(r.leaid, lang, name), __import__("schools_section").faq(r.leaid, lang, name)):
         if a:
             q.append(a)

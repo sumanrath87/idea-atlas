@@ -182,6 +182,25 @@ TERMS = {
     "retention": ("What is grade retention?",
                   "Grade retention means a student is held back to repeat the same grade the next school year. Schools report how many students were retained in each grade. "
                   "For a student with an IEP, the IEP team can discuss whether services or supports should change instead of, or along with, repeating a grade."),
+    "sig_disp": ("What is significant disproportionality?",
+                 "A finding a state makes about a district when children of one race or ethnicity are identified for special education, identified in a particular disability category, "
+                 "placed in a particular educational setting, or disciplined at a much higher rate than other children, past a limit the state sets. "
+                 "States review these numbers for every district each year. A district with this finding must set aside 15% of its IDEA Part B funds for comprehensive coordinated early intervening services."),
+    "ceis": ("What are coordinated early intervening services (CEIS)?",
+             "Extra academic and behavioral help paid for with part of a district's IDEA Part B funds, mainly for students who have not been found eligible for special education "
+             "but need extra support to succeed in a general education class. A district may choose to use up to 15% of these funds for CEIS. "
+             "When CEIS are required because of significant disproportionality (comprehensive CEIS), they can serve children from age 3 through grade 12, including children with disabilities, "
+             "and must address the causes the district finds."),
+    "state_complaint": ("What is a state complaint?",
+                        "A written, signed complaint to the state education agency saying that a school or district did not follow a special education rule. Anyone can file one, not only a parent. "
+                        "The state looks into it and issues a written report, which may find noncompliance, meaning a rule was not followed."),
+    "mediation": ("What is mediation?",
+                  "A free, voluntary meeting where a trained, neutral person helps a family and a school reach an agreement. Both sides must agree to take part. "
+                  "An agreement reached in mediation is written down and signed."),
+    "due_process": ("What is a due process complaint?",
+                    "A formal request by a parent or a school for a hearing before an impartial hearing officer about a child's identification, evaluation, placement, or services. "
+                    "First there is usually a resolution meeting, where the two sides can settle in writing. If they do not, the case can go to a hearing that ends in a written decision. "
+                    "An expedited complaint is a faster process for some disagreements about discipline."),
     "ec_program": ("What is a regular early childhood program?",
                    "A preschool class where at least half of the children do not have disabilities, such as a public prekindergarten, Head Start, or a child care center. "
                    "The federal count shows whether a preschooler with an IEP attends one for at least 10 hours a week, and whether the child gets most special education services there or somewhere else."),

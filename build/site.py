@@ -111,7 +111,9 @@ def compact_cd(cd: dict) -> dict:
     keys = [m[0] for m in MEASURES]
     s2 = cd["s2"]
     sf = STATE_FILES.setdefault(s2, {"q": {}, "p": {}})
-    out = {k: v for k, v in cd.items() if k not in ("m", "t", "cats")}
+    out = {k: v for k, v in cd.items() if k not in ("m", "t", "cats", "dh")}
+    if cd.get("dh"):                          # discipline history: one copy in the state file, cached by the browser
+        sf.setdefault("dh", {})[cd["id"]] = cd["dh"]
     out["v"] = []
     codes = ""
     for k in keys:
@@ -164,6 +166,8 @@ def write_shared_cd(out_dir: Path) -> None:
     (out_dir / "data" / "st").mkdir(parents=True, exist_ok=True)
     for s2, sf in STATE_FILES.items():
         body = {"q": [sf["q"].get(k) for k in keys], "p": sf["p"]}
+        if sf.get("dh"):
+            body["dh"] = sf["dh"]
         (out_dir / "data" / "st" / f"{s2}.json").write_text(json.dumps(body, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 TABLES: list = []      # tables for the page being built; written into its data block and built in the browser
 STATE_NAMES = [None]   # filled in main(): state code -> names and page paths
@@ -517,6 +521,7 @@ def main() -> int:
     access_section.load(dict(zip(d.leaid, d.state)))
     __import__("schools_section").load(dict(zip(d.leaid, d.state)), nice_name)
     __import__("preschool_section").load(dict(zip(d.leaid, d.state)))
+    __import__("ceis_section").load(dict(zip(d.leaid, d.state)))
     __import__("meaning").NAMES.update(dict(zip(d.leaid, d.display)))
     _mg = __import__("meaning")
     for _k in ("id_rate", "env_80plus", "grad_regular", "oos_idea", "child_poverty"):
@@ -641,6 +646,7 @@ def main() -> int:
             for k, ys in ms.items():
                 for y, v in sorted(ys.items(), key=lambda kv: int(kv[0])):
                     lines.append(f"{lid},{nm[k].split(' ')[0]},{y},{v}")
+        lines += __import__("disc_hist").download_lines()   # suspension 2009-10 and 2011-12; restraint, seclusion, referral counts
         tname = f"idea-atlas-trends-v{VERSION}.zip"
         with zipfile.ZipFile(dl / tname, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr(f"idea-atlas-trends-v{VERSION}.csv", "\n".join(lines) + "\n")
@@ -683,6 +689,8 @@ def main() -> int:
     if tpath.exists():
         import gzip
         TRENDS.update(json.loads(gzip.open(tpath).read()))
+    import disc_hist
+    print(f"Discipline history: {disc_hist.load():,} districts")
     gpath = ROOT / "clean" / "output" / "groups.csv.gz"
     if gpath.exists():
         order = ["AM", "AS", "BL", "HI", "HP", "TR", "WH"]
@@ -1052,7 +1060,8 @@ and <code>_enr_share</code> is students with IEPs per 100 students at the school
 <p class="note">If you use these files in research or teaching, a five-minute survey asks how. Answers help improve the atlas and may be used in published research. <a href="https://www.sumanrath.org/tools/idea-atlas/#feedback">Take the survey</a>.</p>
 {detail}
 {f"""<h2>Trends file</h2>
-<p>Each district's trend lines, one row per district, measure, and year: students with IEPs per 100 enrolled (1991–92 onward), spending per student in 2024 dollars (fiscal year 1990 onward), child poverty (2003 onward), and out-of-school suspension for students with and without disabilities (2013–14 onward).
+<p>Each district's trend lines, one row per district, measure, and year: students with IEPs per 100 enrolled (1991–92 onward), spending per student in 2024 dollars (fiscal year 1990 onward), child poverty (2003 onward), out-of-school suspension for students with and without disabilities (2009–10 onward where a district took part in that year's sample, otherwise 2011–12 onward),
+and counts of students with IEPs who were physically or mechanically restrained, secluded, or referred to law enforcement, with the number of students with IEPs counted (2009–10 to 2021–22).
 A second file in the same download gives, for each race and ethnicity group, students enrolled, students with IEPs, and students with IEPs who received an out-of-school suspension (Civil Rights Data Collection, 2013–14 to 2023–24).
 See <a href="{BASE}methods/#trends">how the trends are made</a>.</p>
 <p><a class="button" href="{BASE}download/{tname}" download>Download {E(tname)}</a></p>""" if tname else ""}
@@ -1352,6 +1361,12 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
                        pic=rng(ks) if pic is None else pic, pic2=pic2, trend=trend[0], keys=ks)
 
     tr = tr or {}
+    import disc_hist
+    d0, n0 = disc_hist.oos_early(r.leaid)       # 2009-10 and 2011-12 in front of the suspension line
+    if d0 or n0:
+        tr = {**tr, "d": {**d0, **(tr.get("d") or {})}, "n": {**n0, **(tr.get("n") or {})}}
+    dh_rows = disc_hist.rows(r.leaid, r, dr)
+    disc_hist.LAST[:] = dh_rows
     cd_tr = {}
 
     def over_time(code, cur, label, unit, yfmt, src, what, comp=None):
@@ -1391,7 +1406,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
                       "Earlier years: NCES and Census Bureau school district finance surveys, adjusted for inflation with the Consumer Price Index (Bureau of Labor Statistics).",
                       "Adjusted for inflation, the district spent about {va} per student in {a} and about {vb} in {b}.")
     ot_dc = over_time("d", (2023, r.oos_idea if str(r.oos_idea_status) == "ok" else None), "Out-of-school suspension, students with IEPs, per 100", "per100", sy,
-                      "Earlier years: Civil Rights Data Collection, 2013–14, 2015–16, 2017–18, 2020–21, and 2021–22, summed from schools to the district. 2020–21 was a pandemic year with much remote learning.",
+                      "Earlier years: Civil Rights Data Collection, 2009–10 (a sample of about 7,000 districts, with counts rounded to multiples of 5), 2011–12, 2013–14, 2015–16, 2017–18, 2020–21, and 2021–22, summed from schools to the district. 2020–21 was a pandemic year with much remote learning.",
                       "About {va} of every 100 students with IEPs received an out-of-school suspension in {a}, compared with about {vb} in {b}.",
                       comp=("n", r.oos_nodis if str(r.oos_nodis_status) == "ok" else None, "For students without disabilities, it was about {va} in {a} and about {vb} in {b}."))
     ot_pv = over_time("p", (2024, r.child_poverty if str(r.child_poverty_status) == "ok" else None), "Children ages 5 to 17 in poverty, per 100", "per100", str,
@@ -1459,7 +1474,8 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 {sec("Leaving school", "<p>Students with IEPs, ages 14 to 21, who left school in 2023–24.</p>", ["grad_regular", "dropout"], ["idea_exit"], "s-leave", "per 100 students with IEPs who left school", full_leave(dr), ("leaving",), pic=chart("exit", "How students with IEPs left school, 2023–24"), pic2=rng(["grad_regular", "dropout"]))}
 {__import__('access_section').section(r.leaid, 'en', r.state, st_name, BASE)}
 {__import__('support_section').section(r.leaid, 'en', r.state, st_name, BASE)}
-{sec("Discipline and safety", "<p>School year 2023–24.</p>" + check + partial, ["oos_idea", "oos_nodis", "oos_504", "expulsion_idea", "restraint_physical_idea", "restraint_mechanical_idea", "seclusion_idea", "referral_idea", "arrest_idea"], ["crdc"], "s-disc", "per 100 students in each group", full_disc(dr) + grp_block("oos", cd), ("discipline", "504"), trend=ot_dc)}
+{__import__('ceis_section').section(r.leaid, 'en', r.state, st_name, BASE)}
+{sec("Discipline and safety", "<p>School year 2023–24.</p>" + check + partial, ["oos_idea", "oos_nodis", "oos_504", "expulsion_idea", "restraint_physical_idea", "restraint_mechanical_idea", "seclusion_idea", "referral_idea", "arrest_idea"], ["crdc"], "s-disc", "per 100 students in each group", full_disc(dr) + grp_block("oos", cd), ("discipline", "504"), trend=(ot_dc[0] + disc_hist.block(r.leaid, "en", dh_rows), ot_dc[1]))}
 {sec("Funding", "<p>Fiscal year 2024.</p>", ["spend_per_pupil", "idea_federal_per_student"], ["fin", "idea_cc"], "s-fund", "dollars", full_fund(dr), ("spending", "idea_money"), trend=ot_sp)}
 {sec("Community", "<p>2024 estimate.</p>", ["child_poverty"], ["saipe"], "s-comm", "per 100 children ages 5 to 17", full_comm(dr), ("poverty",), trend=ot_pv)}
 <section aria-labelledby="s-state">
@@ -1498,6 +1514,8 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 """
     if cd_tr:
         cd["tr"] = cd_tr
+    if dh_rows:
+        cd["dh"] = dh_rows
     cd = compact_cd(cd)
     LAST_CD.clear()
     LAST_CD.update(cd)
@@ -1571,6 +1589,15 @@ Spending per student is current spending divided by fall enrollment from the fin
 dual enrollment, and calculus), the counts are added up over the district's schools that offer the program. The page shows how many of every 100 students in the program have IEPs,
 beside how many of every 100 students at those same schools have IEPs. Comparing within the same schools keeps elementary schools, which offer no AP courses, out of the comparison.
 A figure is not shown when fewer than 10 students took part in the program.</p>
+<p><strong>Significant disproportionality and early intervening services</strong> uses the newest IDEA Part B LEA Maintenance of Effort Reduction and Coordinated
+Early Intervening Services file from the U.S. Department of Education (one row per district that received IDEA Part B funds), matched to district pages by NCES district ID;
+agencies without an NCES ID are left out. For each district the page says whether the state identified it as having significant disproportionality and so required it to set aside
+15% of its IDEA Part B funds for comprehensive coordinated early intervening services (CEIS), which areas the file names (identification, identification by disability category, placement, or discipline),
+the amount reserved as dollars of every $100 of the district's IDEA Part B allocation (Sections 611 and 619), and any voluntary CEIS. The number of children who received CEIS is shown only when it is 10 or more.
+The state count is the number of districts in the file for that state that were required to set aside funds. The file does not say which group of children a finding was about,
+and each state sets its own method and limits. <strong>State dispute resolution</strong> on state pages uses the IDEA Part B Dispute Resolution file for the newest year:
+written, signed complaints, mediation requests, due process complaints, and expedited due process complaints filed with the state during the year (July 1 to June 30), and how they ended.
+"Of every 10" or "of every 100" figures are shown only when at least 10 cases are counted, beside the figure for the nation (all states, outlying areas, and freely associated states).</p>
 <p><strong>Preschool special education (ages 3 to 5)</strong> uses the 2024–25 IDEA Part B educational environments and child count files. For each district it shows,
 per 100 children ages 3 to 5 with IEPs: those who attend a regular early childhood program for at least 10 hours a week and get most of their services there (the federal measure for this, often called indicator 6A);
 those who attend a regular program for fewer hours or get most services elsewhere; those in a separate class, separate school or residential facility (indicator 6B); and those served at home or at a service provider's location.
@@ -1631,7 +1658,14 @@ A single year that both neighbouring years contradict is also left out.</li>
 Earlier years are adjusted to 2024 dollars with the Consumer Price Index for All Urban Consumers (Bureau of Labor Statistics), averaged over each July to June school year.</li>
 <li><strong>Child poverty:</strong> Census Bureau Small Area Income and Poverty Estimates for school districts, 2003 to 2024.</li>
 <li><strong>Out-of-school suspension:</strong> Civil Rights Data Collection, 2013–14, 2015–16, 2017–18, 2020–21, 2021–22, and 2023–24, with school counts summed to the district.
-Students with IEPs and students without disabilities are each counted per 100 students in that group. 2020–21 was a pandemic year with much remote learning, so suspensions were far lower that year.</li>
+Students with IEPs and students without disabilities are each counted per 100 students in that group. 2020–21 was a pandemic year with much remote learning, so suspensions were far lower that year.
+Where a district took part, 2009–10 and 2011–12 come first. 2009–10 covered a sample of about 7,000 districts, not every district, and its public file rounded each school's counts to multiples of 5;
+from 2011–12 on, every public school district is included. In the 2011–12 public file, a school's counts of 1 to 3 students appear as 2.</li>
+<li><strong>Restraint, seclusion, and referrals to law enforcement:</strong> the same Civil Rights Data Collection years, 2009–10 to 2023–24: students with IEPs (IDEA) who were physically restrained,
+mechanically restrained, secluded, or referred to law enforcement, summed from schools to the district. These are counts of students, not incidents. A year is not shown when the district counted fewer than 10 students with IEPs;
+a figure per 100 students with IEPs is added only when the district had at least 100 students with IEPs that year, because a count of one or two students would swing it.
+A district-year is left out when its civil rights count of students with IEPs is more than 35% away from its screened IEP share for that year.
+In each year, codes for withheld or not applicable items count as 0 for a school, as for the suspension line.</li>
 </ul>
 <p>Districts sometimes merge, split, or change ID numbers. Trend lines follow the district's current federal ID, so a district that changed shape may show a jump. The trend file can be downloaded on the <a href="{BASE}download/">download page</a>.</p></section>
 

@@ -428,6 +428,15 @@ El gasto por estudiante es el gasto corriente dividido entre la inscripción de 
 inscripción dual y cálculo), los conteos se suman en las escuelas del distrito que ofrecen el programa. La página muestra cuántos de cada 100 estudiantes del programa tienen un IEP,
 junto a cuántos de cada 100 estudiantes de esas mismas escuelas tienen un IEP. Comparar dentro de las mismas escuelas deja fuera a las escuelas primarias, que no ofrecen cursos AP.
 No se muestra una cifra cuando menos de 10 estudiantes participaron en el programa.</p>
+<p><strong>Desproporción significativa y servicios de intervención temprana</strong> usa el archivo más reciente de IDEA Parte B sobre la reducción del esfuerzo de mantenimiento
+y los servicios de intervención temprana coordinada por distrito, del Departamento de Educación de EE. UU. (una fila por cada distrito que recibió fondos de IDEA Parte B), enlazado a cada página por el número de distrito del NCES;
+las agencias sin número del NCES quedan fuera. Para cada distrito la página dice si el estado lo identificó con una desproporción significativa y por eso tuvo que reservar el 15% de sus fondos de IDEA Parte B
+para servicios integrales de intervención temprana coordinada (CEIS), en qué áreas (identificación, identificación por categoría de discapacidad, ubicación o disciplina), la cantidad reservada en dólares de cada $100
+de los fondos de IDEA Parte B del distrito (secciones 611 y 619) y los CEIS voluntarios. El número de niños que recibieron CEIS se muestra solo cuando es 10 o más. La cifra del estado es el número de distritos del archivo
+en ese estado que tuvieron que reservar fondos. El archivo no dice qué grupo de niños estuvo en la determinación, y cada estado fija su propio método y sus propios límites.
+<strong>La resolución de disputas</strong> en las páginas de los estados usa el archivo de resolución de disputas de IDEA Parte B del año más reciente: las quejas escritas firmadas, las solicitudes de mediación,
+las demandas de debido proceso y las demandas expeditas presentadas ante el estado durante el año (del 1 de julio al 30 de junio), y cómo terminaron. Las cifras «de cada 10» o «de cada 100» se muestran solo
+cuando se cuentan al menos 10 casos, junto a la cifra del país (todos los estados, las áreas periféricas y los estados libremente asociados).</p>
 <p><strong>La educación especial en preescolar (de 3 a 5 años)</strong> usa los archivos de ambientes educativos y conteo de niños de IDEA Parte B de 2024–25. Para cada distrito muestra,
 por cada 100 niños de 3 a 5 años con IEP: los que van a un programa regular de educación infantil al menos 10 horas a la semana y reciben allí la mayor parte de sus servicios (la medida federal para esto, a menudo llamada indicador 6A);
 los que van a un programa regular menos horas o reciben la mayor parte de sus servicios en otro lugar; los que están en una clase separada, una escuela separada o un centro residencial (indicador 6B); y los que reciben servicios en el hogar o en el lugar de un proveedor de servicios.

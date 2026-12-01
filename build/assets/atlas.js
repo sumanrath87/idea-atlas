@@ -697,6 +697,28 @@
     });
   }
 
+  // Restraint, seclusion and police referrals by year (Civil Rights Data Collection), from the state's shared file:
+  // rows [fall year, students with IEPs, physical, mechanical, seclusion, referral]. Counts of students; a figure per 100
+  // is added only when at least 100 students with IEPs were counted that year (as the page's sentences do).
+  function buildDiscHist(cd) {
+    Array.prototype.forEach.call(document.querySelectorAll(".jt-dh"), function (slot) {
+      var rows = cd.dh; if (!rows || !rows.length) { slot.remove(); return; }
+      var head = [tr("School year", "Año escolar"), tr("Students with IEPs counted", "Estudiantes con IEP contados"), tr("Physical restraint", "Restricción física"),
+        tr("Mechanical restraint", "Restricción mecánica"), tr("Seclusion", "Aislamiento"), tr("Referral to law enforcement", "Remisión a la policía")];
+      var cell = function (c, e) {
+        if (c == null) return tr("Not reported", "No informado");
+        var t = c.toLocaleString("en-US");
+        return e >= 100 && c > 0 ? t + " (" + (100 * c / e).toFixed(1) + tr(" per 100)", " por cada 100)") : t;
+      };
+      var body = rows.map(function (x) {
+        return '<tr><th scope="row">' + x[0] + "–" + String(x[0] + 1).slice(-2) + "</th><td>" + x[1].toLocaleString("en-US") + "</td>" +
+          x.slice(2).map(function (c) { return "<td>" + cell(c, x[1]) + "</td>"; }).join("") + "</tr>";
+      }).join("");
+      slot.outerHTML = '<div class="table-wrap jt-dh" role="region" tabindex="0" aria-labelledby="dh-cap"><table class="profile"><caption id="dh-cap">' + esc(slot.getAttribute("data-cap")) +
+        "</caption><thead><tr>" + head.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+    });
+  }
+
   // Race and ethnicity, 2023-24: each group's rate beside the rate for all other students (counts from the Civil Rights Data Collection).
   var GROUP_NAMES = { AM: ["American Indian or Alaska Native", "Indígena americano o nativo de Alaska"], AS: ["Asian", "Asiático"], BL: ["Black or African American", "Negro o afroamericano"],
     HI: ["Hispanic or Latino", "Hispano o latino"], HP: ["Native Hawaiian or Other Pacific Islander", "Nativo de Hawái u otras islas del Pacífico"], TR: ["Two or more races", "Dos o más razas"], WH: ["White", "Blanco"] };
@@ -1063,6 +1085,7 @@
       o.m = {};
       P.keys.forEach(function (key, i) { var q = S.q[i] || [null, null, null]; o.m[key] = [cd.v[i], cd.c.charAt(i), q[0], q[1], q[2], P.n[i]]; });
       if (cd.cats) o.cats = cd.cats.map(function (x) { return [P.cats[x[0]][es ? 1 : 0], x[1]]; });
+      if (S.dh && S.dh[cd.id]) o.dh = S.dh[cd.id];
       if (cd.t) o.t = cd.t.map(function (x) {
         var T = P.tpl[x[0]];
         var r = x[1].map(function (row, j) {
@@ -1084,6 +1107,7 @@
     Promise.all([expandCD(cd0, ES), fetch(BASE + (ES ? "data/measures_es.json" : "data/measures.json")).then(function (r) { return r.json(); })]).then(function (res) {
       var cd = res[0], ms = res[1];
       buildTables(cd, true);
+      buildDiscHist(cd);
       var meas = {}; ms.forEach(function (m) { meas[m.key] = m; });
       Array.prototype.forEach.call(document.querySelectorAll("figure.chart[data-chart]"), function (fig) {
         var body = fig.querySelector(".chart-body"), kind = fig.getAttribute("data-chart"), ok = true;
