@@ -37,6 +37,7 @@ jobs:
       - name: Clean and join
         run: |
           if [ -f clean/build_districts.py ]; then python clean/build_districts.py; fi
+          if [ -f clean/access.py ]; then python clean/access.py; fi
       - name: Save reports and outputs
         if: always()
         run: |

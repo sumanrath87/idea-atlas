@@ -989,3 +989,9 @@ html:not([data-ct^="hc"]) main a:not(.button):hover { text-decoration-color: var
 html:not([data-ct^="hc"]) ::selection { background: color-mix(in srgb, var(--gold) 30%, transparent); }
 html:not([data-ct^="hc"]) .brief { border-top: 3px solid var(--gold); }
 html:not([data-ct^="hc"]) .essay-link { border-left-color: var(--gold); }
+/* Advanced courses and gifted programs: program bar, then a quieter bar for all students at the same schools */
+ul.hbars.acc li.acc-ctx { padding-top: 0; }
+ul.hbars.acc li.acc-ctx .ht span { background: var(--nodata); }
+ul.hbars.acc li.acc-ctx .hl { font-size: .8rem; color: var(--muted); }
+ul.hbars.acc li.acc-ctx .hv { font-weight: 400; color: var(--muted); }
+ul.hbars.acc li + li:not(.acc-ctx) { margin-top: .55rem; }
