@@ -199,7 +199,7 @@ def data_desc(r, name: str, state: str, lang: str, fmt, STATUS, pd) -> str:
             ("grad_regular", "{v} of 100 leaving school earned a regular diploma"),
             ("oos_idea", "{v} of 100 were suspended out of school"),
         ]
-        tail = " Compare with the state, plus Section 504, funding and child poverty."
+        tail = " Compare with the state, plus advanced courses, Section 504, funding and child poverty."
     else:
         parts = [
             ("id_rate", "{v} de cada 100 estudiantes tienen un IEP"),
@@ -207,7 +207,7 @@ def data_desc(r, name: str, state: str, lang: str, fmt, STATUS, pd) -> str:
             ("grad_regular", "{v} de cada 100 que dejaron la escuela obtuvieron un diploma regular"),
             ("oos_idea", "{v} de cada 100 fueron suspendidos fuera de la escuela"),
         ]
-        tail = " Compare con el estado, además de la Sección 504, los fondos y la pobreza infantil."
+        tail = " Compare con el estado, además de cursos avanzados, la Sección 504, los fondos y la pobreza infantil."
     got = [t.format(v=val(k)) for k, t in parts if val(k)]
     if len(got) < 2:
         return ""

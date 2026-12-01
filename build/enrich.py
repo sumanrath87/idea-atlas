@@ -216,6 +216,10 @@ def faq_items(r, name: str, state: str, lang: str, st_med) -> list[tuple[str, st
         else:
             q.append((f"How much does {name} spend per student?",
                       f"In fiscal year 2024, {name} spent {f(r.spend_per_pupil, 'usd')} per student in current spending.{extra}"))
+    import access_section
+    a = access_section.faq(r.leaid, lang, name)
+    if a:
+        q.append(a)
     return q
 
 

@@ -52,9 +52,72 @@ SHIM = """/* Spanish site: requests and links for English pages go to %(en)s */
 """
 
 STUB = ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>IDEA Atlas en español</title>'
-        '<meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={u}">'
+        '<link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0; url={u}">'
         '<script>location.replace("{u}"+location.search+location.hash)</script></head><body>'
         '<p>IDEA Atlas en español está ahora en <a href="{u}">{u}</a>.</p></body></html>')
+
+
+XDEF = re.compile(r'(<link rel="alternate" hreflang="en" href="([^"]+)">)')
+
+
+def add_xdefault(text: str) -> str:
+    """Search engines: the English page is the default when no language matches."""
+    if 'hreflang="x-default"' in text:
+        return text
+    return XDEF.sub(lambda m: m.group(1) + f'<link rel="alternate" hreflang="x-default" href="{m.group(2)}">', text, count=1)
+
+
+LLMS_EN = """# IDEA Atlas
+
+> Special education data for every U.S. school district, in plain language. Free public federal data on students with IEPs
+> (Individualized Education Programs) and Section 504 plans: who is served, where students learn, graduation and dropping out,
+> discipline, restraint and seclusion, advanced courses and gifted programs, funding, and child poverty. Built by Suman Rath, Ph.D.
+
+Each district page explains every figure in a sentence, compares it with the typical district in the state, and names its source and year.
+Figures describe what was reported; they are not grades or rankings. This is general information, not legal advice.
+
+## Main pages
+- [Find a district]({en}/): search by name, city or ZIP code
+- [States]({en}/states/): every state, with its typical district
+- [Compare districts]({en}/compare/)
+- [Methods and sources]({en}/methods/): how each figure is calculated, data rules, known limits, glossary
+- [Guides]({en}/guides/): what the law requires and how to read the figures, in plain words
+- [Download the data]({en}/download/)
+- [History]({en}/history/): national trends
+- [Spanish version]({es}/es/)
+
+## District pages
+- District pages: {en}/district/<NCES LEAID>/ (for example {en}/district/3620580/ for New York City)
+- Sitemaps: {en}/sitemap.xml
+
+## Sources
+IDEA Part B child count, educational environments and exiting files (U.S. Department of Education); Civil Rights Data Collection 2023–24;
+NCES Common Core of Data; Census Bureau school finance survey and Small Area Income and Poverty Estimates.
+
+## Citation
+Rath, S. (2026). IDEA Atlas: Special education data for every U.S. school district. https://doi.org/10.5281/zenodo.24083644
+"""
+
+LLMS_ES = """# IDEA Atlas en español
+
+> Datos de educación especial de cada distrito escolar de EE. UU., en palabras sencillas: estudiantes con IEP y planes de la Sección 504,
+> dónde aprenden, graduación, disciplina, cursos avanzados y programas para dotados, fondos y pobreza infantil. Creado por Suman Rath, Ph.D.
+
+Cada página de distrito explica cada cifra en una oración, la compara con el distrito típico del estado y nombra su fuente y año.
+Las cifras describen lo que se informó; no son calificaciones. Es información general, no asesoría legal.
+
+## Páginas principales
+- [Buscar un distrito]({es}/es/)
+- [Estados]({es}/es/estados/)
+- [Comparar distritos]({es}/es/comparar/)
+- [Acerca de los datos]({es}/es/acerca-de-los-datos/)
+- [Guías]({es}/es/guias/)
+- [Versión en inglés]({en}/)
+
+## Páginas de distrito
+- {es}/es/distrito/<NCES LEAID>/ (por ejemplo {es}/es/distrito/3620580/ para la ciudad de Nueva York)
+- Mapas del sitio: {es}/sitemap.xml
+"""
 
 
 def rewrite_es(text: str) -> str:
@@ -89,7 +152,8 @@ def main() -> int:
     n_pages = 0
     for p in (OUT / "es").rglob("*"):
         if p.is_file() and p.suffix in (".html", ".xml", ".json", ".txt"):
-            p.write_text(rewrite_es(p.read_text(encoding="utf-8")), encoding="utf-8")
+            t = rewrite_es(p.read_text(encoding="utf-8"))
+            p.write_text(add_xdefault(t) if p.suffix == ".html" else t, encoding="utf-8")
             n_pages += p.suffix == ".html"
 
     # 2. shared files
@@ -107,8 +171,8 @@ def main() -> int:
         if p.is_relative_to(src):
             continue
         t = p.read_text(encoding="utf-8")
-        if "/es/" in t:
-            u = rewrite_en(t)
+        if "/es/" in t or 'hreflang="en"' in t:
+            u = add_xdefault(rewrite_en(t))
             if u != t:
                 p.write_text(u, encoding="utf-8")
                 n_en += 1
@@ -157,6 +221,8 @@ def main() -> int:
                    + "".join(f"<sitemap><loc>{EN}/{n}</loc></sitemap>\n" for n in kept) + "</sitemapindex>\n", encoding="utf-8")
     robots = (SITE / "robots.txt").read_text(encoding="utf-8")
     (OUT / "robots.txt").write_text(robots.replace(f"{EN}/sitemap.xml", f"{ES}/sitemap.xml"), encoding="utf-8")
+    (SITE / "llms.txt").write_text(LLMS_EN.format(en=EN, es=ES), encoding="utf-8")
+    (OUT / "llms.txt").write_text(LLMS_ES.format(en=EN, es=ES), encoding="utf-8")
     (OUT / "CNAME").write_text(ES.split("://", 1)[1] + "\n", encoding="utf-8")
     (OUT / "index.html").write_text(STUB.format(u=html.escape(f"{ES}/es/")), encoding="utf-8")
     nf = OUT / "es" / "404.html"
