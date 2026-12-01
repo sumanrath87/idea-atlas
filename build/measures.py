@@ -182,6 +182,15 @@ TERMS = {
     "retention": ("What is grade retention?",
                   "Grade retention means a student is held back to repeat the same grade the next school year. Schools report how many students were retained in each grade. "
                   "For a student with an IEP, the IEP team can discuss whether services or supports should change instead of, or along with, repeating a grade."),
+    "ec_program": ("What is a regular early childhood program?",
+                   "A preschool class where at least half of the children do not have disabilities, such as a public prekindergarten, Head Start, or a child care center. "
+                   "The federal count shows whether a preschooler with an IEP attends one for at least 10 hours a week, and whether the child gets most special education services there or somewhere else."),
+    "ec_separate": ("What is a separate class in preschool?",
+                    "A special education class where more than half of the children have disabilities. In the figures, separate classes are counted together with separate schools "
+                    "and residential facilities (where children live while they get services)."),
+    "dev_delay": ("What is developmental delay?",
+                  "A federal category for young children whose development in one or more areas, such as movement, thinking, communication, social and emotional skills, "
+                  "or everyday living skills, is behind what is expected for their age. Each state decides whether and how to use it, so some states report few or no children in it."),
 }
 
 # Plain sentence for each measure. {v} is the formatted figure.

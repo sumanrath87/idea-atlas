@@ -512,6 +512,8 @@ def main() -> int:
     d = d.sort_values(["state", "display"]).reset_index(drop=True)
     import access_section
     access_section.load(dict(zip(d.leaid, d.state)))
+    __import__("schools_section").load(dict(zip(d.leaid, d.state)), nice_name)
+    __import__("preschool_section").load(dict(zip(d.leaid, d.state)))
     import seo_pages
     print(f"District pages with fewer than {seo_pages.MIN_FIGURES} figures: {seo_pages.mark_thin(d, [m[0] for m in MEASURES], STATUS):,}")
     __import__("support_section").load(dict(zip(d.leaid, d.state)))
@@ -641,6 +643,7 @@ def main() -> int:
                         for y, rows in sorted(ys.items()):
                             gl += [f"{lid},{y}," + ",".join("" if x is None else str(x) for x in row) for row in rows]
                 z.writestr(f"idea-atlas-groups-by-year-v{VERSION}.csv", "\n".join(gl) + "\n")
+    __import__("schools_section").write_download(dl, VERSION, {x.leaid: (x.display, x.state) for x in d.itertuples()})
     write("download/index.html", download_page(fname, len(d), dname, len(det0.columns), tname))
 
     # ---- pages
@@ -1044,7 +1047,7 @@ and <code>_enr_share</code> is students with IEPs per 100 students at the school
 A second file in the same download gives, for each race and ethnicity group, students enrolled, students with IEPs, and students with IEPs who received an out-of-school suspension (Civil Rights Data Collection, 2013–14 to 2023–24).
 See <a href="{BASE}methods/#trends">how the trends are made</a>.</p>
 <p><a class="button" href="{BASE}download/{tname}" download>Download {E(tname)}</a></p>""" if tname else ""}
-
+{__import__("schools_section").download_html(BASE)}
 <h2>Using the files</h2>
 <p>The <a href="{BASE}methods/#dictionary">data dictionary</a> describes every measure and the group it is counted against, and the
 <a href="{BASE}methods/#rules">data rules</a> explain privacy, small groups, and minimums.
@@ -1439,7 +1442,9 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 {glance_html}
 {howto}
 {sec("Who is served", state_note, ["id_rate", "pct_504"], ["idea_cc", "ccd", "crdc"], "s-who", "per 100 students enrolled", full_who(dr) + grp_block("iep", cd), ("typical", "504", "categories"), trend=ot_iep, more=chart("cats", "Students with IEPs by federal category, per 100 school-age students with IEPs") + detail_table(*cats_args))}
+{__import__('schools_section').el_section(r.leaid, 'en', r.state, st_name, BASE)}
 {sec("Where students learn", "<p>School-age students with IEPs, 2024–25.</p>", ["env_80plus", "env_lt40", "env_separate"], ["idea_env"], "s-where", "per 100 students with IEPs, ages 5 to 21", full_where(dr), ("settings",), pic=chart("settings", "Time in a general class, school-age students with IEPs"), pic2=rng(["env_80plus", "env_lt40", "env_separate"]))}
+{__import__('preschool_section').section(r.leaid, 'en', r.state, st_name, BASE)}
 {sec("Leaving school", "<p>Students with IEPs, ages 14 to 21, who left school in 2023–24.</p>", ["grad_regular", "dropout"], ["idea_exit"], "s-leave", "per 100 students with IEPs who left school", full_leave(dr), ("leaving",), pic=chart("exit", "How students with IEPs left school, 2023–24"), pic2=rng(["grad_regular", "dropout"]))}
 {__import__('access_section').section(r.leaid, 'en', r.state, st_name, BASE)}
 {__import__('support_section').section(r.leaid, 'en', r.state, st_name, BASE)}
@@ -1453,6 +1458,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
   {explain("rating")}
   <p class="source">Source: {E(SOURCES['det'][0])}, {E(SOURCES['det'][1])}.</p>
 </section>
+{__import__('schools_section').section(r.leaid, 'en', name, BASE)}
 <section aria-labelledby="s-like" class="like">
   <h2 id="s-like">Districts like this one</h2>
   <p>Find districts in {E(st_name)} with a similar number of students and a similar level of child poverty, then compare them side by side.</p>
@@ -1554,6 +1560,16 @@ Spending per student is current spending divided by fall enrollment from the fin
 dual enrollment, and calculus), the counts are added up over the district's schools that offer the program. The page shows how many of every 100 students in the program have IEPs,
 beside how many of every 100 students at those same schools have IEPs. Comparing within the same schools keeps elementary schools, which offer no AP courses, out of the comparison.
 A figure is not shown when fewer than 10 students took part in the program.</p>
+<p><strong>Preschool special education (ages 3 to 5)</strong> uses the 2024–25 IDEA Part B educational environments and child count files. For each district it shows,
+per 100 children ages 3 to 5 with IEPs: those who attend a regular early childhood program for at least 10 hours a week and get most of their services there (the federal measure for this, often called indicator 6A);
+those who attend a regular program for fewer hours or get most services elsewhere; those in a separate class, separate school or residential facility (indicator 6B); and those served at home or at a service provider's location.
+Disability categories are per 100 children ages 3 to 5 with IEPs in the child count. Withheld cells are never estimated. When part of a combined figure was withheld, the figure is shown as "at least".
+A figure is not shown when fewer than 10 children are counted. The typical district is the median of districts in the state with a full figure, shown when at least 5 districts have one.</p>
+<p><strong>English learners with IEPs</strong> uses the 2023–24 civil rights data, added up over all of the district's schools: students with IEPs who are English learners per 100 students with IEPs,
+beside English learners per 100 students (the English learner enrollment count), and, when at least 10 English learners have IEPs, how many of them per 100 were enrolled in an English language program.
+The figure is not shown when fewer than 10 students have IEPs. <strong>Schools in this district</strong> lists each school in the same data with students in kindergarten to grade 12, largest first,
+up to 40 schools on the page (the <a href="{BASE}download/#schools">full school list</a> has them all): students enrolled, students with IEPs per 100 students, students with IEPs given one or more
+out-of-school suspensions per 100 students with IEPs, and the number of students with IEPs physically restrained. A school rate is not shown when its group has fewer than 10 students.</p>
 <p><strong>Safety, support and staying on track</strong> also uses the 2023–24 civil rights data, added up over all of the district's schools. Harassment and bullying count students
 that schools reported as harassed or bullied: those harassed because of a disability per 1,000 students, and reports about students with and without IEPs (because of sex, race or disability, so a student
 harassed for two reasons counts twice) per 1,000 students in each group, with students disciplined for harassing others (also counted once for each reason). Support staff are full-time-equivalent school counselors,

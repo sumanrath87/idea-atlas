@@ -40,6 +40,8 @@ jobs:
           if [ -f clean/access.py ]; then python clean/access.py; fi
           if [ -f clean/crdc_more.py ]; then python clean/crdc_more.py; fi
           if [ -f clean/lea_directory.py ]; then python clean/lea_directory.py; fi
+          if [ -f clean/schools.py ]; then python clean/schools.py; fi
+          if [ -f clean/preschool.py ]; then python clean/preschool.py; fi
       - name: Save reports and outputs
         if: always()
         run: |

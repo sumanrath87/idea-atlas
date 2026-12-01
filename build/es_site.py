@@ -93,6 +93,15 @@ TERMS_ES = {
     "retention": ("¿Qué es la repetición de grado?",
                   "La repetición de grado quiere decir que un estudiante no pasa de grado y repite el mismo grado el año escolar siguiente. Las escuelas informan cuántos estudiantes repitieron cada grado. "
                   "Para un estudiante con IEP, el equipo del IEP puede hablar de si deben cambiar los servicios o apoyos, en lugar de repetir el grado o junto con ello."),
+    "ec_program": ("¿Qué es un programa regular de educación infantil?",
+                   "Una clase de preescolar en la que al menos la mitad de los niños no tienen discapacidades, como el prekínder público, Head Start o una guardería. "
+                   "El conteo federal muestra si un niño de preescolar con IEP asiste a uno al menos 10 horas a la semana, y si recibe allí la mayor parte de sus servicios de educación especial o en otro lugar."),
+    "ec_separate": ("¿Qué es una clase separada en preescolar?",
+                    "Una clase de educación especial en la que más de la mitad de los niños tienen discapacidades. En las cifras, las clases separadas se cuentan junto con las escuelas separadas "
+                    "y los centros residenciales (donde los niños viven mientras reciben servicios)."),
+    "dev_delay": ("¿Qué es el retraso en el desarrollo?",
+                  "Una categoría federal para niños pequeños cuyo desarrollo en una o más áreas, como el movimiento, el pensamiento, la comunicación, las habilidades sociales y emocionales "
+                  "o las habilidades de la vida diaria, va atrás de lo esperado para su edad. Cada estado decide si la usa y cómo, así que algunos estados informan pocos niños o ninguno en ella."),
 }
 
 PLAIN_ES = {
@@ -337,8 +346,10 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
 {sec("Quiénes reciben servicios", "s-who", state_note, ["id_rate", "pct_504"], ("typical", "504", "categories"),
      extra=ot("i", "Estudiantes con IEP por cada 100 inscritos", "Aproximadamente {va} de cada 100 estudiantes tenían un IEP en {a}, comparado con aproximadamente {vb} en {b}.", sy),
      src="conteo de niños de IDEA Parte B por distrito, 2024–25; Common Core of Data, 2024–25; Civil Rights Data Collection, 2023–24")}
+{__import__('schools_section').el_section(r.leaid, 'es', r.state, state, BASE + 'es/')}
 {sec("Dónde aprenden", "s-where", "<p>Estudiantes con IEP en edad escolar, 2024–25.</p>", ["env_80plus", "env_lt40", "env_separate"], ("settings",),
      pic=chart_es("settings", "Tiempo en una clase de educación general, estudiantes con IEP en edad escolar"), src="ambientes educativos de IDEA Parte B por distrito, 2024–25")}
+{__import__('preschool_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
 {sec("Al terminar la escuela", "s-leave", "<p>Estudiantes con IEP de 14 a 21 años que salieron de la escuela en 2023–24.</p>", ["grad_regular", "dropout"], ("leaving",),
      pic=chart_es("exit", "Cómo salieron de la escuela los estudiantes con IEP, 2023–24"), src="salidas de IDEA Parte B por distrito, 2023–24")}
 {__import__('access_section').section(r.leaid, 'es', r.state, state, BASE + 'es/')}
@@ -359,6 +370,7 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
   La calificación describe al estado, no a este distrito.</p>
   {explain_es(BASE, "rating")}
 </section>
+{__import__('schools_section').section(r.leaid, 'es', name, BASE + 'es/')}
 <section aria-labelledby="s-like" class="like">
   <h2 id="s-like">Distritos parecidos a este</h2>
   <p>Busque distritos de {E(state)} con un número parecido de estudiantes y un nivel parecido de pobreza infantil, y compárelos uno al lado del otro.</p>
