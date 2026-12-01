@@ -164,7 +164,8 @@ def main() -> int:
     # 2. shared files
     for name in ("assets", "data"):
         shutil.copytree(SITE / name, OUT / name)
-    for name in ("favicon.ico", "062373af13cbbbdba391371504b0adc7.txt"):
+    # site-ownership files (Google Search Console, IndexNow) verify the Spanish site too
+    for name in ["favicon.ico", "062373af13cbbbdba391371504b0adc7.txt"] + [p.name for p in SITE.glob("google*.html")]:
         if (SITE / name).exists():
             shutil.copy2(SITE / name, OUT / name)
     js = OUT / "assets" / "atlas.js"
