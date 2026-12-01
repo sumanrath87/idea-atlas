@@ -62,6 +62,22 @@ def _f(v: float) -> str:
     return f"{v:,.1f}"
 
 
+def _ratio_words(r: float, es: bool) -> str:
+    """How often students with IEPs take part, compared with their share of the same schools, in everyday words."""
+    if r >= 0.9:
+        return None
+    for cut, en, sp in [(0.7, "about three-quarters as often", "aproximadamente tres cuartas partes de lo"),
+                        (0.55, "about two-thirds as often", "aproximadamente dos tercios de lo"),
+                        (0.42, "about half as often", "aproximadamente la mitad de lo"),
+                        (0.29, "about a third as often", "aproximadamente un tercio de lo"),
+                        (0.22, "about a quarter as often", "aproximadamente una cuarta parte de lo"),
+                        (0.15, "about a fifth as often", "aproximadamente una quinta parte de lo"),
+                        (0.075, "about a tenth as often", "aproximadamente una décima parte de lo"),
+                        (-1, "less than a tenth as often", "menos de una décima parte de lo")]:
+        if r >= cut:
+            return sp if es else en
+
+
 def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
     """The whole <section>, or "" when the district has no usable figure."""
     d = _DATA.get(leaid)
@@ -83,13 +99,21 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
             if en is not None:
                 s += f" En las mismas escuelas, {_f(en)} de cada 100 estudiantes tienen un IEP."
             if med is not None:
-                s += f" En el distrito típico de {E(st_name)}: <span class=\"med\">({_f(med)})</span>."
+                s += f" En el distrito típico de {E(st_name)}, la cifra del programa es <span class=\"med\">({_f(med)})</span>."
         else:
             s = f"In {en_long}, about <span class=\"fig\">{_f(sh)}</span> of every 100 students have IEPs."
             if en is not None:
                 s += f" At the same schools, {_f(en)} of every 100 students have IEPs."
             if med is not None:
-                s += f" Typical district in {E(st_name)}: <span class=\"med\">({_f(med)})</span>."
+                s += f" In the typical district in {E(st_name)}, the program figure is <span class=\"med\">({_f(med)})</span>."
+        if en:
+            rw = _ratio_words(sh / en, es)
+            if es:
+                s += (" Es decir, los estudiantes con IEP participan más o menos tanto como los demás." if rw is None else
+                      f" Es decir, los estudiantes con IEP participan {rw} que se esperaría según su parte de esas escuelas.")
+            else:
+                s += (" In other words, students with IEPs take part about as often as other students." if rw is None else
+                      f" In other words, students with IEPs take part {rw} as their share of those schools would suggest.")
         if str(d.get(key + "_status")) == "ok_partial":
             s += (" Algunas escuelas no informaron, así que la cifra puede ser incompleta." if es
                   else " Some schools did not report, so this figure may be incomplete.")
@@ -117,10 +141,16 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         src = (f'<p class="source">Source: Civil Rights Data Collection, 2023–24, summed over the schools that offer each program. '
                f'<a href="{base}methods/#sources">About the sources</a></p>')
         sid = "s-acc"
+    note = ("<p class=\"note\">Qué no muestran estas cifras: cuentan quién está inscrito, no cómo le va. Un estudiante puede tener un IEP y estar en un "
+            "programa avanzado al mismo tiempo, y algunos reciben trabajo avanzado de otras formas. Las escuelas que no ofrecen un programa quedan fuera de su cifra. "
+            "Si su hijo o hija tiene un IEP y está listo para un curso avanzado, el equipo del IEP puede planear los apoyos para ese curso.</p>") if es else (
+            "<p class=\"note\">What these figures cannot show: they count who is enrolled, not how students do. A student can have an IEP and be in an "
+            "advanced program at the same time, and some students get advanced work in other ways. Schools that do not offer a program are left out of its figure. "
+            "If your child has an IEP and is ready for an advanced course, the IEP team can plan the supports for that course.</p>")
     fig = (f'<figure class="chart" aria-hidden="true"><figcaption>{E(cap)}</figcaption><div class="chart-body">'
            f'<ul class="hbars acc">{"".join(bars)}</ul></div></figure>')
     return (f'<section aria-labelledby="{sid}"><h2 id="{sid}">{E(h2)}</h2>{intro}<ul class="plain">{"".join(lines)}</ul>'
-            f'{fig}{src}</section>')
+            f'{fig}{note}{src}</section>')
 
 
 def faq(leaid: str, lang: str) -> tuple[str, str] | None:
