@@ -103,7 +103,7 @@
     var bar = document.querySelector("main .page-tools") || document.querySelector(".page-tools"); if (!bar || bar.querySelector(".share")) return;
     var h1 = document.querySelector("h1");
     bar.appendChild(shareButton(function () { return location.href.split("#")[0]; }, function () {
-      var n = h1 ? h1.textContent.trim() : document.title;
+      var n = h1 ? (h1.getAttribute("data-name") || h1.textContent).trim() : document.title;
       return tr("Special education data for " + n + " (IDEA Atlas)", "Datos de educación especial de " + n + " (IDEA Atlas)");
     }, tr("Share this page", "Compartir esta página"), function () {
       var d = document.querySelector('meta[name="description"]');
@@ -934,7 +934,7 @@
   function initAsk() {
     var ul = document.querySelector("ul.ask"); if (!ul) return;
     var qs = Array.prototype.map.call(ul.querySelectorAll("li"), function (li) { return li.textContent; });
-    var name = (document.querySelector("h1") || {}).textContent || "";
+    var h1n = document.querySelector("h1"), name = h1n ? (h1n.getAttribute("data-name") || h1n.textContent) : "";
     var fs = document.createElement("fieldset"); fs.className = "askfs";
     fs.innerHTML = "<legend>" + tr("Choose the questions you want to bring", "Elija las preguntas que quiere llevar") + "</legend>" +
       qs.map(function (q, i) { return '<div class="ask-row"><input type="checkbox" id="ask-' + i + '" checked><label for="ask-' + i + '">' + esc(q) + "</label></div>"; }).join("") +

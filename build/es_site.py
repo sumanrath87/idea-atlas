@@ -321,7 +321,8 @@ def district_es(r, cd: dict, st_med, *, BASE, page, fmt, STATUS, pd, VERSION, AT
     en = f"{BASE}district/{r.leaid}/"
     asks = "".join(f"<li>{E(q)}</li>" for q in ASK_ES)
     body = f"""
-<h1>{E(name)}</h1>
+<h1 data-name="{E(name)}">Educación especial en {E(name)}</h1>
+{__import__("seo_pages").lead(r, name, (r.city.title() + ", " + state) if isinstance(r.city, str) and r.city else state, (gl if gl == gh else f"{gl} a {gh}") if gl and gh else "", st_med["id_rate"].get(r.state), "es")}
 <dl class="facts">{''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in facts)}</dl>
 {enrich.byline_html("es")}
 <div class="page-tools"><button type="button" data-print>Imprimir esta página</button>
@@ -394,9 +395,10 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
     job = enrich.og_job(r, name, state, "es")
     if job:
         __import__("site_og").JOBS.append((enrich.og_rel(r.leaid, "es"), job))
-    return page(f"{name}, {state}", body, seo_title=(f"{name}, {state}: datos de educación especial" if len(name + state) <= 30 else f"{name}, {r.state}: datos de educación especial"), desc=desc,
+    import seo_pages
+    return page(f"{name}, {state}", body, seo_title=seo_pages.seo_title(name, state, r.state, "es"), desc=desc,
                 path=f"{BASE}es/distrito/{r.leaid}/", scripts=("atlas.js",), lang="es", alt=en, crumbs=crumbs,
-                extra_head=enrich.district_ld(r, name, state, "es", desc, faq_),
+                extra_head=seo_pages.robots(r.leaid) + enrich.district_ld(r, name, state, "es", desc, faq_),
                 og_image=enrich.og_rel(r.leaid, "es") if job else "assets/og.png")
 
 

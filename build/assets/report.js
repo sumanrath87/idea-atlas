@@ -588,7 +588,7 @@
 
   function render(ctx, lang) {
     var out = $("#rpt-out"), doc = ctx.doc, cd = ctx.cd, aud = state.aud, meas = ctx.meas;
-    var name = textOf($("h1", doc)), st = ctx.cdL.st || cd.st;
+    var h1d = $("h1", doc), name = h1d && h1d.getAttribute("data-name") ? h1d.getAttribute("data-name") : textOf(h1d), st = ctx.cdL.st || cd.st;
     var facts = $$("dl.facts > div", doc).map(function (d) { return [textOf($("dt", d)), textOf($("dd", d))]; });
     var title = { family: tr("A family guide to special education", "Guía para familias sobre la educación especial"),
       leader: tr("District profile for school leaders", "Perfil del distrito para líderes escolares"),

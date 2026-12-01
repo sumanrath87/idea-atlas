@@ -512,6 +512,8 @@ def main() -> int:
     d = d.sort_values(["state", "display"]).reset_index(drop=True)
     import access_section
     access_section.load(dict(zip(d.leaid, d.state)))
+    import seo_pages
+    print(f"Thin district pages (noindex, left out of sitemaps): {seo_pages.mark_thin(d, [m[0] for m in MEASURES], STATUS):,}")
     __import__("support_section").load(dict(zip(d.leaid, d.state)))
     keys = [m[0] for m in MEASURES]
     units = {m[0]: m[4] for m in MEASURES}
@@ -767,8 +769,9 @@ def main() -> int:
         sm = lambda locs: ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                            + "".join(f"<url><loc>{ATLAS_ORIGIN}{BASE}{x}</loc></url>\n" for x in locs) + "</urlset>\n")
         (OUT / "sitemap-pages.xml").write_text(sm(stat + state_paths + guide_paths))
-        (OUT / "sitemap-districts.xml").write_text(sm([f"district/{i}/" for i in ids]))
-        (OUT / "sitemap-distritos.xml").write_text(sm([f"es/distrito/{i}/" for i in ids]))
+        thin = __import__("seo_pages").THIN
+        (OUT / "sitemap-districts.xml").write_text(sm([f"district/{i}/" for i in ids if i not in thin]))
+        (OUT / "sitemap-distritos.xml").write_text(sm([f"es/distrito/{i}/" for i in ids if i not in thin]))
         (OUT / "sitemap-counties.xml").write_text(sm([enrich.county_path(k, l) for k in enrich.county_keys() for l in ("en", "es")]))
         (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<sitemap><loc>{ATLAS_ORIGIN}{BASE}{f}</loc></sitemap>\n" for f in ("sitemap-pages.xml", "sitemap-districts.xml", "sitemap-distritos.xml", "sitemap-counties.xml")) + "</sitemapindex>\n")
@@ -1420,7 +1423,8 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
     det = r.determination_2026.strip().capitalize() if isinstance(r.determination_2026, str) else "Not available"
     state_note = f'<p class="note">{E(STATE_NOTES[r.state])}</p>' if r.state in STATE_NOTES else ""
     body = f"""
-<h1>{E(name)}</h1>
+<h1 data-name="{E(name)}">Special education in {E(name)}</h1>
+{__import__("seo_pages").lead(r, name, (r.city.title() + ", " + st_full) if isinstance(r.city, str) and r.city else st_full, (gl if gl == gh else f"{gl} to {gh}") if gl and gh else "", st_med["id_rate"].get(r.state), "en")}
 <dl class="facts">{''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in meta)}</dl>
 {enrich.byline_html("en")}
 <div class="page-tools"><button type="button" data-print>Print this page</button>
@@ -1489,8 +1493,9 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
     job = enrich.og_job(r, name, st_full, "en")
     if job:
         __import__("site_og").JOBS.append((enrich.og_rel(r.leaid, "en"), job))
-    return page(f"{name}, {st_full}", body, seo_title=(f"{name}, {st_full}: Special Education Data" if len(name + st_full) <= 34 else f"{name}, {r.state}: Special Education Data"), desc=desc, path=f"{BASE}district/{r.leaid}/", scripts=("atlas.js",), alt=f"{BASE}es/distrito/{r.leaid}/",
-                crumbs=crumbs, extra_head=enrich.district_ld(r, name, st_full, "en", desc, faq_),
+    import seo_pages
+    return page(f"{name}, {st_full}", body, seo_title=seo_pages.seo_title(name, st_full, r.state, "en"), desc=desc, path=f"{BASE}district/{r.leaid}/", scripts=("atlas.js",), alt=f"{BASE}es/distrito/{r.leaid}/",
+                crumbs=crumbs, extra_head=seo_pages.robots(r.leaid) + enrich.district_ld(r, name, st_full, "en", desc, faq_),
                 og_image=enrich.og_rel(r.leaid, "en") if job else "assets/og.png")
 
 
