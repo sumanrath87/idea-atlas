@@ -178,7 +178,7 @@ TERMS = {
                       "More staff per 1,000 students means more staff time for each student. Staff hired through outside contracts may not be counted."),
     "algebra8": ("Why does Algebra I in middle school matter?",
                  "Algebra I is usually the first high school math course. Students who take it in grade 8 or earlier can more easily reach advanced math, such as calculus, before graduating. "
-                 "The figure counts students enrolled in Algebra I in middle school, not whether they passed."),
+                 "The figure counts students enrolled in Algebra I in grades 7 and 8, not whether they passed."),
     "retention": ("What is grade retention?",
                   "Grade retention means a student is held back to repeat the same grade the next school year. Schools report how many students were retained in each grade. "
                   "For a student with an IEP, the IEP team can discuss whether services or supports should change instead of, or along with, repeating a grade."),

@@ -66,31 +66,42 @@ def _n(v) -> str:
     return f"{int(round(float(v))):,}"
 
 
+def _students(v, es: bool) -> str:
+    """"1 student" or "12 students"."""
+    k = int(round(float(v)))
+    return (f"{k:,} estudiante" if es else f"{k:,} student") if k == 1 else (f"{k:,} estudiantes" if es else f"{k:,} students")
+
+
+def _fl(v: float, es: bool) -> str:
+    """A rate that rounds to 0.0 although the count is not zero reads as "fewer than 0.1"."""
+    return ("menos de 0.1" if es else "fewer than 0.1") if v == 0 else _f(v)
+
+
 def _times(a: float, b: float, es: bool) -> str | None:
     """How often one group is affected compared with another, in everyday words. None when b is 0."""
     if not b:
         return None
     r = a / b
     if 0.9 <= r <= 1.1:
-        return "más o menos con la misma frecuencia que" if es else "about as often as"
+        return "con más o menos la misma frecuencia que" if es else "about as often as"
     if r > 1.1:
         if r < 1.35:
-            w = ("algo más a menudo que", "somewhat more often than")
+            w = ("con algo más de frecuencia que", "somewhat more often than")
         elif r < 1.75:
-            w = ("aproximadamente una vez y media más a menudo que", "about one and a half times as often as")
+            w = ("con aproximadamente una vez y media la frecuencia de", "about one and a half times as often as")
         elif r < 2.5:
-            w = ("aproximadamente el doble de a menudo que", "about twice as often as")
+            w = ("con aproximadamente el doble de frecuencia que", "about twice as often as")
         elif r < 3.5:
-            w = ("aproximadamente tres veces más a menudo que", "about three times as often as")
+            w = ("con aproximadamente el triple de frecuencia que", "about three times as often as")
         else:
             k = int(round(r))
-            w = (f"aproximadamente {k} veces más a menudo que", f"about {k} times as often as")
+            w = (f"con aproximadamente {k} veces la frecuencia de", f"about {k} times as often as")
         return w[0] if es else w[1]
     if r >= 0.6:
-        return "algo menos a menudo que" if es else "somewhat less often than"
+        return "con algo menos de frecuencia que" if es else "somewhat less often than"
     if r >= 0.4:
-        return "aproximadamente la mitad de a menudo que" if es else "about half as often as"
-    return "mucho menos a menudo que" if es else "much less often than"
+        return "con aproximadamente la mitad de frecuencia que" if es else "about half as often as"
+    return "con mucha menos frecuencia que" if es else "much less often than"
 
 
 def _iow(n, a, b, es: bool, subj_es: str, other_es: str, subj_en: str, other_en: str) -> str:
@@ -107,7 +118,11 @@ def _iow(n, a, b, es: bool, subj_es: str, other_es: str, subj_en: str, other_en:
 
 
 def _share_words(r: float, es: bool) -> str | None:
-    """Algebra I: how often students with IEPs take part compared with their share of the same schools."""
+    """Algebra I: how often students with IEPs take part compared with their share of the same schools.
+    None means about as often (within about a tenth either way); otherwise the end of the sentence."""
+    if r > 1.11:
+        return ("más de lo que se esperaría según su proporción en esas escuelas" if es
+                else "more often than their share of those schools would suggest")
     if r >= 0.9:
         return None
     for cut, en, sp in [(0.7, "about three-quarters as often", "aproximadamente tres cuartas partes de lo"),
@@ -119,7 +134,7 @@ def _share_words(r: float, es: bool) -> str | None:
                         (0.075, "about a tenth as often", "aproximadamente una décima parte de lo"),
                         (-1, "less than a tenth as often", "menos de una décima parte de lo")]:
         if r >= cut:
-            return sp if es else en
+            return (sp + " que se esperaría según su proporción en esas escuelas") if es else (en + " as their share of those schools would suggest")
 
 
 def _one_in(num, den) -> int:
@@ -173,8 +188,8 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         return ""
     es = lang == "es"
     S = E(st_name)
-    partial = (" Algunas escuelas no informaron, así que la cifra puede ser incompleta." if es
-               else " Some schools did not report, so this figure may be incomplete.")
+    partial = (" Algunas escuelas no informaron, así que la cifra del distrito puede estar incompleta." if es
+               else " Some schools did not report, so the district's figure may be incomplete.")
     typ = "Distrito típico del estado" if es else "Typical district in the state"
     parts = []
 
@@ -183,21 +198,29 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
     if _ok(d, "hbdis"):
         n, rt, m = d["hbdis_n"], _v(d, "hbdis_rate"), _med(state, "hbdis_rate")
         if es:
-            s = (f"Las escuelas informaron que <span class=\"fig\">{_n(n)}</span> estudiantes sufrieron acoso o intimidación por motivo de una discapacidad, "
-                 f"o {_f(rt)} por cada 1,000 estudiantes.") if n else ("Las escuelas no informaron <span class=\"fig\">ningún</span> caso de estudiantes que sufrieran "
+            s = (f"Las escuelas informaron que <span class=\"fig\">{_n(n)}</span> {'estudiante sufrió' if n == 1 else 'estudiantes sufrieron'} acoso o intimidación por motivo de una discapacidad, "
+                 f"o {_fl(rt, es)} por cada 1,000 estudiantes.") if n else ("Las escuelas no informaron <span class=\"fig\">ningún</span> caso de estudiantes que sufrieran "
                  "acoso o intimidación por motivo de una discapacidad.")
             if n and _one_in(n, d.get("hb_enr")):
-                s += f" Es decir, aproximadamente 1 de cada {_one_in(n, d.get('hb_enr')):,} estudiantes lo informó."
-            if m is not None:
-                s += f" En el distrito típico de {S}, la cifra es <span class=\"med\">({_f(m)} por cada 1,000)</span>."
+                s += f" Es decir, aproximadamente 1 de cada {_one_in(n, d.get('hb_enr')):,} estudiantes."
+            if m == 0 and not n:
+                s += f" Lo mismo ocurre en el distrito típico de {S}."
+            elif m == 0:
+                s += f" En el distrito típico de {S}, las escuelas no informaron <span class=\"med\">ninguno</span>."
+            elif m is not None:
+                s += f" En el distrito típico de {S}, la cifra es <span class=\"med\">{_f(m)} por cada 1,000</span>."
         else:
-            s = (f"Schools reported <span class=\"fig\">{_n(n)}</span> students harassed or bullied because of a disability, "
-                 f"or {_f(rt)} for every 1,000 students.") if n else ("Schools reported <span class=\"fig\">no</span> students harassed or bullied "
+            s = (f"Schools reported <span class=\"fig\">{_n(n)}</span> {'student' if n == 1 else 'students'} harassed or bullied because of a disability, "
+                 f"or {_fl(rt, es)} for every 1,000 students.") if n else ("Schools reported <span class=\"fig\">no</span> students harassed or bullied "
                  "because of a disability.")
             if n and _one_in(n, d.get("hb_enr")):
-                s += f" In other words, about 1 in every {_one_in(n, d.get('hb_enr')):,} students reported it."
-            if m is not None:
-                s += f" In the typical district in {S}, the figure is <span class=\"med\">({_f(m)} per 1,000)</span>."
+                s += f" In other words, about 1 in every {_one_in(n, d.get('hb_enr')):,} students."
+            if m == 0 and not n:
+                s += f" The same is true of the typical district in {S}."
+            elif m == 0:
+                s += f" In the typical district in {S}, schools reported <span class=\"med\">none</span>."
+            elif m is not None:
+                s += f" In the typical district in {S}, the figure is <span class=\"med\">{_f(m)} per 1,000</span>."
         if d["hbdis_status"] == "ok_partial":
             s += partial
         lines.append(s)
@@ -205,15 +228,15 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         a, b = _v(d, "hbiep_rate"), _v(d, "hbnon_rate")
         n = d["hbiep_n"]
         if es:
-            s = (f"Hubo <span class=\"fig\">{_f(a)}</span> informes de acoso o intimidación (por sexo, raza o discapacidad) por cada 1,000 estudiantes con IEP" if n else
-                 "Las escuelas no informaron <span class=\"fig\">ningún</span> caso de acoso o intimidación (por sexo, raza o discapacidad) contra estudiantes con IEP")
+            s = (f"Hubo <span class=\"fig\">{_fl(a, es)}</span> informes de acoso o intimidación (por sexo, raza o discapacidad) por cada 1,000 estudiantes con IEP" if n else
+                 "No hubo <span class=\"fig\">ningún</span> informe de acoso o intimidación (por sexo, raza o discapacidad) contra estudiantes con IEP")
             s += f", frente a {_f(b)} por cada 1,000 estudiantes sin IEP." if b is not None else "."
         else:
-            s = (f"There were <span class=\"fig\">{_f(a)}</span> reports of harassment or bullying (because of sex, race or disability) for every 1,000 students with IEPs" if n else
-                 "Schools reported <span class=\"fig\">no</span> harassment or bullying (because of sex, race or disability) of students with IEPs")
+            s = (f"There were <span class=\"fig\">{_fl(a, es)}</span> reports of harassment or bullying (because of sex, race or disability) for every 1,000 students with IEPs" if n else
+                 "There were <span class=\"fig\">no</span> reports of harassment or bullying (because of sex, race or disability) against students with IEPs")
             s += f", compared with {_f(b)} for every 1,000 students without IEPs." if b is not None else "."
         s += _iow(n, a, b, es, "se informó que los estudiantes con IEP sufrieron acoso", "los demás estudiantes",
-                  "students with IEPs were reported harassed or bullied", "other students")
+                  "students with IEPs were reported as harassed or bullied", "other students")
         lines.append(s)
         c, cn = _v(d, "hbdisc_rate"), _v(d, "hbdiscnon_rate")
         if c is not None:
@@ -243,19 +266,17 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
     if _ok(d, "staff"):
         rt, m = _v(d, "staff_rate"), _med(state, "staff_rate")
         if es:
-            s = (f"Hay <span class=\"fig\">{_f(rt)}</span> consejeros escolares, psicólogos, trabajadores sociales y enfermeros (de tiempo completo) "
-                 f"por cada 1,000 estudiantes.")
-            s += (f" Es decir, aproximadamente 1 por cada {_one_in(d['staff_fte'], d.get('staff_enr')):,} estudiantes." if rt else
-                  " Es decir, las escuelas no informaron ninguno de estos puestos.")
+            s = (f"Hay <span class=\"fig\">{_f(rt)}</span> consejeros escolares, psicólogos, trabajadores sociales y enfermeros (en equivalentes de tiempo completo) "
+                 f"por cada 1,000 estudiantes. Es decir, aproximadamente 1 por cada {_one_in(d['staff_fte'], d.get('staff_enr')):,} estudiantes.") if rt else (
+                 "Las escuelas no informaron <span class=\"fig\">ningún</span> consejero escolar, psicólogo, trabajador social ni enfermero.")
             if m is not None:
-                s += f" En el distrito típico de {S}, la cifra es <span class=\"med\">({_f(m)})</span>."
+                s += f" En el distrito típico de {S}, la cifra es <span class=\"med\">{_f(m)} por cada 1,000</span>."
         else:
             s = (f"There are <span class=\"fig\">{_f(rt)}</span> school counselors, psychologists, social workers and nurses (counted as full-time) "
-                 f"for every 1,000 students.")
-            s += (f" In other words, about 1 for every {_one_in(d['staff_fte'], d.get('staff_enr')):,} students." if rt else
-                  " In other words, the schools reported none of these staff.")
+                 f"for every 1,000 students. In other words, about 1 for every {_one_in(d['staff_fte'], d.get('staff_enr')):,} students.") if rt else (
+                 "The schools reported <span class=\"fig\">no</span> school counselors, psychologists, social workers or nurses.")
             if m is not None:
-                s += f" In the typical district in {S}, the figure is <span class=\"med\">({_f(m)})</span>."
+                s += f" In the typical district in {S}, the figure is <span class=\"med\">{_f(m)} per 1,000</span>."
         if d["staff_status"] == "ok_partial":
             s += partial
         lines.append(s)
@@ -265,17 +286,17 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
     if _ok(d, "sped"):
         rt, m = _v(d, "sped_rate"), _med(state, "sped_rate")
         if es:
-            s = (f"Hay <span class=\"fig\">{_f(rt)}</span> maestros con certificación completa en educación especial (de tiempo completo) "
-                 f"por cada 100 estudiantes con IEP.")
-            s += (f" Es decir, aproximadamente 1 por cada {_one_in(d['sped_fte'], d.get('sped_enr_idea')):,} estudiantes con IEP." if rt else "")
+            s = (f"Hay <span class=\"fig\">{_fl(rt, es)}</span> maestros con certificación completa en educación especial (en equivalentes de tiempo completo) "
+                 f"por cada 100 estudiantes con IEP. Es decir, aproximadamente 1 por cada {_one_in(d['sped_fte'], d.get('sped_enr_idea')):,} estudiantes con IEP.") if d.get("sped_fte") else (
+                 "Las escuelas no informaron <span class=\"fig\">ningún</span> maestro con certificación completa en educación especial.")
             if m is not None:
-                s += f" En el distrito típico de {S}, la cifra es <span class=\"med\">({_f(m)})</span>."
+                s += f" En el distrito típico de {S}, la cifra es <span class=\"med\">{_f(m)} por cada 100</span>."
         else:
-            s = (f"There are <span class=\"fig\">{_f(rt)}</span> teachers fully certified in special education (counted as full-time) "
-                 f"for every 100 students with IEPs.")
-            s += (f" In other words, about 1 for every {_one_in(d['sped_fte'], d.get('sped_enr_idea')):,} students with IEPs." if rt else "")
+            s = (f"There are <span class=\"fig\">{_fl(rt, es)}</span> teachers fully certified in special education (counted as full-time) "
+                 f"for every 100 students with IEPs. In other words, about 1 for every {_one_in(d['sped_fte'], d.get('sped_enr_idea')):,} students with IEPs.") if d.get("sped_fte") else (
+                 "The schools reported <span class=\"fig\">no</span> teachers fully certified in special education.")
             if m is not None:
-                s += f" In the typical district in {S}, the figure is <span class=\"med\">({_f(m)})</span>."
+                s += f" In the typical district in {S}, the figure is <span class=\"med\">{_f(m)} per 100</span>."
         if d["sped_status"] == "ok_partial":
             s += partial
         lines.append(s)
@@ -295,28 +316,30 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         n0 = not d["alg_part_idea"]
         rw = _share_words(sh / en, es) if en else None
         if es:
-            s = ("En Álgebra I en 7.º y 8.º grado, <span class=\"fig\">ninguno</span> de los estudiantes tenía un IEP." if n0 else
+            s = ("En Álgebra I en 7.º y 8.º grado, <span class=\"fig\">ninguno</span> de los estudiantes tiene un IEP." if n0 else
                  f"En Álgebra I en 7.º y 8.º grado, alrededor de <span class=\"fig\">{_f(sh)}</span> de cada 100 estudiantes tienen un IEP.")
             if en is not None:
                 s += f" En las mismas escuelas, {_f(en)} de cada 100 estudiantes tienen un IEP."
                 if not n0:
                     s += (" Es decir, los estudiantes con IEP toman Álgebra I temprano más o menos tanto como los demás." if rw is None else
-                          f" Es decir, los estudiantes con IEP toman Álgebra I temprano {rw} que se esperaría según su parte de esas escuelas.")
+                          f" Es decir, los estudiantes con IEP toman Álgebra I temprano {rw}.")
             if m is not None:
-                s += f" En el distrito típico de {S}, la cifra es <span class=\"med\">({_f(m)})</span>."
+                s += (f" En el distrito típico de {S}, <span class=\"med\">ninguno</span> de los estudiantes de Álgebra I en 7.º y 8.º grado tiene un IEP." if m == 0 else
+                      f" En el distrito típico de {S}, alrededor de <span class=\"med\">{_f(m)}</span> de cada 100 estudiantes de Álgebra I en 7.º y 8.º grado tienen un IEP.")
         else:
-            s = ("In Algebra I in grades 7 and 8, <span class=\"fig\">none</span> of the students had IEPs." if n0 else
+            s = ("In Algebra I in grades 7 and 8, <span class=\"fig\">none</span> of the students have IEPs." if n0 else
                  f"In Algebra I in grades 7 and 8, about <span class=\"fig\">{_f(sh)}</span> of every 100 students have IEPs.")
             if en is not None:
                 s += f" At the same schools, {_f(en)} of every 100 students have IEPs."
                 if not n0:
                     s += (" In other words, students with IEPs take Algebra I early about as often as other students." if rw is None else
-                          f" In other words, students with IEPs take Algebra I early {rw} as their share of those schools would suggest.")
+                          f" In other words, students with IEPs take Algebra I early {rw}.")
             if m is not None:
-                s += f" In the typical district in {S}, the figure is <span class=\"med\">({_f(m)})</span>."
+                s += (f" In the typical district in {S}, <span class=\"med\">none</span> of the Algebra I students in grades 7 and 8 have IEPs." if m == 0 else
+                      f" In the typical district in {S}, about <span class=\"med\">{_f(m)}</span> of every 100 Algebra I students in grades 7 and 8 have IEPs.")
         if d["alg_status"] == "ok_partial":
             s += partial
-        parts.append(_part("Álgebra I en 8.º grado o antes" if es else "Algebra I by grade 8", [s],
+        parts.append(_part("Álgebra I en 7.º y 8.º grado" if es else "Algebra I in grades 7 and 8", [s],
                            "Estudiantes con IEP por cada 100 estudiantes, 2023–24" if es else "Students with IEPs per 100 students, 2023–24",
                            [("En Álgebra I, 7.º–8.º" if es else "In Algebra I, grades 7–8", sh, False),
                             ("Todos, mismas escuelas" if es else "All students, same schools", en, True)]))
@@ -331,35 +354,42 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         other_es = "estudiantes sin IEP" if key == "ret" else "estudiantes sin discapacidades"
         if key == "ret":
             if es:
-                s = (f"Alrededor de <span class=\"fig\">{_f(a)}</span> de cada 100 estudiantes con IEP repitieron el grado ({_n(n)} estudiantes)" if n else
+                s = (f"{'Alrededor de' if a else 'Menos de'} <span class=\"fig\">{_f(a) if a else '0.1'}</span> de cada 100 estudiantes con IEP repitieron el grado ({_students(n, es)})" if n else
                      "<span class=\"fig\">Ningún</span> estudiante con IEP repitió el grado")
                 verb = "repitieron el grado"
             else:
-                s = (f"About <span class=\"fig\">{_f(a)}</span> of every 100 students with IEPs were held back a grade ({_n(n)} students)" if n else
+                s = (f"{'About' if a else 'Fewer than'} <span class=\"fig\">{_f(a) if a else '0.1'}</span> of every 100 students with IEPs were held back a grade ({_students(n, es)})" if n else
                      "<span class=\"fig\">No</span> students with IEPs were held back a grade")
                 verb = "were held back"
         else:
             if es:
-                s = (f"Este distrito informó que usa el castigo corporal (golpes con una paleta u otro castigo físico): <span class=\"fig\">{_f(a)}</span> de cada 100 estudiantes con IEP lo recibieron ({_n(n)} estudiantes)" if n else
+                s = (f"Este distrito informó que usa el castigo corporal (golpes con una paleta u otro castigo físico): <span class=\"fig\">{_fl(a, es)}</span> de cada 100 estudiantes con IEP lo recibieron ({_students(n, es)})" if n else
                      "Algunas escuelas del distrito informan que usan el castigo corporal, pero <span class=\"fig\">ningún</span> estudiante con IEP lo recibió")
                 verb = "recibieron castigo corporal"
             else:
-                s = (f"This district reported using corporal punishment (paddling or other physical punishment): <span class=\"fig\">{_f(a)}</span> of every 100 students with IEPs received it ({_n(n)} students)" if n else
-                     "Some schools here report using corporal punishment, but <span class=\"fig\">no</span> students with IEPs received it")
+                s = (f"This district reported using corporal punishment (paddling or other physical punishment): <span class=\"fig\">{_fl(a, es)}</span> of every 100 students with IEPs received it ({_students(n, es)})" if n else
+                     "Some schools in this district report using corporal punishment, but <span class=\"fig\">no</span> students with IEPs received it")
                 verb = "received it"
         if b is not None:
             s += f", frente a {_f(b)} de cada 100 {other_es}." if es else f", compared with {_f(b)} of every 100 {other_en}."
         else:
             s += "."
         s += _iow(n, a, b, es, f"los estudiantes con IEP {verb}", f"los {other_es}", f"students with IEPs {verb}", other_en)
-        if m is not None:
-            s += (f" En el distrito típico de {S}, la cifra para los estudiantes con IEP es <span class=\"med\">({_f(m)})</span>." if es else
-                  f" In the typical district in {S}, the figure for students with IEPs is <span class=\"med\">({_f(m)})</span>.")
+        if m == 0 and key == "ret":
+            s += (f" En el distrito típico de {S}, <span class=\"med\">ningún</span> estudiante con IEP repitió el grado." if es else
+                  f" In the typical district in {S}, <span class=\"med\">no</span> students with IEPs were held back.")
+        elif m is not None and key == "ret":
+            s += (f" En el distrito típico de {S}, la cifra para los estudiantes con IEP es de <span class=\"med\">{_f(m)} de cada 100</span>." if es else
+                  f" In the typical district in {S}, the figure for students with IEPs is <span class=\"med\">{_f(m)} of every 100</span>.")
+        elif m is not None:
+            # the state's figure covers only districts that report using corporal punishment
+            s += (f" Entre los distritos de {S} que informan usar el castigo corporal, la cifra típica para los estudiantes con IEP es de <span class=\"med\">{_f(m)} de cada 100</span>." if es else
+                  f" Among districts in {S} that report using corporal punishment, the typical figure for students with IEPs is <span class=\"med\">{_f(m)} of every 100</span>.")
         if d[key + "_status"] == "ok_partial":
             s += partial
         if key == "corp" and str(d.get("corp_check")) in ("True", "true", "1", "1.0"):
-            s += (" Muy pocos distritos de este estado informan castigo corporal, así que esta cifra podría ser un error de informe. Consulte con el distrito." if es else
-                  " Very few districts in this state report corporal punishment, so this figure may be a reporting error. Please check with the district.")
+            s += (" Muy pocos distritos de este estado informan que usan el castigo corporal, así que este informe podría ser un error. Consulte con el distrito." if es else
+                  " Very few districts in this state report using corporal punishment, so this report may be an error. Please check with the district.")
         lines.append(s)
         if key == "ret":
             rows += [("Con IEP, repitieron" if es else "With IEPs, held back", a, False),
@@ -377,10 +407,10 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
     sid = "s-sup"
     if es:
         h2 = "Seguridad, apoyo y avance escolar"
-        intro = ("<p>Año escolar 2023–24, según lo que las escuelas informaron al gobierno federal. Cada cifra se compara con los demás estudiantes "
-                 "y, cuando hay suficientes distritos, con el distrito típico del estado. No se muestra una cifra si el grupo tiene menos de 10 estudiantes.</p>")
-        note = ("<p class=\"note\">Qué no muestran estas cifras: cuentan lo que las escuelas informaron, y muchos casos de acoso nunca se informan, así que una cifra baja "
-                "no prueba que no haya acoso. Un estudiante acosado por dos motivos se cuenta dos veces. Las cifras de personal no dicen cuánto tiempo pasa cada persona con "
+        intro = ("<p>Año escolar 2023–24, según lo que las escuelas informaron al gobierno federal. Cuando es posible, cada cifra se compara con los demás estudiantes "
+                 "y con el distrito típico del estado. No se muestra una cifra si el grupo tiene menos de 10 estudiantes.</p>")
+        note = ("<p class=\"note\">Qué no muestran estas cifras: cuentan lo que las escuelas informaron, y no todos los casos de acoso se informan, así que una cifra baja "
+                "no prueba que no haya acoso. Un estudiante acosado por dos motivos se cuenta dos veces, y lo mismo pasa con un estudiante disciplinado por dos tipos de acoso. Las cifras de personal no dicen cuánto tiempo pasa cada persona con "
                 "estudiantes con IEP, y un maestro certificado en educación especial puede enseñar otra materia. No hay datos de inscripción por grado, así que Álgebra I "
                 "se compara con todos los estudiantes de las mismas escuelas. Los «estudiantes sin IEP» incluyen a quienes solo tienen un plan 504. "
                 "Si le preocupa la seguridad o el progreso de su hijo o hija, puede pedir una reunión del equipo del IEP.</p>")
@@ -388,20 +418,22 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
                f'<a href="{base}acerca-de-los-datos/">Sobre los datos</a></p>')
     else:
         h2 = "Safety, support and staying on track"
-        intro = ("<p>School year 2023–24, as schools reported to the federal government. Each figure is set beside other students and, where there are "
-                 "enough districts, the typical district in the state. A figure is not shown when a group has fewer than 10 students.</p>")
-        note = ("<p class=\"note\">What these figures cannot show: they count what schools reported, and much harassment is never reported, so a low figure "
-                "does not prove there is none. A student harassed for two reasons is counted twice. Staff figures do not say how much time each person spends "
-                "with students with IEPs, and a teacher certified in special education may teach another subject. There is no enrollment by grade, so Algebra I "
+        intro = ("<p>School year 2023–24, as schools reported to the federal government. Where possible, each figure is compared with other "
+                 "students and with the typical district in the state. A figure is not shown when a group has fewer than 10 students.</p>")
+        note = ("<p class=\"note\">What these figures cannot show: they count what schools reported, and not all harassment is reported, so a low figure "
+                "does not prove there is none. A student harassed for two reasons is counted twice; so is a student disciplined for two kinds of harassment. Staff figures do not say how much time each person spends "
+                "with students with IEPs, and a teacher certified in special education may teach another subject. The data have no enrollment by grade, so Algebra I "
                 "is compared with all students at the same schools. “Students without IEPs” includes students with only a 504 plan. "
                 "If you are worried about your child’s safety or progress, you can ask for an IEP team meeting.</p>")
         src = (f'<p class="source">Source: Civil Rights Data Collection, 2023–24, summed over all of the district’s schools. '
                f'<a href="{base}methods/#sources">About the sources</a></p>')
     fb = (f'<a href="{base}#words-h">Qué significan estas palabras</a>' if es else f'<a href="{base}methods/#words">What these words mean</a>')
     terms = f'<div class="explainers" data-terms="harassment support_staff algebra8 retention"><p class="terms-fallback">{fb}</p></div>'
-    # "no X, compared with 0.0 of every 100 Y" reads better as "no X, and the same is true of Y"
-    body = re.sub(r", compared with 0\.0 (?:for|of) every [\d,]+ (students without [a-zA-Z ]+)\.", r", and the same is true of \1.", body)
-    body = re.sub(r", frente a 0\.0 (?:por|de) cada [\d,]+ (estudiantes sin [a-zA-Záéíóúñ ]+)\.", r", y lo mismo ocurre con los \1.", body)
+    # "no X, compared with 0.0 of every 100 Y" reads better as "no X, and the same is true of Y" (only after a "no"/"ningún" figure);
+    # any other 0.0 comparison may be a small count rounded down, so it reads "fewer than 0.1"
+    body = re.sub(r"(<span class=\"fig\">(?:[Nn]o|[Nn]ingún)</span>[^<]*?), compared with 0\.0 (?:for|of) every [\d,]+ (students without [a-zA-Z ]+)\.", r"\1, and the same is true of \2.", body)
+    body = re.sub(r"(<span class=\"fig\">(?:[Nn]o|[Nn]ingún)</span>[^<]*?), frente a 0\.0 (?:por|de) cada [\d,]+ (estudiantes sin [a-zA-Záéíóúñ ]+)\.", r"\1, y lo mismo ocurre con los \2.", body)
+    body = body.replace(", compared with 0.0 ", ", compared with fewer than 0.1 ").replace(", frente a 0.0 ", ", frente a menos de 0.1 ")
     return f'<section aria-labelledby="{sid}" class="sup-sec"><h2 id="{sid}">{E(h2)}</h2>{intro}{body}{terms}{note}{src}</section>'
 
 
@@ -422,26 +454,34 @@ def faq(leaid: str, lang: str, name: str) -> tuple[str, str] | None:
         tw = _times(a, b, es)
         if es:
             return (f"¿Con qué frecuencia sufren acoso los estudiantes con IEP en {name}?",
-                    f"En 2023–24, las escuelas de {name} informaron {_f(a)} casos de acoso o intimidación por cada 1,000 estudiantes con IEP, "
+                    f"En 2023–24, en {name} hubo {_f(a)} informes de acoso o intimidación (por sexo, raza o discapacidad) por cada 1,000 estudiantes con IEP, "
                     f"frente a {_f(b)} por cada 1,000 estudiantes sin IEP. Es decir, se informó que los estudiantes con IEP sufrieron acoso {tw} los demás estudiantes.")
         return (f"How often are students with IEPs harassed or bullied in {name}?",
-                f"In 2023–24, schools in {name} reported {_f(a)} cases of harassment or bullying for every 1,000 students with IEPs, "
-                f"compared with {_f(b)} for every 1,000 students without IEPs. In other words, students with IEPs were reported harassed or bullied {tw} other students.")
+                f"In 2023–24, {name} had {_f(a)} reports of harassment or bullying (because of sex, race or disability) for every 1,000 students with IEPs, "
+                f"compared with {_f(b)} for every 1,000 students without IEPs. In other words, students with IEPs were reported as harassed or bullied {tw} other students.")
     if _ok(d, "ret") and _v(d, "retnon_rate") is not None:
         a, b = _v(d, "ret_rate"), _v(d, "retnon_rate")
         tw = _times(a, b, es) if d["ret_n"] >= 5 else None
         if es:
             t = f" Es decir, repitieron el grado {tw} los demás." if tw else ""
-            return (f"¿Cuántos estudiantes con IEP repiten el grado en {name}?",
-                    f"En 2023–24, {_f(a)} de cada 100 estudiantes con IEP en {name} repitieron el grado, frente a {_f(b)} de cada 100 estudiantes sin IEP.{t}")
+            lead = (f"{_fl(a, es)} de cada 100 estudiantes con IEP en {name} repitieron el grado" if d["ret_n"] else
+                    f"ningún estudiante con IEP en {name} repitió el grado")
+            comp = (", y lo mismo ocurre con los estudiantes sin IEP" if not d["ret_n"] and not b else
+                    f", frente a {_fl(b, es)} de cada 100 estudiantes sin IEP")
+            return (f"¿Cuántos estudiantes con IEP repiten el grado en {name}?", f"En 2023–24, {lead}{comp}.{t}")
         t = f" In other words, they were held back {tw} other students." if tw else ""
-        return (f"How many students with IEPs are held back a grade in {name}?",
-                f"In 2023–24, {_f(a)} of every 100 students with IEPs in {name} were held back a grade, compared with {_f(b)} of every 100 students without IEPs.{t}")
+        lead = (f"{_fl(a, es)} of every 100 students with IEPs in {name} were held back a grade" if d["ret_n"] else
+                f"no students with IEPs in {name} were held back a grade")
+        comp = (", and the same is true of students without IEPs" if not d["ret_n"] and not b else
+                f", compared with {_fl(b, es)} of every 100 students without IEPs")
+        return (f"How many students with IEPs are held back a grade in {name}?", f"In 2023–24, {lead}{comp}.{t}")
     if _ok(d, "staff"):
         rt = _v(d, "staff_rate")
         if es:
             return (f"¿Cuántos consejeros, psicólogos, trabajadores sociales y enfermeros escolares hay en {name}?",
-                    f"En 2023–24, {name} tenía {_f(rt)} consejeros escolares, psicólogos, trabajadores sociales y enfermeros de tiempo completo por cada 1,000 estudiantes.")
+                    f"En 2023–24, {name} tenía {_f(rt)} consejeros escolares, psicólogos, trabajadores sociales y enfermeros (en equivalentes de tiempo completo) por cada 1,000 estudiantes." if rt else
+                    f"En 2023–24, las escuelas de {name} no informaron ningún consejero escolar, psicólogo, trabajador social ni enfermero.")
         return (f"How many school counselors, psychologists, social workers and nurses does {name} have?",
-                f"In 2023–24, {name} had {_f(rt)} full-time school counselors, psychologists, social workers and nurses for every 1,000 students.")
+                f"In 2023–24, {name} had {_f(rt)} school counselors, psychologists, social workers and nurses (counted as full-time) for every 1,000 students." if rt else
+                f"In 2023–24, the schools in {name} reported no school counselors, psychologists, social workers or nurses.")
     return None

@@ -89,7 +89,7 @@ TERMS_ES = {
                       "Más personal por cada 1,000 estudiantes quiere decir más tiempo del personal para cada estudiante. El personal contratado por medio de empresas externas puede no contarse."),
     "algebra8": ("¿Por qué importa tomar Álgebra I en la escuela intermedia?",
                  "Álgebra I suele ser el primer curso de matemáticas de la secundaria. Los estudiantes que lo toman en 8.º grado o antes pueden llegar con más facilidad a matemáticas avanzadas, como cálculo, antes de graduarse. "
-                 "La cifra cuenta a los estudiantes inscritos en Álgebra I en la escuela intermedia, no si aprobaron."),
+                 "La cifra cuenta a los estudiantes inscritos en Álgebra I en 7.º y 8.º grado, no si aprobaron."),
     "retention": ("¿Qué es la repetición de grado?",
                   "La repetición de grado quiere decir que un estudiante no pasa de grado y repite el mismo grado el año escolar siguiente. Las escuelas informan cuántos estudiantes repitieron cada grado. "
                   "Para un estudiante con IEP, el equipo del IEP puede hablar de si deben cambiar los servicios o apoyos, en lugar de repetir el grado o junto con ello."),

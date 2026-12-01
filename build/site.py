@@ -1546,12 +1546,12 @@ dual enrollment, and calculus), the counts are added up over the district's scho
 beside how many of every 100 students at those same schools have IEPs. Comparing within the same schools keeps elementary schools, which offer no AP courses, out of the comparison.
 A figure is not shown when fewer than 10 students took part in the program.</p>
 <p><strong>Safety, support and staying on track</strong> also uses the 2023–24 civil rights data, added up over all of the district's schools. Harassment and bullying count students
-who reported it to school staff: those harassed because of a disability per 1,000 students, and reports about students with and without IEPs (because of sex, race or disability, so a student
-harassed for two reasons counts twice) per 1,000 students in each group, with students disciplined for harassing others. Support staff are full-time-equivalent school counselors,
+that schools reported as harassed or bullied: those harassed because of a disability per 1,000 students, and reports about students with and without IEPs (because of sex, race or disability, so a student
+harassed for two reasons counts twice) per 1,000 students in each group, with students disciplined for harassing others (also counted once for each reason). Support staff are full-time-equivalent school counselors,
 psychologists, social workers and nurses per 1,000 students. Special education teachers are full-time-equivalent teachers fully certified in special education, whatever they teach,
 per 100 students with IEPs. Because the data have no enrollment by grade, Algebra I in grades 7 and 8 is compared like the advanced courses: students with IEPs per 100 Algebra I students,
 beside students with IEPs per 100 students at the same schools. Being held back a grade (kindergarten to grade 12) and corporal punishment are per 100 students with IEPs and per 100 other students;
-corporal punishment is shown only for districts that report using it in states whose law allowed it. "Students without IEPs" includes students with only a 504 plan.
+corporal punishment is shown only for districts that report using it, and where fewer than 3 districts in a state report using it, the page asks readers to check with the district. "Students without IEPs" includes students with only a 504 plan.
 A figure is not shown when a group has fewer than 10 students.</p>
 <p>The map sorts districts into five shades from light to dark. Each shade holds about the same number of districts. When many districts report zero, zero has its own shade.
 Shades show more or less of something. They do not mean better or worse.</p></section>

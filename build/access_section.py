@@ -66,7 +66,7 @@ def _ratio_words(r: float, es: bool) -> str | None:
     """How often students with IEPs take part, compared with their share of the same schools, in everyday words.
     None means about as often (within about a tenth either way); otherwise the end of the sentence."""
     if r > 1.11:
-        return ("más de lo que se esperaría según su parte de esas escuelas" if es
+        return ("más de lo que se esperaría según su proporción en esas escuelas" if es
                 else "more often than their share of those schools would suggest")
     if r >= 0.9:
         return None
@@ -79,7 +79,7 @@ def _ratio_words(r: float, es: bool) -> str | None:
                         (0.075, "about a tenth as often", "aproximadamente una décima parte de lo"),
                         (-1, "less than a tenth as often", "menos de una décima parte de lo")]:
         if r >= cut:
-            return (sp + " que se esperaría según su parte de esas escuelas") if es else (en + " as their share of those schools would suggest")
+            return (sp + " que se esperaría según su proporción en esas escuelas") if es else (en + " as their share of those schools would suggest")
 
 
 def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
@@ -100,12 +100,13 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         med = _STATE_MED.get(state, {}).get(key)
         rw = _ratio_words(sh / en, es) if en else None
         n0 = int(d[key + "_part_idea"]) == 0
+        mostly_iep = en is not None and en >= 90   # schools where nearly every student has an IEP: no "other students" to compare with
         if es:
             s = (f"En {es_long}, <span class=\"fig\">ninguno</span> de los estudiantes tiene un IEP." if n0 else
                  f"En {es_long}, alrededor de <span class=\"fig\">{_f(sh)}</span> de cada 100 estudiantes tienen un IEP.")
             if en is not None:
                 s += f" En las mismas escuelas, {_f(en)} de cada 100 estudiantes tienen un IEP."
-                if not n0:
+                if not n0 and not mostly_iep:
                     s += (" Es decir, los estudiantes con IEP participan más o menos tanto como los demás." if rw is None else
                           f" Es decir, los estudiantes con IEP participan {rw}.")
             if med is not None:
@@ -116,15 +117,15 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
                  f"In {en_long}, about <span class=\"fig\">{_f(sh)}</span> of every 100 students have IEPs.")
             if en is not None:
                 s += f" At the same schools, {_f(en)} of every 100 students have IEPs."
-                if not n0:
+                if not n0 and not mostly_iep:
                     s += (" In other words, students with IEPs take part about as often as other students." if rw is None else
                           f" In other words, students with IEPs take part {rw}.")
             if med is not None:
                 s += (f" In the typical district in {E(st_name)}, <span class=\"med\">none</span> of the students in this program have IEPs." if med == 0 else
                       f" In the typical district in {E(st_name)}, about <span class=\"med\">{_f(med)}</span> of every 100 students in this program have IEPs.")
         if str(d.get(key + "_status")) == "ok_partial":
-            s += (" Algunas escuelas no informaron, así que la cifra puede ser incompleta." if es
-                  else " Some schools did not report, so this figure may be incomplete.")
+            s += (" Algunas escuelas no informaron, así que la cifra del distrito puede estar incompleta." if es
+                  else " Some schools did not report, so the district's figure may be incomplete.")
         lines.append(f"<li>{s}</li>")
         lab = es_short if es else en_short
         ctx = "Todos, mismas escuelas" if es else "All students, same schools"
@@ -135,7 +136,7 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
                         f'<span class="hv">{_f(en)}</span></li>')
     if es:
         h2, intro = "Cursos avanzados y programas para dotados", (
-            "<p>Año escolar 2023–24. Cuántos de los estudiantes en cada programa tienen un IEP, junto a cuántos de todos los "
+            "<p>Año escolar 2023–24. Cuántos de los estudiantes en cada programa tienen un IEP, frente a cuántos de todos los "
             "estudiantes en las mismas escuelas tienen un IEP. Si los estudiantes con IEP participaran como los demás, las dos cifras serían parecidas.</p>")
         cap = "Estudiantes con IEP por cada 100 estudiantes, en cada programa y en las mismas escuelas, 2023–24"
         src = (f'<p class="source">Fuente: Civil Rights Data Collection (Colección de Datos de Derechos Civiles), 2023–24, sumada de las escuelas que '
@@ -143,13 +144,13 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
         sid = "s-acc"
     else:
         h2, intro = "Advanced courses and gifted programs", (
-            "<p>School year 2023–24. How many of the students in each program have IEPs, beside how many of all students at the "
+            "<p>School year 2023–24. How many of the students in each program have IEPs, compared with how many of all students at the "
             "same schools have IEPs. If students with IEPs took part as often as other students, the two figures would be about the same.</p>")
         cap = "Students with IEPs per 100 students, in each program and at the same schools, 2023–24"
         src = (f'<p class="source">Source: Civil Rights Data Collection, 2023–24, summed over the schools that offer each program. '
                f'<a href="{base}methods/#sources">About the sources</a></p>')
         sid = "s-acc"
-    note = ("<p class=\"note\">Qué no muestran estas cifras: cuentan quién está inscrito, no cómo le va. Un estudiante puede tener un IEP y estar en un "
+    note = ("<p class=\"note\">Qué no muestran estas cifras: cuentan quién está inscrito, no cómo les va a los estudiantes. Un estudiante puede tener un IEP y estar en un "
             "programa avanzado al mismo tiempo, y algunos reciben trabajo avanzado de otras formas. Las escuelas que no ofrecen un programa quedan fuera de su cifra. "
             "Si su hijo o hija tiene un IEP y está listo para un curso avanzado, el equipo del IEP puede planear los apoyos para ese curso.</p>") if es else (
             "<p class=\"note\">What these figures cannot show: they count who is enrolled, not how students do. A student can have an IEP and be in an "

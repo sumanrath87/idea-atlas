@@ -991,13 +991,31 @@ html:not([data-ct^="hc"]) .brief { border-top: 3px solid var(--gold); }
 html:not([data-ct^="hc"]) .essay-link { border-left-color: var(--gold); }
 /* Advanced courses and gifted programs: program bar, then a quieter bar for all students at the same schools */
 ul.hbars.acc li.acc-ctx { padding-top: 0; }
-ul.hbars.acc li.acc-ctx .ht span { background: var(--nodata); }
-ul.hbars.acc li.acc-ctx .hl { font-size: .8rem; color: var(--muted); }
+/* The comparison bar is a quieter warm gray, thinner than the program bar, and still at least 3:1 against the page
+   (light 3.4:1, dark 3.9:1, high contrast 4.5:1 and more). --nodata is too faint for a bar that carries a figure. */
+:root { --cmp: #8a8578; }
+@media screen and (prefers-color-scheme: dark) { :root { --cmp: #6e7482; } }
+html.lt[data-ct="hcl"] { --cmp: #767676; }
+html.dk[data-ct="hcd"] { --cmp: #8a8a8a; }
+ul.hbars.acc li.acc-ctx .ht { height: 6px; }
+ul.hbars.acc li.acc-ctx .ht span { background: var(--cmp); }
+ul.hbars.acc li.acc-ctx .hl { font-size: .85rem; color: var(--muted); line-height: 1.35; }
 ul.hbars.acc li.acc-ctx .hv { font-weight: 400; color: var(--muted); }
-ul.hbars.acc li + li:not(.acc-ctx) { margin-top: .55rem; }
-/* Safety, support and staying on track: small headed parts, each with its own bar group */
-.sup-sec h3 { margin: 1.5em 0 .45em; }
+ul.hbars.acc li .hl { line-height: 1.35; }
+ul.hbars.acc li + li:not(.acc-ctx) { margin-top: .7rem; }
+/* Safety, support and staying on track: small headed parts, each with its own bar group.
+   The sub-part headings use the page's existing h3 style (h3.ot-h, "Over time"): a sans label that stands apart from the serif sentences. */
+.sup-sec h3 { font-family: Manrope, "Manrope Fallback", system-ui, sans-serif; font-size: 1.05rem; font-weight: 650; color: var(--ink-2); line-height: 1.3; margin: 2rem 0 .35rem; }
+.sup-sec > p + h3 { margin-top: 1.4rem; }
 figure.sup-chart { margin-top: .4rem; }
-figure.sup-chart ul.hbars + ul.hbars { margin-top: .55rem; }
+figure.sup-chart ul.hbars + ul.hbars { margin-top: .9rem; }
+/* "What these figures cannot show": a quieter aside, a step smaller than the sentences, kept to the reading width */
+section[aria-labelledby="s-acc"] > .note, .sup-sec > .note { font-size: .95rem; line-height: 1.6; color: var(--ink-2); max-width: var(--measure); margin: .4rem 0 1rem; }
+@media print {
+  ul.hbars.acc li.acc-ctx .ht span { background: #8a8578 !important; }
+  section[aria-labelledby="s-acc"] > .note, .sup-sec > .note { font-size: 9.5pt; color: #222; padding: 2pt 0 2pt 8pt; }
+  .sup-sec h3 { font-size: 11pt; margin: 12pt 0 3pt; }
+  figure.sup-chart ul.hbars li, ul.hbars.acc li { break-inside: avoid; }
+}
 /* Long web addresses (for example in "Cite this page") wrap instead of widening the page on phones */
 main p, main li, main dd { overflow-wrap: break-word; }
