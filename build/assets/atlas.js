@@ -725,9 +725,8 @@
     });
   }
 
-  function buildTables(cd) {
-    buildTrendTables(cd);
-    fillGroups(cd);
+  function buildTables(cd, only) {
+    if (!only) { buildTrendTables(cd); fillGroups(cd); }
     if (!document.querySelector(".jt[data-t]")) return;
     // repeated words are stored once in data/labels.json; numbers in the table data point into that list
     fetch(BASE + "data/labels.json").then(function (r) { return r.json(); }).then(function (L) { fillTables(cd, L); }).catch(function () { fillTables(cd, []); });
@@ -1048,12 +1047,43 @@
     return true;
   }
 
+  // District pages carry only their own figures. What many pages share (table frames, state and national
+  // medians, category names) comes from data/page.json and data/st/<state>.json, cached by the browser;
+  // this puts the page's chart data back in its full form.
+  var SHARED_CD = null, STATE_CD = {};
+  function expandCD(cd, es) {
+    if (!cd || !cd.v || !cd.c) return Promise.resolve(cd);
+    var json = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    SHARED_CD = SHARED_CD || json(BASE + "data/page.json").catch(function (e) { SHARED_CD = null; throw e; });
+    var s2 = cd.s2;
+    STATE_CD[s2] = STATE_CD[s2] || json(BASE + "data/st/" + s2 + ".json").catch(function (e) { delete STATE_CD[s2]; throw e; });
+    return Promise.all([SHARED_CD, STATE_CD[s2]]).then(function (res) {
+      var P = res[0], S = res[1], o = {}, k;
+      for (k in cd) if (cd.hasOwnProperty(k) && k !== "v" && k !== "c" && k !== "t" && k !== "cats") o[k] = cd[k];
+      o.m = {};
+      P.keys.forEach(function (key, i) { var q = S.q[i] || [null, null, null]; o.m[key] = [cd.v[i], cd.c.charAt(i), q[0], q[1], q[2], P.n[i]]; });
+      if (cd.cats) o.cats = cd.cats.map(function (x) { return [P.cats[x[0]][es ? 1 : 0], x[1]]; });
+      if (cd.t) o.t = cd.t.map(function (x) {
+        var T = P.tpl[x[0]];
+        var r = x[1].map(function (row, j) {
+          if (T.sk) { var sk = T.sk[j], sp = S.p[sk] || ["—", "—"]; return [T.rl[j], row, sp[0], sp[1], P.nf[sk]]; }
+          return T.rl ? [T.rl[j]].concat(row) : row;
+        });
+        return { id: T.id, k: T.k, c: T.c, h: T.h, r: r };
+      });
+      return o;
+    });
+  }
+
   function initCharts() {
     fillTerms();
     var el = document.getElementById("chart-data"); if (!el) return;
-    var cd; try { cd = JSON.parse(el.textContent); } catch (e) { return; }
-    buildTables(cd);
-    fetch(BASE + (ES ? "data/measures_es.json" : "data/measures.json")).then(function (r) { return r.json(); }).then(function (ms) {
+    var cd0; try { cd0 = JSON.parse(el.textContent); } catch (e) { return; }
+    buildTrendTables(cd0);
+    fillGroups(cd0);
+    Promise.all([expandCD(cd0, ES), fetch(BASE + (ES ? "data/measures_es.json" : "data/measures.json")).then(function (r) { return r.json(); })]).then(function (res) {
+      var cd = res[0], ms = res[1];
+      buildTables(cd, true);
       var meas = {}; ms.forEach(function (m) { meas[m.key] = m; });
       Array.prototype.forEach.call(document.querySelectorAll("figure.chart[data-chart]"), function (fig) {
         var body = fig.querySelector(".chart-body"), kind = fig.getAttribute("data-chart"), ok = true;
@@ -1182,7 +1212,7 @@
 
   // Shared with the report assistant (report.js), so reports draw the same charts as the site.
   window.ATLAS = { BASE: BASE, ES: ES, tr: tr, esc: esc, load: load, data: function () { return DATA; }, index: function () { return INDEX; },
-    rangeChart: rangeChart, partsBar: partsBar, catsChart: catsChart, trendChart: trendChart, groupTable: groupTable, yearLabel: yearLabel, svgEl: svgEl };
+    expandCD: expandCD, rangeChart: rangeChart, partsBar: partsBar, catsChart: catsChart, trendChart: trendChart, groupTable: groupTable, yearLabel: yearLabel, svgEl: svgEl };
 
 
   // Wide screens: an "On this page" list of the page's sections in the empty right-hand column,
