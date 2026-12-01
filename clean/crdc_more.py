@@ -38,7 +38,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 MIN_N = 10
 # Corporal punishment is shown as reported. When fewer than 3 districts in a state report using it, the page
-# asks readers to check with the district, since a lone report may be a reporting error (no legal claims are made).
+# leaves it out: a lone report in a state is too likely to be a reporting error to show (no legal claims are made).
 CORP_RARE = 3
 GRADES = ["KG"] + [f"G{g:02d}" for g in range(1, 13)]
 
@@ -260,7 +260,7 @@ def main() -> None:
     r["corp_n"] = g.corp_iep
     r["corp_rate"] = rate(g.corp_iep, g.enr_idea, ok, 100)
     r["corpnon_rate"] = rate(g.corp_non, g.enr_non, ok & (g.enr_non >= MIN_N), 100)
-    r["corp_status"] = st
+    r["corp_status"] = np.where(rare, "not_shown", st)
     r["corp_check"] = rare
     parts.append(r)
     nat["corp"] = g[~banned].sum()

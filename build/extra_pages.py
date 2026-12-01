@@ -435,7 +435,7 @@ El personal de apoyo son consejeros escolares, psicólogos, trabajadores sociale
 maestros de tiempo completo equivalente con certificación completa en educación especial, enseñen lo que enseñen, por cada 100 estudiantes con IEP. Como no hay inscripción por grado,
 Álgebra I en 7.º y 8.º grado se compara igual que los cursos avanzados: estudiantes con IEP por cada 100 estudiantes de Álgebra I, junto a estudiantes con IEP por cada 100 estudiantes de las mismas escuelas.
 Repetir el grado (de kínder a 12.º) y el castigo corporal se dan por cada 100 estudiantes con IEP y por cada 100 de los demás; el castigo corporal solo se muestra en distritos que informan usarlo
-y, cuando menos de 3 distritos de un estado informan usarlo, la página pide consultar con el distrito. Los «estudiantes sin IEP» incluyen a quienes solo tienen un plan 504. No se muestra una cifra cuando un grupo tiene menos de 10 estudiantes.</p>
+y no se muestra cuando menos de 3 distritos de un estado informan usarlo, porque un informe aislado probablemente es un error. Los «estudiantes sin IEP» incluyen a quienes solo tienen un plan 504. No se muestra una cifra cuando un grupo tiene menos de 10 estudiantes.</p>
 <p>El mapa agrupa los distritos en cinco tonos, de claro a oscuro, cada uno con más o menos el mismo número de distritos. Los tonos muestran más o menos de algo; no significan mejor o peor.</p></section>
 
 <section aria-labelledby="det"><h2 id="det">Calificaciones estatales</h2>

@@ -1551,7 +1551,7 @@ harassed for two reasons counts twice) per 1,000 students in each group, with st
 psychologists, social workers and nurses per 1,000 students. Special education teachers are full-time-equivalent teachers fully certified in special education, whatever they teach,
 per 100 students with IEPs. Because the data have no enrollment by grade, Algebra I in grades 7 and 8 is compared like the advanced courses: students with IEPs per 100 Algebra I students,
 beside students with IEPs per 100 students at the same schools. Being held back a grade (kindergarten to grade 12) and corporal punishment are per 100 students with IEPs and per 100 other students;
-corporal punishment is shown only for districts that report using it, and where fewer than 3 districts in a state report using it, the page asks readers to check with the district. "Students without IEPs" includes students with only a 504 plan.
+corporal punishment is shown only for districts that report using it, and it is left out where fewer than 3 districts in a state report using it, since a lone report is likely to be a reporting error. "Students without IEPs" includes students with only a 504 plan.
 A figure is not shown when a group has fewer than 10 students.</p>
 <p>The map sorts districts into five shades from light to dark. Each shade holds about the same number of districts. When many districts report zero, zero has its own shade.
 Shades show more or less of something. They do not mean better or worse.</p></section>
