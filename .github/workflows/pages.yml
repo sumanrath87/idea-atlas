@@ -102,9 +102,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Bing asks sites to send only changed pages. The whole atlas changes together when it is rebuilt,
+      # so send the full list at most once a day; later publishes the same day skip this step.
+      - id: day
+        run: echo "d=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - id: sent
+        uses: actions/cache@v4
+        with:
+          path: .indexnow-sent
+          key: indexnow-${{ steps.day.outputs.d }}
       - name: Submit sitemap URLs to IndexNow
+        if: steps.sent.outputs.cache-hit != 'true'
         continue-on-error: true
         run: |
+          mkdir -p .indexnow-sent && date -u > .indexnow-sent/at
           KEY=062373af13cbbbdba391371504b0adc7
           HOST=atlas.sumanrath.org
           sleep 60
