@@ -354,7 +354,6 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
     es_cd.pop("t", None)
     es_cd.pop("rg", None)
     es_cd["st"] = state
-    es_cd["cats"] = [[CAT_ES.get(a, a), b] for a, b in cd.get("cats", [])]
     data = json.dumps(es_cd, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     body = f'<script type="application/json" id="chart-data">{data}</script>' + body
     desc = __import__("measures").data_desc(r, name, state, "es", fmt, STATUS, pd) or f"Datos de educación especial de {name}, {state}, en palabras sencillas: estudiantes con IEP, lugares de aprendizaje, graduación, disciplina, fondos y pobreza infantil."

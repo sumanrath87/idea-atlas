@@ -31,7 +31,10 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function fetchDoc(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); }); }
   function getJSON(url) { return fetch(url).then(function (r) { return r.json(); }); }
-  function cdOf(doc) { var s = doc.getElementById("chart-data"); return s ? JSON.parse(s.textContent) : {}; }
+  function cdOf(doc) {
+    var s = doc.getElementById("chart-data"), cd = s ? JSON.parse(s.textContent) : {};
+    return A && A.expandCD ? A.expandCD(cd, (doc.documentElement.lang || "en") === "es") : Promise.resolve(cd);
+  }
   function districtUrl(id, es) { return BASE + (es ? "es/distrito/" : "district/") + id + "/"; }
   function today() {
     var d = new Date(), m = ES ? ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -364,11 +367,15 @@
     var comps = state.aud === "leader" ? state.comps.slice(0, 3) : [];
     comps.forEach(function (c) { jobs.push(fetchDoc(districtUrl(c, false))); });
     Promise.all(jobs).then(function (r) {
-      var ctx = { doc: r[0], en: r[1], terms: r[2], meas: {}, labels: r[4], hist: r[6], spp: r[7], gh: r[8] ? r[8][state.id] : null, termsQ: r[9], cd: cdOf(r[1]), comps: [] };
-      r[3].forEach(function (m) { ctx.meas[m.key] = m; });
-      ctx.cdL = cdOf(r[0]);
-      comps.forEach(function (c, k) { ctx.comps.push({ id: c, name: nameOf(c), cd: cdOf(r[10 + k]) }); });
-      render(ctx, lang);
+      // district pages keep shared figures in shared files; put each page's chart data back in full first
+      var docs = [r[1], r[0]].concat(comps.map(function (c, k) { return r[10 + k]; }));
+      return Promise.all(docs.map(cdOf)).then(function (cds) {
+        var ctx = { doc: r[0], en: r[1], terms: r[2], meas: {}, labels: r[4], hist: r[6], spp: r[7], gh: r[8] ? r[8][state.id] : null, termsQ: r[9], cd: cds[0], comps: [] };
+        r[3].forEach(function (m) { ctx.meas[m.key] = m; });
+        ctx.cdL = cds[1];
+        comps.forEach(function (c, k) { ctx.comps.push({ id: c, name: nameOf(c), cd: cds[2 + k] }); });
+        render(ctx, lang);
+      });
     }).catch(function () {
       out.innerHTML = '<p class="rpt-msg">' + tr("The report could not be made. Check your connection and try again.", "No se pudo preparar el informe. Revise su conexión e inténtelo de nuevo.") + "</p>";
     });

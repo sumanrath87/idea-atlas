@@ -93,6 +93,78 @@ def shared_label(x):
 
 
 LAST_CD: dict = {}    # chart data of the district page just built, reused by the Spanish page
+# Figures that are the same on many district pages are written once in shared files the browser caches:
+# data/page.json (table frames, national medians, category names) and data/st/<state>.json (state medians).
+STATE_FILES: dict = {}   # state code -> {"q": [[25th pct, median, 75th pct] per measure], "p": {measure: [median text, middle-half text]}}
+SHARED_CD: dict = {"tpl": [], "idx": {}, "n": {}, "nf": {}}
+
+
+def _same(store: dict, key, value, what: str):
+    """Keep one copy of a shared value; stop the build if two pages disagree, since the browser would show the wrong one."""
+    if key in store and store[key] != value:
+        raise ValueError(f"shared {what} differs for {key}: {store[key]!r} vs {value!r}")
+    store[key] = value
+
+
+def compact_cd(cd: dict) -> dict:
+    """The page's chart data without what other pages share. atlas.js (expandCD) rebuilds the full form."""
+    keys = [m[0] for m in MEASURES]
+    s2 = cd["s2"]
+    sf = STATE_FILES.setdefault(s2, {"q": {}, "p": {}})
+    out = {k: v for k, v in cd.items() if k not in ("m", "t", "cats")}
+    out["v"] = []
+    codes = ""
+    for k in keys:
+        v, code, lo, med, hi, nat = cd["m"][k]
+        if len(code) != 1:
+            raise ValueError(f"status code {code!r} is not one character")
+        out["v"].append(v)
+        codes += code
+        _same(sf["q"], k, [lo, med, hi], "state quartiles")
+        _same(SHARED_CD["n"], k, nat, "national median")
+    out["c"] = codes
+    cat_ix = {lbl: i for i, (_, lbl) in enumerate(CATEGORIES)}
+    if "cats" in cd:
+        out["cats"] = [[cat_ix[lbl], v] for lbl, v in cd["cats"]]
+    tl = []
+    for t_ in TABLES:
+        sk = t_.get("sk")
+        free = t_["id"] == "cat-cap"            # rows sorted by size, so the row names stay on the page
+        rl = None if free else tuple(row[0] for row in t_["r"])
+        key = (t_["id"], t_["k"], t_["c"], tuple(t_["h"]), rl, tuple(sk) if sk else None)
+        if key not in SHARED_CD["idx"]:
+            SHARED_CD["idx"][key] = len(SHARED_CD["tpl"])
+            tpl = {"id": t_["id"], "k": t_["k"], "c": t_["c"], "h": list(t_["h"])}
+            if rl is not None:
+                tpl["rl"] = list(rl)
+            if sk:
+                tpl["sk"] = list(sk)
+            SHARED_CD["tpl"].append(tpl)
+        if sk:
+            rows = []
+            for k, row in zip(sk, t_["r"]):
+                _same(sf["p"], k, [row[2], row[3]], "state median text")
+                _same(SHARED_CD["nf"], k, row[4], "national median text")
+                rows.append(shared_label(row[1]))
+        elif free:
+            rows = [[shared_label(c) for c in row] for row in t_["r"]]
+        else:
+            rows = [[shared_label(c) for c in row[1:]] for row in t_["r"]]
+        tl.append([SHARED_CD["idx"][key], rows])
+    if TABLES:
+        out["t"] = tl
+    return out
+
+
+def write_shared_cd(out_dir: Path) -> None:
+    keys = [m[0] for m in MEASURES]
+    shared = {"keys": keys, "n": [SHARED_CD["n"].get(k) for k in keys], "nf": SHARED_CD["nf"], "tpl": SHARED_CD["tpl"],
+              "cats": [[lbl, es_site.CAT_ES.get(lbl, lbl)] for _, lbl in CATEGORIES]}
+    (out_dir / "data" / "page.json").write_text(json.dumps(shared, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    (out_dir / "data" / "st").mkdir(parents=True, exist_ok=True)
+    for s2, sf in STATE_FILES.items():
+        body = {"q": [sf["q"].get(k) for k in keys], "p": sf["p"]}
+        (out_dir / "data" / "st" / f"{s2}.json").write_text(json.dumps(body, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 TABLES: list = []      # tables for the page being built; written into its data block and built in the browser
 STATE_NAMES = [None]   # filled in main(): state code -> names and page paths
 GUIDES_LIVE = [False]  # the Guides menu item and links appear once guides are published
@@ -618,6 +690,7 @@ def main() -> int:
         write(enrich.county_path(ck, "es") + "index.html", enrich.county_page(ck, "es", page=page))
     print(f"County pages: {len(county_ids):,} in each language")
     (OUT / "data" / "labels.json").write_text(json.dumps(list(LABELS), ensure_ascii=False, separators=(",", ":")))
+    write_shared_cd(OUT)
     hist_states = json.loads((Path(__file__).resolve().parent / "history" / "states.json").read_text())
     smp = Path(__file__).resolve().parent / "history" / "state_measures.json"
     SHORT_TERMS[0] = False
@@ -977,7 +1050,7 @@ def chart(kind: str, caption: str, keys: str = "") -> str:
 
 
 def section(title: str, intro: str, rows: list[list[str]], src: list[str], sid: str, unit_note: str, extra: str = "",
-            plain: str = "", terms: tuple[str, ...] = (), more: str = "", pic: str = "", pic2: str = "", trend: str = "") -> str:
+            plain: str = "", terms: tuple[str, ...] = (), more: str = "", pic: str = "", pic2: str = "", trend: str = "", keys=None) -> str:
     """Three layers: plain sentences and explainers; the numbers with medians (one click); full detail (another click)."""
     sources = "; ".join(f"{SOURCES[s][0]}, {SOURCES[s][1]}" for s in src)
     return f"""
@@ -988,7 +1061,7 @@ def section(title: str, intro: str, rows: list[list[str]], src: list[str], sid: 
   {explain(*terms) if terms else ""}
   {guide_link(sid)}
   <details class="numbers"><summary>The numbers: this district, the state, and the nation</summary>
-  {detail_table(f"{title}: {unit_note}", ["Measure", "This district", "State median", "Middle half of state districts", "National median"], rows, sid + "-cap", "profile")}
+  {detail_table(f"{title}: {unit_note}", ["Measure", "This district", "State median", "Middle half of state districts", "National median"], rows, sid + "-cap", "profile", keys=keys)}
   {explain("middle") if sid == "s-who" else ""}{pic2}{more}
   </details>
   {extra}
@@ -1044,9 +1117,10 @@ def per100(a, b) -> str:
     return f"{100 * a / b:,.1f}"
 
 
-def detail_table(caption: str, head: list[str], rows: list[list[str]], tid: str, cls: str = "profile detail") -> str:
-    """Register a table for this page. It is stored as data and built in the browser as a normal, fully labelled table."""
-    TABLES.append({"id": tid, "c": caption, "h": head, "r": rows, "k": cls})
+def detail_table(caption: str, head: list[str], rows: list[list[str]], tid: str, cls: str = "profile detail", keys=None) -> str:
+    """Register a table for this page. It is stored as data and built in the browser as a normal, fully labelled table.
+    keys: the measure on each row of a numbers table, whose state and national columns come from shared files."""
+    TABLES.append({"id": tid, "c": caption, "h": head, "r": rows, "k": cls, **({"sk": list(keys)} if keys else {})})
     return f'<div class="jt" data-t="{len(TABLES) - 1}"></div>'
 
 
@@ -1237,7 +1311,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 
     def sec(title, intro, ks, src, sid, unit_note, extra, terms, more="", pic=None, pic2="", trend=("", "")):
         return section(title, intro, rows(ks), src, sid, unit_note, extra, plain=plain_lines(r, ks, st_med), terms=terms, more=trend[1] + more,
-                       pic=rng(ks) if pic is None else pic, pic2=pic2, trend=trend[0])
+                       pic=rng(ks) if pic is None else pic, pic2=pic2, trend=trend[0], keys=ks)
 
     tr = tr or {}
     cd_tr = {}
@@ -1377,9 +1451,9 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
   <p>Cite this page: Rath, S. (2026). <cite>IDEA Atlas: Special education data for every U.S. school district</cite> (Version {VERSION}). {E(name)}. {ATLAS_ORIGIN}{BASE}district/{r.leaid}/ https://doi.org/{DOI}</p>
 </section>
 """
-    cd["t"] = [{"id": t_["id"], "k": t_["k"], "c": shared_label(t_["c"]), "h": [shared_label(x) for x in t_["h"]], "r": [[shared_label(c) for c in row] for row in t_["r"]]} for t_ in TABLES]
     if cd_tr:
         cd["tr"] = cd_tr
+    cd = compact_cd(cd)
     LAST_CD.clear()
     LAST_CD.update(cd)
     SHORT_TERMS[0] = False
