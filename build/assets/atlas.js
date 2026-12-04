@@ -2579,5 +2579,56 @@
       });
     });
   }
-  document.addEventListener("DOMContentLoaded", function () { initShared(); initEmbed(); initMenu(); initDisplay(); initOnPage(); initFilters(); initTools(); initShare(); initTables(); initSearch(); initMap(); initTable(); initCompare(); initCharts(); initHistory(); initTimeline(); initHistoryCharts(); initHundred(); initAsk(); initQA(); initQAHelp(); initLike(); });
+  /* ------------------------------------------------------------ installable atlas
+     Offline support (service worker) on https or this computer only; "My district" saved on this device only. */
+  try {
+    var swHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || swHost) && location.pathname.indexOf("/embed/") < 0) {
+      window.addEventListener("load", function () {
+        try {
+          var scope = BASE + (ES ? "es/" : "");
+          navigator.serviceWorker.register(scope + "sw.js", {scope: scope}).catch(function () {});
+        } catch (e) {}
+      });
+    }
+  } catch (e) {}
+  var MINE = "atlas-my-district";
+  function getMine() { try { return JSON.parse(localStorage.getItem(MINE) || "null"); } catch (e) { return null; } }
+  function initMine() {
+    var b = document.querySelector("[data-mine]"); if (!b) return;
+    var m = /\/(?:district|distrito)\/([0-9A-Za-z]+)\/?$/.exec(location.pathname); if (!m) { b.hidden = true; return; }
+    var id = m[1], h1 = document.querySelector("h1[data-name]"), name = h1 ? h1.getAttribute("data-name") : id;
+    var st = document.querySelector("[data-mine-status]");
+    function label() {
+      var cur = getMine(), on = !!(cur && cur.id === id);
+      b.textContent = on ? tr("Forget my district", "Olvidar mi distrito") : tr("Save as my district", "Guardar como mi distrito");
+      return on;
+    }
+    label();
+    b.addEventListener("click", function () {
+      var on = label(), ok = true;
+      try { if (on) localStorage.removeItem(MINE); else localStorage.setItem(MINE, JSON.stringify({id: id, name: name})); } catch (e) { ok = false; }
+      label();
+      if (st) st.textContent = !ok ? tr("This browser does not allow saving.", "Este navegador no permite guardar.") :
+        on ? tr("Removed. The home page will no longer show this district.", "Listo. La página de inicio ya no mostrará este distrito.") :
+             tr("Saved. The atlas home page will now show a link to " + name + ".", "Guardado. La página de inicio del atlas ahora mostrará un enlace a " + name + ".");
+    });
+  }
+  // Copy buttons beside code (the search box page).
+  function initCopyCode() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy-code]"), function (b) {
+      var src = document.getElementById(b.getAttribute("data-copy-code")), st = b.parentNode.querySelector("[data-copy-status]");
+      if (!src) return;
+      b.addEventListener("click", function () {
+        var text = src.textContent;
+        function done() { if (st) st.textContent = tr("Copied.", "Copiado."); }
+        function fail() {
+          try { var r = document.createRange(); r.selectNodeContents(src); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+          if (st) st.textContent = tr("Select the code and copy it.", "Seleccione el código y cópielo.");
+        }
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail(); } catch (e) { fail(); }
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () { initShared(); initMine(); initCopyCode(); initEmbed(); initMenu(); initDisplay(); initOnPage(); initFilters(); initTools(); initShare(); initTables(); initSearch(); initMap(); initTable(); initCompare(); initCharts(); initHistory(); initTimeline(); initHistoryCharts(); initHundred(); initAsk(); initQA(); initQAHelp(); initLike(); });
 })();

@@ -358,9 +358,12 @@ def district_es(r, cd: dict, st_med, *, BASE, page, fmt, STATUS, pd, VERSION, AT
 {enrich.byline_html("es")}
 {__import__('agency_section').section(r.leaid, 'es', r, BASE)}
 <div class="page-tools"><button type="button" data-print>Imprimir esta página</button>
-  <a class="button secondary" href="{en}" hreflang="en">Ver todas las cifras y tablas (en inglés)</a></div>
+  <a class="button secondary" href="{en}" hreflang="en">Ver todas las cifras y tablas (en inglés)</a>
+  {__import__("pwa").save_button("es")}</div>
 {parent_note}{nice_kids}
 {brief_}
+<aside class="mtg-cta" aria-label="Acompañante para la reunión del IEP"><p><span class="mtg-cta-k">¿Se prepara para una reunión del IEP?</span> Convierta esta página en una guía para llevar: qué significan estas cifras, preguntas para hacer y ayuda gratuita en {E(state)}.</p>
+<a class="button" href="{BASE}es/reunion/?id={r.leaid}">Abrir el acompañante para la reunión</a></aside>
 {g_html}
 <p class="howto">Cada tema comienza con palabras sencillas y un gráfico. Las preguntas como <em>¿Qué es la mediana?</em> abren una explicación breve.
 Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">página en inglés</a>.</p>
@@ -404,7 +407,7 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
 <section aria-labelledby="s-rpt" class="rpt-cta">
   <h2 id="s-rpt">Crear un informe para imprimir</h2>
   <p>Responda unas preguntas y reciba un informe sobre este distrito escrito para una familia, un líder escolar o un investigador, con gráficos, listo para imprimir o guardar como PDF.</p>
-  <p><a class="button" href="{BASE}es/informe/?id={r.leaid}">Crear un informe de este distrito</a></p>
+  <p><a class="button" href="{BASE}es/informe/?id={r.leaid}">Crear un informe de este distrito</a> <a class="button secondary" href="{BASE}es/reunion/?id={r.leaid}">Prepararse para una reunión del IEP</a></p>
 </section>
 {enrich.faq_html(faq_, "es")}
 <section aria-labelledby="s-ask">
@@ -442,6 +445,7 @@ Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">p
 def home_es(*, BASE, page, n: int) -> str:
     gloss = "".join(f'<dt id="term-{k}">{E(v[0])}</dt><dd>{E(v[1])}</dd>' for k, v in TERMS_ES.items())
     body = f"""
+{__import__("pwa").home_line("es", BASE)}
 <h1>IDEA Atlas en español</h1>
 <p class="lede">Busque cualquier distrito escolar público de EE. UU. y vea, en palabras sencillas, cómo atiende a los estudiantes con discapacidades.
 Todas las cifras vienen de datos federales públicos.</p>
@@ -486,10 +490,12 @@ Vea las <a href="{BASE}es/acerca-de-los-datos/#sources">fuentes y los años</a>.
   sobre quiénes reciben servicios de educación especial, dónde aprenden, cómo terminan la escuela, la disciplina, los fondos y la pobreza infantil, con gráficos y explicaciones.
   Las cifras describen lo que los distritos y los estados informaron. No son calificaciones y no pueden mostrar la calidad de los servicios de un distrito.
   La experiencia de su familia y los informes del propio distrito agregan lo que los números no pueden.</p>
+  <p class="more-path"><a href="{BASE}es/reunion/">Prepárese para una reunión del IEP</a> con una guía para imprimir: qué significan las cifras, preguntas para hacer y ayuda gratuita en su estado.</p>
   <p class="more-path"><a href="{BASE}es/informe/">Cree un informe</a> para imprimir sobre cualquier distrito, escrito para una familia, un líder escolar o un investigador.</p>
   <p class="more-path">Vea la página de <a href="{BASE}es/estados/">su estado</a>: cómo se comparan sus distritos, sus resultados en los indicadores federales y todos sus distritos.</p>
   {GUIDES_P[0]}
   <p class="more-path">Vea también <a href="{BASE}es/historia/">cincuenta años de educación especial</a>, desde 1975 hasta hoy, para el país y cada estado.</p>
+  <p class="more-path news">En las noticias: <a href="https://inside.montclair.edu/news/ceel-professor-creates-free-tool-make-special-education-data-more-accessible" hreflang="en" lang="en">CEEL Professor Creates Free Tool to Make Special Education Data More Accessible</a> (en inglés), Inside Montclair, Universidad Estatal de Montclair, 17 de noviembre de 2026.</p>
 </section>
 <section aria-labelledby="words-h">
   <h2 id="words-h">Palabras explicadas</h2>
@@ -498,6 +504,29 @@ Vea las <a href="{BASE}es/acerca-de-los-datos/#sources">fuentes y los años</a>.
     return page("Datos de educación especial por distrito escolar", body,
                 desc="Busque cualquier distrito escolar de EE. UU. por código postal y vea, en palabras sencillas, datos federales de educación especial: estudiantes con IEP, lugares de aprendizaje, graduación, disciplina y fondos.",
                 path=BASE + "es/", scripts=("atlas.js",), lang="es", alt=BASE)
+
+
+def meeting_es(*, BASE, page) -> str:
+    body = f"""
+<div class="mtg-intro">
+  <h1>Acompañante para la reunión del IEP</h1>
+  <p class="lede">¿Se prepara para una reunión del IEP? Elija su distrito escolar y responda dos preguntas cortas. Recibirá una guía para llevar:
+  qué significan las cifras de educación especial de su distrito, preguntas para hacer, qué hacer antes, durante y después de la reunión, y ayuda gratuita en su estado.
+  Puede imprimirla o guardarla como PDF.</p>
+</div>
+<div id="mtg-app" class="mtg-app"><noscript><p>El acompañante necesita JavaScript. Cada <a href="{BASE}es/">página de distrito</a> tiene la misma información, y cada sección termina con una pregunta que puede hacer.</p></noscript></div>
+<div id="mtg-out" class="mtg-out" hidden></div>
+<section class="mtg-about" aria-labelledby="mtg-about-h">
+  <h2 id="mtg-about-h">Sobre el acompañante para la reunión</h2>
+  <p>Una reunión del IEP (Programa de Educación Individualizado) es donde la familia y la escuela planifican los servicios de educación especial de un niño. Según IDEA, la ley federal de educación especial,
+  los padres son parte del equipo del IEP, y el equipo se reúne al menos una vez al año. Muchas familias encuentran la reunión más fácil cuando saben qué preguntar y qué muestran las propias cifras de la escuela.</p>
+  <p>El acompañante toma las explicaciones en palabras sencillas de cada página de distrito y agrega lo que importa para una reunión: preguntas para llevar, una lista breve y el centro para padres
+  y la organización de derechos de las personas con discapacidad de su estado, que son gratuitos. Las cifras describen a todo el distrito, no a su hijo o hija, y no pueden mostrar la calidad de los servicios de una escuela.
+  Para un informe completo con gráficos, use <a href="{BASE}es/informe/">Crear un informe</a>.</p>
+</section>"""
+    return page("Acompañante para la reunión del IEP", body,
+                desc="Prepárese para una reunión del IEP: una guía gratuita para imprimir con lo que significan las cifras de educación especial de su distrito, preguntas para hacer y ayuda gratuita en su estado.",
+                path=BASE + "es/reunion/", scripts=("atlas.js", "meeting.js"), crumbs=[("IDEA Atlas", BASE + "es/")], lang="es", alt=BASE + "meeting/")
 
 
 def report_es(*, BASE, page) -> str:

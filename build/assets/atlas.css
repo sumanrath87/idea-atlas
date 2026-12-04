@@ -1096,3 +1096,97 @@ aside.mk, aside.mk .mk-p, aside.mk .mk-l { font-variant-numeric: lining-nums pro
 ul.ot-notes { color: var(--muted); font-size: .9rem; padding-left: 1.2rem; margin: .4rem 0 .9rem; max-width: var(--measure); }
 ul.ot-notes li { margin: .2rem 0; }
 .jt-dh td { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- IEP meeting companion (meeting.js) */
+/* The invitation on district pages: a quiet warm band under the summary, with the gold rule the cards use. */
+aside.mtg-cta { display: flex; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--rule);
+  border-left: 4px solid var(--gold); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 1.1rem 0 1.6rem; max-width: calc(var(--measure) + 2.5rem); }
+aside.mtg-cta p { margin: 0; flex: 1 1 22rem; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+aside.mtg-cta .mtg-cta-k { font-weight: 600; color: var(--ink); }
+aside.mtg-cta .button { white-space: nowrap; }
+@media print { aside.mtg-cta { display: none; } }
+
+/* The form */
+.mtg-intro .lede { max-width: var(--measure); }
+.mtg-form { max-width: 40rem; margin: 1.4rem 0 2rem; }
+.mtg-fs { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); padding: .9rem 1.1rem 1rem; margin: 0 0 1rem; }
+.mtg-fs legend { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; padding: 0 .35rem; color: var(--ink); }
+.mtg-fs label { display: block; font-weight: 600; margin: .2rem 0 .35rem; }
+.mtg-fs .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.mtg-fs input[type=search] { flex: 1 1 16rem; min-height: 2.6rem; font: inherit; padding: .4rem .65rem; border: 1px solid #b9b2a2; border-radius: var(--radius); background: #fff; color: var(--ink); }
+.mtg-fs .mtg-radio { display: flex; align-items: center; gap: .55rem; font-weight: 400; margin: .35rem 0; min-height: 2.2rem; }
+.mtg-fs .mtg-radio input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.mtg-chosen { font-size: 1.1rem; font-family: var(--serif); margin: .2rem 0; }
+.mtg-chosen .sub, .mtg-res .sub { color: var(--muted); font-family: inherit; font-size: .92rem; }
+button.linkish { background: none; border: 0; padding: 0 .2rem; color: var(--accent); text-decoration: underline; font: inherit; cursor: pointer; }
+.mtg-res ul.pick { list-style: none; padding: 0; margin: .6rem 0 0; }
+.mtg-res ul.pick li { margin: .35rem 0; }
+
+/* The guide: a document on the page, set like a well-made handout */
+.mtg-out { margin: 1rem 0 2.5rem; }
+article.mtg-doc { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 1px 0 var(--rule), 0 12px 30px -22px rgba(30,40,70,.35);
+  padding: 2rem 2.2rem 1.6rem; max-width: 46rem; font-variant-numeric: lining-nums proportional-nums; }
+.mtg-head { border-bottom: 3px solid var(--gold); padding-bottom: 1rem; margin-bottom: 1.4rem; }
+.mtg-kicker { margin: 0 0 .2rem; font-size: .95rem; font-weight: 600; color: var(--gold-ink); }
+.mtg-head h2 { font-family: var(--serif); font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.15; margin: 0 0 .35rem; color: var(--ink); }
+.mtg-sub { margin: 0; color: var(--muted); }
+.mtg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+.mtg-tools .secondary-link { color: var(--accent); }
+.mtg-sec { margin: 0 0 1.8rem; }
+.mtg-sec > h3 { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 .6rem; color: var(--ink); }
+.mtg-note { color: var(--muted); font-size: .93rem; margin: .2rem 0 .9rem; max-width: var(--measure); }
+.mtg-topic { padding: .85rem 0 .5rem; border-top: 1px solid var(--rule); }
+.mtg-topic h4 { font-size: 1rem; font-weight: 600; color: var(--gold-ink); margin: 0 0 .35rem; }
+.mtg-topic .mtg-what { font-family: var(--serif); font-size: 1.06rem; line-height: 1.6; color: var(--ink); margin: 0 0 .5rem; }
+.mtg-topic .mtg-why { font-family: var(--serif); font-size: 1rem; line-height: 1.6; color: var(--ink-2); margin: 0 0 .4rem; }
+.mtg-topic .mtg-more { font-size: .92rem; margin: .2rem 0 .3rem; }
+ol.mtg-asks { padding-left: 1.4rem; margin: 0; }
+ol.mtg-asks li { margin: 0 0 .75rem; padding-left: .2rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; }
+ol.mtg-asks li::marker { color: var(--gold-ink); font-weight: 600; }
+.mtg-line { display: none; }
+.mtg-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .9rem 1.2rem; }
+.mtg-steps > div { background: var(--wash); border-radius: var(--radius); padding: .8rem 1rem .4rem; }
+.mtg-steps h4 { margin: 0 0 .4rem; font-size: 1rem; }
+.mtg-steps ul { padding-left: 1.1rem; margin: 0; }
+.mtg-steps li { margin: 0 0 .5rem; line-height: 1.5; font-size: .97rem; }
+ul.mtg-orgs { list-style: none; padding: 0; margin: .2rem 0 .9rem; }
+ul.mtg-orgs li { margin: .3rem 0; padding-left: 1rem; position: relative; font-size: 1.02rem; }
+ul.mtg-orgs li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--gold); }
+.mtg-foot { border-top: 1px solid var(--rule); padding-top: .8rem; color: var(--muted); font-size: .88rem; }
+.mtg-about { max-width: var(--measure); margin: 2.5rem 0 1rem; }
+.mtg-wait { font-style: italic; color: var(--muted); }
+@media (max-width: 40rem) { article.mtg-doc { padding: 1.3rem 1.05rem 1.1rem; border-left: 0; border-right: 0; border-radius: 0; margin: 0 -1rem; } }
+@media screen and (prefers-color-scheme: dark) {
+  article.mtg-doc { background: #1d212c; border-color: #343a4a; box-shadow: none; }
+  aside.mtg-cta, .mtg-fs { background: #1d212c; border-color: #343a4a; }
+  .mtg-steps > div { background: #232836; }
+  .mtg-fs input[type=search] { background: #12151d; color: inherit; border-color: #4a5164; }
+}
+@media print {
+  body.mtg-on header.site, body.mtg-on footer.site, body.mtg-on .crumbs, body.mtg-on .mtg-intro, body.mtg-on #mtg-app, body.mtg-on .mtg-about,
+  body.mtg-on .page-tools, body.mtg-on .print-head, body.mtg-on .no-print { display: none !important; }
+  body.mtg-on main, body.mtg-on .wrap { margin: 0; padding: 0; }
+  article.mtg-doc { border: 0; box-shadow: none; padding: 0; max-width: none; font-size: 10.5pt; }
+  .mtg-head h2 { font-size: 20pt; }
+  .mtg-topic { break-inside: avoid; }
+  .mtg-topic .mtg-what { font-size: 10.5pt; } .mtg-topic .mtg-why { font-size: 9.5pt; }
+  .mtg-sec > h3 { font-size: 13pt; break-after: avoid; }
+  section.mtg-sec[aria-labelledby="mtg-asks"] { break-before: page; }
+  ol.mtg-asks li { font-size: 10.5pt; break-inside: avoid; margin-bottom: 6pt; }
+  .mtg-line { display: block; height: 0; border-bottom: .6pt solid #999; margin: 13pt 0 0; }
+  .mtg-steps { display: block; } .mtg-steps > div { background: none; padding: 0; margin-bottom: 8pt; break-inside: avoid; }
+  ul.mtg-orgs a { color: #000; text-decoration: none; font-weight: 600; } .mtg-url { display: inline !important; color: #444; font-size: 9pt; }
+  .mtg-notes { break-inside: avoid; }
+  .mtg-foot a { color: #000; }
+}
+.mtg-url.print-only { display: none; }
+.mtg-head h2:focus { outline: none; } .mtg-head h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+/* ---------- installable atlas: "My district" line on the home page; the search box page ---------- */
+.my-district { margin: 1.4rem 0 0; padding: .55rem .95rem; background: var(--wash); border-radius: var(--radius); font-size: .97rem; color: var(--ink-2); max-width: 46rem; }
+.my-district[hidden] { display: none; }
+.my-district + h1 { margin-top: .5em; }
+.my-district a { font-weight: 600; }
+.widget-demo { padding: 1.2rem; border: 1px dashed var(--rule); border-radius: var(--radius); background: var(--paper); max-width: 40rem; }
+.copy-code pre { margin: .5rem 0 .25rem; padding: .9rem 1rem; background: var(--wash); border: 1px solid var(--rule); border-radius: var(--radius); overflow-x: auto; max-width: 100%; }
+.copy-code code { font-size: .9rem; white-space: pre; }
+.copy-code .row { align-items: center; }

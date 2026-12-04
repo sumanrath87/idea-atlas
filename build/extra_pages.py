@@ -57,7 +57,12 @@ It is free to use, quote, and link to.</p>
 <li><a href="{BASE}history/">History</a>: national and state trends in special education since 1975.</li>
 <li><a href="{BASE}guides/">Guides</a>: plain-language explanations of the law and the numbers, such as <a href="{BASE}guides/discipline/">discipline</a> and <a href="{BASE}guides/disproportionality/">significant disproportionality</a>.</li>
 <li><a href="{BASE}report/">Printable reports</a> for any district, and every page in <a href="{BASE}es/">Spanish</a>.</li>
+<li>A free <a href="{BASE}widget/">district search box</a> your newsroom can put on its own site, beside a story.</li>
 </ul></section>
+
+<section aria-labelledby="r-news"><h2 id="r-news">In the news</h2>
+<ul><li><a href="https://inside.montclair.edu/news/ceel-professor-creates-free-tool-make-special-education-data-more-accessible">CEEL Professor Creates Free Tool to Make Special Education Data More Accessible</a>. Inside Montclair, Montclair State University, November 17, 2026. The story of why the atlas was built and what it offers families, school leaders, and researchers.</li></ul>
+</section>
 
 <section aria-labelledby="r-data"><h2 id="r-data">Get the data</h2>
 <p>The full data set is on the <a href="{BASE}download/">download page</a> as CSV files. Each version is kept permanently, with its own record, at
@@ -185,7 +190,9 @@ Las cifras que faltan nunca se estiman. Las fuentes federales se publican en dis
 <li><a href="{BASE}es/estados/">Estados</a>: cómo se comparan los distritos de un estado y sus resultados en los indicadores federales.</li>
 <li><a href="{BASE}es/historia/">Historia</a>: cincuenta años de educación especial, desde 1975.</li>
 <li><a href="{BASE}table/" hreflang="en">Tabla de distritos</a> (en inglés): ordene todos los distritos de un estado y descargue lo que ve.</li>
+<li><a href="{BASE}es/widget/">Cuadro de búsqueda para su sitio web</a>: una organización puede poner en su propio sitio un cuadro para buscar distritos en el atlas.</li>
 </ul></section>
+{__import__("pwa").phone_help("es")}
 <section aria-labelledby="h-keys"><h2 id="h-keys">Teclado y lectores de pantalla</h2>
 <p>El mapa se mueve con las flechas y se acerca o aleja con las teclas más y menos. La búsqueda y la tabla dan la misma información sin el mapa.
 El botón <strong>Ajustes de pantalla</strong> agranda el texto, cambia los colores y reduce el movimiento. Vea la página de <a href="{BASE}es/accesibilidad/">accesibilidad</a>.</p></section>
@@ -218,7 +225,9 @@ Missing figures are never estimated. Federal sources are released on different s
 <li><a href="{BASE}states/">States</a>: how a state's districts compare and its results on federal indicators.</li>
 <li><a href="{BASE}history/">History</a>: fifty years of special education, from 1975 to today.</li>
 <li><a href="{BASE}download/">Download the data</a> and read <a href="{BASE}methods/">how every figure is made</a>.</li>
+<li><a href="{BASE}widget/">Search box for your website</a>: organizations can put a box on their own site that finds districts in the atlas.</li>
 </ul></section>
+{__import__("pwa").phone_help("en")}
 <section aria-labelledby="h-keys"><h2 id="h-keys">Keyboard and screen readers</h2>
 <p>The map moves with the arrow keys and zooms with the plus and minus keys. Search and the table give the same information without the map.
 The <strong>Display settings</strong> button makes text larger, changes colors, and reduces motion. See the <a href="{BASE}accessibility/">accessibility page</a>.</p></section>

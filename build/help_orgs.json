@@ -1,0 +1,906 @@
+{
+"pa_all": "https://www.ndrn.org/about/ndrn-member-agencies/",
+"pc_all": "https://www.parentcenterhub.org/find-your-center/",
+"states": {
+"AK": {
+"dir": "https://www.parentcenterhub.org/findurcenter/alaska/",
+"pa": [
+{
+"n": "Disability Law Center of Alaska",
+"w": "https://www.dlcak.org/"
+}
+],
+"pc": [
+{
+"n": "Stone Soup Group",
+"w": "https://www.stonesoupgroup.org/"
+},
+{
+"n": "LINKS Parent Resource Center",
+"w": "https://www.linksprc.org/"
+}
+]
+},
+"AL": {
+"dir": "https://www.parentcenterhub.org/findurcenter/alabama/",
+"pa": [
+{
+"n": "Alabama Disabilities Advocacy Program",
+"w": "https://adap.ua.edu/"
+}
+],
+"pc": [
+{
+"n": "Alabama Parent Education Center",
+"w": "https://www.alabamaparentcenter.com/"
+}
+]
+},
+"AR": {
+"dir": "https://www.parentcenterhub.org/findurcenter/arkansas/",
+"pa": [
+{
+"n": "Disability Rights Arkansas",
+"w": "https://www.disabilityrightsar.org/"
+}
+],
+"pc": [
+{
+"n": "The Center for Exceptional Families",
+"w": "https://www.thecenterforexceptionalfamilies.org/"
+},
+{
+"n": "Northwest Arkansas Community Parent Center",
+"w": "https://www.nwacprc.org/"
+}
+]
+},
+"AZ": {
+"dir": "https://www.parentcenterhub.org/findurcenter/arizona/",
+"pa": [
+{
+"n": "Disability Rights Arizona",
+"w": "https://www.disabilityrightsaz.org/"
+}
+],
+"pc": [
+{
+"n": "Encircle Families",
+"w": "https://www.encirclefamilies.org/"
+}
+]
+},
+"CA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/california/",
+"pa": [
+{
+"n": "Disability Rights California",
+"w": "https://www.disabilityrightsca.org/"
+}
+],
+"pc": [
+{
+"n": "Team of Advocates for Special Kids (TASK)",
+"w": "https://www.taskca.org/"
+},
+{
+"n": "EPU Children's Center",
+"w": "https://www.epuchildren.org/"
+},
+{
+"n": "MATRIX Parent Network and Resource Center",
+"w": "https://www.matrixparents.org/"
+},
+{
+"n": "Parents Helping Parents",
+"w": "https://www.php.com/"
+},
+{
+"n": "Support for Families of Children with Disabilities",
+"w": "https://www.supportforfamilies.org/"
+},
+{
+"n": "Fiesta Educativa",
+"w": "https://www.fiestaeducativa.org/"
+},
+{
+"n": "ParentsCAN",
+"w": "https://www.parentscan.org/"
+},
+{
+"n": "Chinese Parents Association for the Disabled",
+"w": "https://www.cpad.org/"
+}
+]
+},
+"CO": {
+"dir": "https://www.parentcenterhub.org/findurcenter/colorado/",
+"pa": [
+{
+"n": "Disability Law Colorado",
+"w": "https://disabilityjustice.co/"
+}
+],
+"pc": [
+{
+"n": "PEAK Parent Center",
+"w": "https://www.peakparent.org/"
+},
+{
+"n": "THRIVE Center",
+"w": "https://www.thrivectr.org/"
+}
+]
+},
+"CT": {
+"dir": "https://www.parentcenterhub.org/findurcenter/connecticut/",
+"pa": [
+{
+"n": "Disability Rights Connecticut",
+"w": "https://www.disrightsct.org/"
+}
+],
+"pc": [
+{
+"n": "Connecticut Parent Advocacy Center (CPAC)",
+"w": "https://www.cpacinc.org/"
+},
+{
+"n": "AFCAMP",
+"w": "https://www.afcamp.org/"
+}
+]
+},
+"DC": {
+"dir": "https://www.parentcenterhub.org/findurcenter/district-of-columbia/",
+"pa": [
+{
+"n": "Disability Rights DC at University Legal Services",
+"w": "https://www.uls-dc.org/"
+}
+],
+"pc": [
+{
+"n": "Advocates for Justice and Education",
+"w": "https://www.aje-dc.org/"
+}
+]
+},
+"DE": {
+"dir": "https://www.parentcenterhub.org/findurcenter/delaware/",
+"pa": [
+{
+"n": "Disabilities Law Program, Community Legal Aid Society",
+"w": "https://www.declasi.org/"
+}
+],
+"pc": [
+{
+"n": "Parent Information Center of Delaware",
+"w": "https://www.picofdel.org/"
+}
+]
+},
+"FL": {
+"dir": "https://www.parentcenterhub.org/findurcenter/florida/",
+"pa": [
+{
+"n": "Disability Rights Florida",
+"w": "https://disabilityrightsflorida.org/"
+}
+],
+"pc": [
+{
+"n": "Family Network on Disabilities",
+"w": "https://www.fndusa.org/"
+},
+{
+"n": "Parent to Parent of Miami",
+"w": "https://www.ptopmiami.org/"
+}
+]
+},
+"GA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/georgia/",
+"pa": [
+{
+"n": "Georgia Advocacy Office",
+"w": "https://thegao.org/"
+}
+],
+"pc": [
+{
+"n": "Parent to Parent of Georgia",
+"w": "https://www.p2pga.org/"
+}
+]
+},
+"HI": {
+"dir": "https://www.parentcenterhub.org/findurcenter/hawaii/",
+"pa": [
+{
+"n": "Hawaii Disability Rights Center",
+"w": "https://www.hawaiidisabilityrights.org/"
+}
+],
+"pc": [
+{
+"n": "Learning Disabilities Association of Hawaii",
+"w": "https://www.ldahawaii.org/"
+}
+]
+},
+"IA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/iowa/",
+"pa": [
+{
+"n": "Disability Rights Iowa",
+"w": "https://www.disabilityrightsiowa.org/"
+}
+],
+"pc": [
+{
+"n": "ASK Resource Center",
+"w": "https://www.askresource.org/"
+}
+]
+},
+"ID": {
+"dir": "https://www.parentcenterhub.org/findurcenter/idaho/",
+"pa": [
+{
+"n": "DisAbility Rights Idaho",
+"w": "https://www.disabilityrightsidaho.org/"
+}
+],
+"pc": [
+{
+"n": "Idaho Parents Unlimited",
+"w": "https://www.ipulidaho.org/"
+}
+]
+},
+"IL": {
+"dir": "https://www.parentcenterhub.org/find-your-center/",
+"pa": [
+{
+"n": "Equip for Equality",
+"w": "https://www.equipforequality.org/"
+}
+],
+"pc": [
+{
+"n": "Family Matters Parent Training and Information Center",
+"w": "https://www.fmptic.org/"
+}
+]
+},
+"IN": {
+"dir": "https://www.parentcenterhub.org/findurcenter/indiana/",
+"pa": [
+{
+"n": "Indiana Disability Rights",
+"w": "https://www.in.gov/idr/"
+}
+],
+"pc": [
+{
+"n": "IN*SOURCE",
+"w": "https://www.insource.org/"
+}
+]
+},
+"KS": {
+"dir": "https://www.parentcenterhub.org/findurcenter/kansas/",
+"pa": [
+{
+"n": "Disability Rights Center of Kansas",
+"w": "https://www.drckansas.org/"
+}
+],
+"pc": [
+{
+"n": "Families Together",
+"w": "https://www.familiestogetherinc.org/"
+}
+]
+},
+"KY": {
+"dir": "https://www.parentcenterhub.org/findurcenter/kentucky/",
+"pa": [],
+"pc": [
+{
+"n": "Kentucky Special Parent Involvement Network (KY-SPIN)",
+"w": "https://www.kyspin.com/"
+}
+]
+},
+"LA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/louisiana/",
+"pa": [
+{
+"n": "Disability Rights Louisiana",
+"w": "https://www.disabilityrightsla.org/"
+}
+],
+"pc": [
+{
+"n": "Louisiana Parent Training and Information Center",
+"w": "https://www.fhfjefferson.org/"
+}
+]
+},
+"MA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/massachusetts/",
+"pa": [
+{
+"n": "Disability Law Center (Massachusetts)",
+"w": "https://www.dlc-ma.org/"
+}
+],
+"pc": [
+{
+"n": "Federation for Children with Special Needs",
+"w": "https://www.fcsn.org/"
+}
+]
+},
+"MD": {
+"dir": "https://www.parentcenterhub.org/findurcenter/maryland/",
+"pa": [
+{
+"n": "Disability Rights Maryland",
+"w": "https://disabilityrightsmd.org/"
+}
+],
+"pc": [
+{
+"n": "Parents' Place of Maryland",
+"w": "https://www.ppmd.org/"
+}
+]
+},
+"ME": {
+"dir": "https://www.parentcenterhub.org/findurcenter/maine/",
+"pa": [
+{
+"n": "Disability Rights Maine",
+"w": "https://www.drme.org/"
+}
+],
+"pc": [
+{
+"n": "Maine Parent Federation",
+"w": "https://www.mpf.org/"
+}
+]
+},
+"MI": {
+"dir": "https://www.parentcenterhub.org/findurcenter/michigan/",
+"pa": [
+{
+"n": "Disability Rights Michigan",
+"w": "https://www.drmich.org/"
+}
+],
+"pc": [
+{
+"n": "Michigan Alliance for Families",
+"w": "https://www.michiganallianceforfamilies.org/"
+}
+]
+},
+"MN": {
+"dir": "https://www.parentcenterhub.org/findurcenter/minnesota/",
+"pa": [
+{
+"n": "Disability Law Center at Mid-Minnesota Legal Aid",
+"w": "https://www.mylegalaid.org/"
+}
+],
+"pc": [
+{
+"n": "PACER Center",
+"w": "https://www.pacer.org/"
+}
+]
+},
+"MO": {
+"dir": "https://www.parentcenterhub.org/findurcenter/missouri/",
+"pa": [
+{
+"n": "Missouri Protection and Advocacy Services",
+"w": "https://www.moadvocacy.org/"
+}
+],
+"pc": [
+{
+"n": "Missouri Parents Act (MPACT)",
+"w": "https://www.missouriparentsact.org/"
+}
+]
+},
+"MS": {
+"dir": "https://www.parentcenterhub.org/findurcenter/mississippi/",
+"pa": [
+{
+"n": "Disability Rights Mississippi",
+"w": "https://www.drms.ms/"
+}
+],
+"pc": [
+{
+"n": "Mississippi Parent Training and Information Center",
+"w": "https://www.mspti.org/"
+}
+]
+},
+"MT": {
+"dir": "https://www.parentcenterhub.org/findurcenter/montana/",
+"pa": [
+{
+"n": "Disability Rights Montana",
+"w": "https://www.disabilityrightsmt.org/"
+}
+],
+"pc": [
+{
+"n": "Parents, Let's Unite For Kids (PLUK)",
+"w": "https://www.pluk.org/"
+}
+]
+},
+"NC": {
+"dir": "https://www.parentcenterhub.org/findurcenter/north-carolina/",
+"pa": [
+{
+"n": "Disability Rights North Carolina",
+"w": "https://www.disabilityrightsnc.org/"
+}
+],
+"pc": [
+{
+"n": "ECAC (Exceptional Children's Assistance Center)",
+"w": "https://www.ecac-parentcenter.org/"
+},
+{
+"n": "HOPE Parent Resource Center",
+"w": "https://www.fsnhope.org/"
+},
+{
+"n": "F.I.R.S.T.",
+"w": "https://www.firstwnc.org/"
+}
+]
+},
+"ND": {
+"dir": "https://www.parentcenterhub.org/findurcenter/north-dakota/",
+"pa": [],
+"pc": [
+{
+"n": "Pathfinder Parent Center",
+"w": "https://www.pathfinder-nd.org/"
+}
+]
+},
+"NE": {
+"dir": "https://www.parentcenterhub.org/findurcenter/nebraska/",
+"pa": [
+{
+"n": "Disability Rights Nebraska",
+"w": "https://www.disabilityrightsnebraska.org/"
+}
+],
+"pc": [
+{
+"n": "PTI Nebraska",
+"w": "https://www.pti-nebraska.org/"
+}
+]
+},
+"NH": {
+"dir": "https://www.parentcenterhub.org/findurcenter/new-hampshire/",
+"pa": [
+{
+"n": "Disability Rights Center New Hampshire",
+"w": "https://www.drcnh.org/"
+}
+],
+"pc": [
+{
+"n": "Parent Information Center of New Hampshire",
+"w": "https://www.picnh.org/"
+}
+]
+},
+"NJ": {
+"dir": "https://www.parentcenterhub.org/findurcenter/new-jersey/",
+"pa": [
+{
+"n": "Disability Rights New Jersey",
+"w": "https://disabilityrightsnj.org/"
+}
+],
+"pc": [
+{
+"n": "SPAN Parent Advocacy Network",
+"w": "https://www.spannj.org/"
+},
+{
+"n": "Association for Special Children and Families",
+"w": "https://www.ascfamily.org/"
+}
+]
+},
+"NM": {
+"dir": "https://www.parentcenterhub.org/findurcenter/new-mexico/",
+"pa": [
+{
+"n": "Disability Rights New Mexico",
+"w": "https://www.drnm.org/"
+}
+],
+"pc": [
+{
+"n": "Parents Reaching Out",
+"w": "https://www.parentsreachingout.org/"
+},
+{
+"n": "EPICS Project",
+"w": "https://www.epicsnm.org/"
+}
+]
+},
+"NV": {
+"dir": "https://www.parentcenterhub.org/findurcenter/nevada/",
+"pa": [
+{
+"n": "Nevada Disability Advocacy and Law Center",
+"w": "https://www.ndalc.org/"
+}
+],
+"pc": [
+{
+"n": "Nevada PEP",
+"w": "https://www.nvpep.org/"
+}
+]
+},
+"NY": {
+"dir": "https://www.parentcenterhub.org/findurcenter/new-york/",
+"pa": [
+{
+"n": "Disability Rights New York",
+"w": "https://www.drny.org/"
+}
+],
+"pc": [
+{
+"n": "Starbridge",
+"w": "https://www.starbridgeinc.org/"
+},
+{
+"n": "Advocates for Children of New York",
+"w": "https://www.advocatesforchildren.org/"
+},
+{
+"n": "INCLUDEnyc",
+"w": "https://www.includenyc.org/"
+},
+{
+"n": "Sinergia",
+"w": "https://www.sinergiany.org/"
+},
+{
+"n": "Long Island Advocacy Center",
+"w": "https://www.theliac.org/"
+},
+{
+"n": "Parent Network of WNY",
+"w": "https://www.parentnetworkwny.org/"
+},
+{
+"n": "United We Stand of New York",
+"w": "https://www.uwsofny.org/"
+}
+]
+},
+"OH": {
+"dir": "https://www.parentcenterhub.org/findurcenter/ohio/",
+"pa": [
+{
+"n": "Disability Rights Ohio",
+"w": "https://www.disabilityrightsohio.org/"
+}
+],
+"pc": [
+{
+"n": "Ohio Coalition for the Education of Children with Disabilities",
+"w": "https://www.ocecd.org/"
+}
+]
+},
+"OK": {
+"dir": "https://www.parentcenterhub.org/findurcenter/oklahoma/",
+"pa": [
+{
+"n": "Oklahoma Disability Law Center",
+"w": "https://okdlc.org/"
+}
+],
+"pc": [
+{
+"n": "Oklahoma Parents Center",
+"w": "https://www.oklahomaparentscenter.org/"
+}
+]
+},
+"OR": {
+"dir": "https://www.parentcenterhub.org/findurcenter/oregon/",
+"pa": [
+{
+"n": "Disability Rights Oregon",
+"w": "https://www.droregon.org/"
+}
+],
+"pc": [
+{
+"n": "Family and Community Together (FACT Oregon)",
+"w": "https://www.factoregon.org/"
+}
+]
+},
+"PA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/pennsylvania/",
+"pa": [
+{
+"n": "Disability Rights Pennsylvania",
+"w": "https://www.disabilityrightspa.org/"
+}
+],
+"pc": [
+{
+"n": "PEAL Center",
+"w": "https://www.pealcenter.org/"
+},
+{
+"n": "Hispanos Unidos para Niños Excepcionales (HUNE)",
+"w": "https://www.huneinc.org/"
+},
+{
+"n": "Mission Empower",
+"w": "https://www.missionempower.org/"
+}
+]
+},
+"PR": {
+"dir": "https://www.parentcenterhub.org/findurcenter/puerto-rico/",
+"pa": [
+{
+"n": "Defensoría de las Personas con Impedimentos",
+"w": "https://dpi.pr.gov/"
+}
+],
+"pc": [
+{
+"n": "APNI",
+"w": "https://www.apnipr.org/"
+},
+{
+"n": "El Centro Margarita",
+"w": "https://www.centromargarita.com/"
+}
+]
+},
+"RI": {
+"dir": "https://www.parentcenterhub.org/findurcenter/rhode-island/",
+"pa": [
+{
+"n": "Disability Rights Rhode Island",
+"w": "https://www.drri.org/"
+}
+],
+"pc": [
+{
+"n": "Rhode Island Parent Information Network (RIPIN)",
+"w": "https://www.ripin.org/"
+}
+]
+},
+"SC": {
+"dir": "https://www.parentcenterhub.org/findurcenter/south-carolina/",
+"pa": [
+{
+"n": "Disability Rights South Carolina",
+"w": "https://www.disabilityrightssc.org/"
+}
+],
+"pc": [
+{
+"n": "Family Connection of South Carolina",
+"w": "https://www.familyconnectionsc.org/"
+},
+{
+"n": "Family Resource Center for Disabilities and Special Needs",
+"w": "https://www.frcdsn.org/"
+}
+]
+},
+"SD": {
+"dir": "https://www.parentcenterhub.org/findurcenter/south-dakota/",
+"pa": [
+{
+"n": "Disability Rights South Dakota",
+"w": "https://www.drsdlaw.org/"
+}
+],
+"pc": [
+{
+"n": "South Dakota Parent Connection",
+"w": "https://www.sdparent.org/"
+}
+]
+},
+"TN": {
+"dir": "https://www.parentcenterhub.org/find-your-center/",
+"pa": [
+{
+"n": "Disability Rights Tennessee",
+"w": "https://www.disabilityrightstn.org/"
+}
+],
+"pc": [
+{
+"n": "Support and Training for Exceptional Parents (TNSTEP)",
+"w": "https://www.tnstep.org/"
+}
+]
+},
+"TX": {
+"dir": "https://www.parentcenterhub.org/findurcenter/texas/",
+"pa": [
+{
+"n": "Disability Rights Texas",
+"w": "https://www.disabilityrightstx.org/"
+}
+],
+"pc": [
+{
+"n": "Partners Resource Network",
+"w": "https://prntexas.org/"
+},
+{
+"n": "Children's Disabilities Information Coalition",
+"w": "https://www.cdicelpaso.org/"
+}
+]
+},
+"UT": {
+"dir": "https://www.parentcenterhub.org/findurcenter/utah/",
+"pa": [
+{
+"n": "Disability Law Center",
+"w": "https://disabilitylawcenter.org/"
+}
+],
+"pc": [
+{
+"n": "Utah Parent Center",
+"w": "https://www.utahparentcenter.org/"
+}
+]
+},
+"VA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/virginia/",
+"pa": [
+{
+"n": "disAbility Law Center of Virginia",
+"w": "https://www.dlcv.org/"
+}
+],
+"pc": [
+{
+"n": "PEATC",
+"w": "https://www.peatc.org/"
+},
+{
+"n": "Formed Families Forward",
+"w": "https://www.formedfamiliesforward.org/"
+}
+]
+},
+"VI": {
+"dir": "https://www.parentcenterhub.org/find-your-center/",
+"pa": [
+{
+"n": "Disability Rights Center of the Virgin Islands",
+"w": "https://www.drcvi.org/"
+}
+],
+"pc": []
+},
+"VT": {
+"dir": "https://www.parentcenterhub.org/findurcenter/vermont/",
+"pa": [
+{
+"n": "Disability Rights Vermont",
+"w": "https://www.disabilityrightsvt.org/"
+}
+],
+"pc": [
+{
+"n": "Vermont Family Network",
+"w": "https://www.vermontfamilynetwork.org/"
+}
+]
+},
+"WA": {
+"dir": "https://www.parentcenterhub.org/findurcenter/washington/",
+"pa": [
+{
+"n": "Disability Rights Washington",
+"w": "https://disabilityrightswa.org/"
+}
+],
+"pc": [
+{
+"n": "PAVE",
+"w": "https://www.wapave.org/"
+},
+{
+"n": "Open Doors for Multicultural Families",
+"w": "https://www.multiculturalfamilies.org/"
+}
+]
+},
+"WI": {
+"dir": "https://www.parentcenterhub.org/findurcenter/wisconsin/",
+"pa": [
+{
+"n": "Disability Rights Wisconsin",
+"w": "https://disabilityrightswi.org/"
+}
+],
+"pc": [
+{
+"n": "Wisconsin FACETS",
+"w": "https://www.wifacets.org/"
+},
+{
+"n": "Alianza Latina Aplicando Soluciones (A.L.A.S.)",
+"w": "https://www.alianzalatinawi.org/"
+}
+]
+},
+"WV": {
+"dir": "https://www.parentcenterhub.org/findurcenter/west-virginia/",
+"pa": [
+{
+"n": "Disability Rights of West Virginia",
+"w": "https://www.drofwv.org/"
+}
+],
+"pc": [
+{
+"n": "West Virginia Parent Training and Information",
+"w": "https://www.wvpti.org/"
+}
+]
+},
+"WY": {
+"dir": "https://www.parentcenterhub.org/findurcenter/wyoming/",
+"pa": [
+{
+"n": "Protection and Advocacy System of Wyoming",
+"w": "https://www.wypanda.com/"
+}
+],
+"pc": [
+{
+"n": "Parent Information Center of Wyoming",
+"w": "https://www.wpic.org/"
+}
+]
+}
+}
+}

@@ -27,6 +27,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import es_site  # noqa: E402
+import pwa  # noqa: E402
 from measures import (ATLAS_ORIGIN, BASE, CATEGORIES, MAP_MEASURES, MEASURES, SITE, SOURCES, STATUS,  # noqa: E402
                       STATE_NOTES, STATUS_TEXT, VERSION, TERMS, PLAIN, DOI)
 
@@ -307,7 +308,7 @@ UI = {
            "foot2": "General information only, not legal advice. Figures describe what was reported, not the quality of a district's services.",
            "foot_label": "More from IDEA Atlas", "foot_by": 'IDEA Atlas, version {v}. Built from public federal data by <a href="{site}/">Dr. Suman Rath</a>.',
            "foot_cols": [("About the data", [("methods/", "How the figures are made"), ("download/", "Download the data"), ("methods/#cite", "How to cite"), ("accessibility/", "Accessibility")]),
-                         ("For instructors and reporters", [("teaching/", "Teaching with IDEA Atlas"), ("for-reporters/", "For reporters"), ("guides/", "Guides")]),
+                         ("For instructors and reporters", [("teaching/", "Teaching with IDEA Atlas"), ("for-reporters/", "For reporters"), ("widget/", "Search box for your website"), ("guides/", "Guides")]),
                          ("Help", [("help/", "Help using the atlas"), ("@/contact/", "Report an error"), ("@/tools/idea-atlas/#feedback", "Share feedback"), ("@/tools/", "More free tools")])],
            "other": "Español", "other_label": "Ver esta página en español"},
     "es": {"skip": "Saltar al contenido principal", "sub": "Datos de educación especial para cada distrito escolar de EE. UU.", "nav_label": "IDEA Atlas en español",
@@ -318,7 +319,7 @@ UI = {
            "foot2": "Información general, no asesoría legal. Las cifras describen lo que se informó, no la calidad de los servicios de un distrito.",
            "foot_label": "Más de IDEA Atlas", "foot_by": 'IDEA Atlas, versión {v}. Creado con datos federales públicos por <a href="{site}/">Dr. Suman Rath</a>.',
            "foot_cols": [("Sobre los datos", [("es/acerca-de-los-datos/", "Cómo se hacen las cifras"), ("download/|en", "Descargar los datos (en inglés)"), ("es/acerca-de-los-datos/#cite", "Cómo citar"), ("es/accesibilidad/", "Accesibilidad")]),
-                         ("Para empezar", [("es/guias/", "Guías"), ("es/informe/", "Crear un informe"), ("es/comparar/", "Comparar distritos")]),
+                         ("Para empezar", [("es/guias/", "Guías"), ("es/informe/", "Crear un informe"), ("es/comparar/", "Comparar distritos"), ("es/widget/", "Cuadro de búsqueda para su sitio web")]),
                          ("Ayuda", [("es/ayuda/", "Ayuda para usar el atlas"), ("@/contact/", "Informar un error"), ("@/tools/idea-atlas/#encuesta", "Dar su opinión")])],
            "other": "English", "other_label": "View this page in English"},
 }
@@ -409,7 +410,7 @@ def page(title: str, body: str, *, desc: str, path: str, scripts: tuple[str, ...
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="{BASE}assets/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{BASE}assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="{BASE}assets/icon-180.png"><meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="{BASE}assets/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="{BASE}assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="{BASE}assets/icon-180.png"><meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark">{"" if "/embed/" in path else pwa.manifest_link(lang, BASE)}
 <title>{E(st)} | {u["suffix"]}</title>
 <meta name="description" content="{E(desc)}">
 {robots}
@@ -559,6 +560,8 @@ def main() -> int:
     for f in ASSETS.iterdir():
         if f.name == "atlas.css":
             (OUT / "assets" / f.name).write_text(dark_scope(f.read_text()))
+        elif f.name == "widget.js":
+            (OUT / "assets" / f.name).write_text(pwa.widget_js(f.read_text(), BASE=BASE, ATLAS_ORIGIN=ATLAS_ORIGIN))
         elif f.name == "atlas.js":
             (OUT / "assets" / f.name).write_text(f.read_text().replace('var BASE = "/tools/idea-atlas/";', f'var BASE = "{BASE}";'))
         else:
@@ -682,6 +685,11 @@ def main() -> int:
     if sm.exists():
         shutil.copy(sm, OUT / "data" / "state_measures.json")
     write("report/index.html", report_page())
+    write("meeting/index.html", meeting_page())
+    write("es/reunion/index.html", es_site.meeting_es(BASE=BASE, page=page))
+    import shutil as _sh
+    (OUT / "data").mkdir(parents=True, exist_ok=True)
+    _sh.copyfile(Path(__file__).with_name("help_orgs.json"), OUT / "data" / "help.json")
     write("es/informe/index.html", es_site.report_es(BASE=BASE, page=page))
     children = d[d.part_of.notna()].groupby("part_of")
     kids_of = {k: g for k, g in children}
@@ -781,13 +789,16 @@ def main() -> int:
     write("es/accesibilidad/index.html", extra_pages.accessibility_page("es", page=page, BASE=BASE, SITE=SITE))
     write("help/index.html", extra_pages.help_page("en", page=page, BASE=BASE, SITE=SITE))
     write("es/ayuda/index.html", extra_pages.help_page("es", page=page, BASE=BASE, SITE=SITE))
+    write("widget/index.html", pwa.widget_page("en", page=page, BASE=BASE, ATLAS_ORIGIN=ATLAS_ORIGIN))
+    write("es/widget/index.html", pwa.widget_page("es", page=page, BASE=BASE, ATLAS_ORIGIN=ATLAS_ORIGIN))
+    pwa.write_app_files(OUT, BASE=BASE, VERSION=VERSION, page=page, write=write)
     state_paths = states_mod.build(d, st_med, nat_med, BASE=BASE, ATLAS_ORIGIN=ATLAS_ORIGIN, page=page, write=write, fmt=fmt, figs=figs, everyday=everyday,
                                    MEASURES=MEASURES, SOURCES=SOURCES, STATE_NOTES=STATE_NOTES, es_site=es_site, hist=hist_states,
                                    sm=json.loads(smp.read_text()) if smp.exists() else None, names=STATE_NAMES[0], explain=explain, guide_links=glinks, og=og_images)
     if PREVIEW:
         write("robots.txt", "User-agent: *\nDisallow: /\n")
     else:
-        stat = ["", "table/", "compare/", "history/", "report/", "methods/", "download/", "for-reporters/", "teaching/", "accessibility/", "help/", "es/", "es/historia/", "es/informe/", "es/accesibilidad/", "es/ayuda/", "es/comparar/", "es/acerca-de-los-datos/"]
+        stat = ["", "table/", "compare/", "history/", "report/", "meeting/", "methods/", "download/", "for-reporters/", "teaching/", "accessibility/", "help/", "widget/", "es/", "es/historia/", "es/informe/", "es/reunion/", "es/accesibilidad/", "es/ayuda/", "es/comparar/", "es/acerca-de-los-datos/", "es/widget/"]
         ids = list(d.leaid)
         sm = lambda locs: ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                            + "".join(f"<url><loc>{ATLAS_ORIGIN}{BASE}{x}</loc></url>\n" for x in locs) + "</urlset>\n")
@@ -827,6 +838,8 @@ def dataset_ld() -> str:
                        "Section 504", "education policy", "inclusive education"],
           "creator": {"@type": "Person", "name": "Suman Rath", "url": SITE + "/", "sameAs": "https://orcid.org/0000-0002-7497-6335",
                       "affiliation": {"@type": "Organization", "name": "Montclair State University"}},
+          "subjectOf": {"@type": "NewsArticle", "headline": "CEEL Professor Creates Free Tool to Make Special Education Data More Accessible", "url": "https://inside.montclair.edu/news/ceel-professor-creates-free-tool-make-special-education-data-more-accessible", "datePublished": "2026-11-17",
+                        "publisher": {"@type": "CollegeOrUniversity", "name": "Montclair State University", "url": "https://www.montclair.edu/"}},
           "spatialCoverage": {"@type": "Place", "name": "United States"}, "temporalCoverage": "1975/2025",
           "variableMeasured": [m[2] for m in MEASURES] + [x[1] for x in __import__("access_section").download_columns() if x[0].endswith(("_share", "_enr_share"))],
           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{ATLAS_ORIGIN}{BASE}download/"},
@@ -836,6 +849,7 @@ def dataset_ld() -> str:
 
 def home_page(n: int) -> str:
     body = f"""
+{pwa.home_line("en", BASE)}
 <h1>IDEA Atlas</h1>
 <p class="lede">Look up any U.S. public school district and see, in plain words, how it serves students with disabilities.
 Every figure comes from public federal data.</p>
@@ -882,6 +896,8 @@ See the <a href="{BASE}methods/#sources">sources and years</a>.</p>
   <ul class="paths">
     <li><span class="depth" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
       <a href="#q">Start simple</a><span>Search for your district. Its page opens with a few plain sentences, and you can open the numbers and the full detail whenever you like.</span></li>
+    <li><span class="depth" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+      <a href="{BASE}meeting/">Get ready for an IEP meeting</a><span>Choose your district and get a printable guide: what the numbers mean, questions to ask, and free help in your state.</span></li>
     <li><span class="depth" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
       <a href="{BASE}report/">Make a report</a><span>Answer a few questions and get a printable report about a district, written for a family, a school leader, or a researcher.</span></li>
     <li><span class="depth" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
@@ -894,6 +910,7 @@ See the <a href="{BASE}methods/#sources">sources and years</a>.</p>
   <p class="more-path">See <a href="{BASE}states/">your state</a>: how its districts compare, its results on federal indicators, and every district in one list.</p>
   {guides_path()}
   <p class="more-path">Or see <a href="{BASE}history/">fifty years of special education</a>, from 1975 to today, for the nation and every state.</p>
+  <p class="more-path news">In the news: <a href="https://inside.montclair.edu/news/ceel-professor-creates-free-tool-make-special-education-data-more-accessible">CEEL Professor Creates Free Tool to Make Special Education Data More Accessible</a>, Inside Montclair, Montclair State University, November 17, 2026.</p>
 </section>
 
 <section aria-labelledby="map-h" class="panel">
@@ -970,6 +987,28 @@ def report_page() -> str:
 {STORY}"""
     return page("Make a report", body, desc="Make a printable special education report about any U.S. school district, written for a family, a school leader, or a researcher.",
                 path=BASE + "report/", scripts=("atlas.js", "report.js"), crumbs=[("IDEA Atlas", BASE)], alt=BASE + "es/informe/")
+
+
+def meeting_page() -> str:
+    body = f"""
+<div class="mtg-intro">
+  <h1>IEP meeting companion</h1>
+  <p class="lede">Getting ready for an IEP meeting? Choose your school district and answer two short questions. You will get a guide to bring with you:
+  what your district's special education numbers mean, questions to ask, what to do before, during, and after the meeting, and free help in your state.
+  Print it or save it as a PDF.</p>
+</div>
+<div id="mtg-app" class="mtg-app"><noscript><p>The meeting companion needs JavaScript. Each <a href="{BASE}">district page</a> has the same information, and every section there ends with a question you could ask.</p></noscript></div>
+<div id="mtg-out" class="mtg-out" hidden></div>
+<section class="mtg-about" aria-labelledby="mtg-about-h">
+  <h2 id="mtg-about-h">About the meeting companion</h2>
+  <p>An IEP (Individualized Education Program) meeting is where a family and the school plan a child's special education services. Under IDEA, the federal special education law,
+  parents are members of the IEP team, and the team meets at least once a year. Many families find the meeting easier when they know what to ask and what the school's own numbers show.</p>
+  <p>The companion takes the plain-language explanations on each district page and adds what matters for a meeting: questions to bring, a short checklist, and the free parent center
+  and disability rights organization for your state. The figures describe the whole district, not your child, and they cannot show the quality of a school's services.
+  For a full report with charts, use <a href="{BASE}report/">Make a report</a>.</p>
+</section>"""
+    return page("IEP meeting companion", body, desc="Get ready for an IEP meeting: a free, printable guide with what your school district's special education numbers mean, questions to ask, and free help in your state, in English and Spanish.",
+                path=BASE + "meeting/", scripts=("atlas.js", "meeting.js"), crumbs=[("IDEA Atlas", BASE)], alt=BASE + "es/reunion/")
 
 
 def compare_page() -> str:
@@ -1462,9 +1501,12 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 {__import__('agency_section').section(r.leaid, 'en', r, BASE)}
 <div class="page-tools"><button type="button" data-print>Print this page</button>
   <button type="button" data-expand>Show all detail</button>
-  <a class="button secondary" href="{BASE}compare/?ids={r.leaid}">Compare with other districts</a></div>
+  <a class="button secondary" href="{BASE}compare/?ids={r.leaid}">Compare with other districts</a>
+  {pwa.save_button("en")}</div>
 {parent}{kids}
 {brief_}
+<aside class="mtg-cta" aria-label="IEP meeting companion"><p><span class="mtg-cta-k">Getting ready for an IEP meeting?</span> Turn this page into a guide to bring with you: what these numbers mean, questions to ask, and free help in {E(st_name)}.</p>
+<a class="button" href="{BASE}meeting/?id={r.leaid}">Open the meeting companion</a></aside>
 {glance_html}
 {howto}
 {sec("Who is served", state_note, ["id_rate", "pct_504"], ["idea_cc", "ccd", "crdc"], "s-who", "per 100 students enrolled", full_who(dr) + grp_block("iep", cd), ("typical", "504", "categories"), trend=ot_iep, more=chart("cats", "Students with IEPs by federal category, per 100 school-age students with IEPs") + detail_table(*cats_args))}
@@ -1496,7 +1538,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 <section aria-labelledby="s-rpt" class="rpt-cta">
   <h2 id="s-rpt">Make a printable report</h2>
   <p>Answer a few questions and get a report about this district written for a family, a school leader, or a researcher, with charts, ready to print or save as a PDF.</p>
-  <p><a class="button" href="{BASE}report/?id={r.leaid}">Make a report for this district</a></p>
+  <p><a class="button" href="{BASE}report/?id={r.leaid}">Make a report for this district</a> <a class="button secondary" href="{BASE}meeting/?id={r.leaid}">Get ready for an IEP meeting</a></p>
 </section>
 {enrich.faq_html(faq_, "en")}
 <section aria-labelledby="s-ask">
