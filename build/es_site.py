@@ -523,6 +523,7 @@ def meeting_es(*, BASE, page) -> str:
   <p>El acompañante toma las explicaciones en palabras sencillas de cada página de distrito y agrega lo que importa para una reunión: preguntas para llevar, una lista breve y el centro para padres
   y la organización de derechos de las personas con discapacidad de su estado, que son gratuitos. Las cifras describen a todo el distrito, no a su hijo o hija, y no pueden mostrar la calidad de los servicios de una escuela.
   Para un informe completo con gráficos, use <a href="{BASE}es/informe/">Crear un informe</a>.</p>
+  <p>Para compartir quién es su hijo o hija, con sus palabras y las suyas, use <a href="https://www.sumanrath.org/tools/our-voice/es/"><span lang="en">Our Voice at the IEP Table</span></a>, una guía gratuita que le ayuda a preparar un aporte para el equipo del IEP y una guía de la reunión para usted.</p>
 </section>"""
     return page("Acompañante para la reunión del IEP", body,
                 desc="Prepárese para una reunión del IEP: una guía gratuita para imprimir con lo que significan las cifras de educación especial de su distrito, preguntas para hacer y ayuda gratuita en su estado.",

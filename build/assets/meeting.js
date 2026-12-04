@@ -173,7 +173,10 @@
 
         '<section class="mtg-sec" aria-labelledby="mtg-steps"><h3 id="mtg-steps">' + tr("Before, during, and after the meeting", "Antes, durante y después de la reunión") + "</h3>" +
         '<div class="mtg-steps">' + STEPS[ES ? "es" : "en"].map(function (s) { return '<div><h4>' + esc(s[0]) + "</h4><ul>" + s[1].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>" +
-        '<p class="mtg-note">' + tr("This is general information about IDEA, the federal special education law, not legal advice. Some details differ by state.", "Esta es información general sobre IDEA, la ley federal de educación especial, no asesoría legal. Algunos detalles cambian según el estado.") + "</p></section>" +
+        '<p class="mtg-note">' + tr("This is general information about IDEA, the federal special education law, not legal advice. Some details differ by state.", "Esta es información general sobre IDEA, la ley federal de educación especial, no asesoría legal. Algunos detalles cambian según el estado.") + "</p>" +
+        '<p class="mtg-more">' + tr("To share who your child is, in their words and yours, ", "Para compartir quién es su hijo o hija, con sus palabras y las suyas, ") +
+        '<a href="' + (ES ? "https://www.sumanrath.org/tools/our-voice/es/" : "https://www.sumanrath.org/tools/our-voice/") + '"' + (ES ? ' lang="en"' : "") + '>Our Voice at the IEP Table</a>' +
+        tr(" helps you write a statement for the team. It is free and runs on your own device.", " le ayuda a preparar un aporte para el equipo. Es gratuita y funciona en su propio dispositivo.") + "</p></section>" +
 
         '<section class="mtg-sec" aria-labelledby="mtg-help"><h3 id="mtg-help">' + tr("Free help in ", "Ayuda gratuita en ") + esc(stName) + "</h3>" +
         '<p>' + tr("Parent centers are funded by the U.S. Department of Education to help families with special education, at no cost. They can explain your rights, help you prepare, and sometimes go to a meeting with you.",

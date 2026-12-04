@@ -1006,6 +1006,7 @@ def meeting_page() -> str:
   <p>The companion takes the plain-language explanations on each district page and adds what matters for a meeting: questions to bring, a short checklist, and the free parent center
   and disability rights organization for your state. The figures describe the whole district, not your child, and they cannot show the quality of a school's services.
   For a full report with charts, use <a href="{BASE}report/">Make a report</a>.</p>
+  <p>To share who your child is, in their words and yours, use <a href="https://www.sumanrath.org/tools/our-voice/">Our Voice at the IEP Table</a>, a free guide that helps you write a statement for the IEP team and a meeting guide for yourself.</p>
 </section>"""
     return page("IEP meeting companion", body, desc="Get ready for an IEP meeting: a free, printable guide with what your school district's special education numbers mean, questions to ask, and free help in your state, in English and Spanish.",
                 path=BASE + "meeting/", scripts=("atlas.js", "meeting.js"), crumbs=[("IDEA Atlas", BASE)], alt=BASE + "es/reunion/")
