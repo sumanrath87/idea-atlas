@@ -1,0 +1,38 @@
+CRDC/LEA/
+CRDC/LEA/Distance Education.csv
+CRDC/LEA/High School Equivalency.csv
+CRDC/LEA/LEA Characteristics.csv
+CRDC/School/
+CRDC/School/Advanced Mathematics.csv
+CRDC/School/Advanced Placement.csv
+CRDC/School/Algebra I.csv
+CRDC/School/Algebra II.csv
+CRDC/School/Biology.csv
+CRDC/School/Calculus.csv
+CRDC/School/Chemistry.csv
+CRDC/School/Computer Science.csv
+CRDC/School/Corporal Punishment.csv
+CRDC/School/COVID Directional Indicators.csv
+CRDC/School/Dual Enrollment.csv
+CRDC/School/Enrollment.csv
+CRDC/School/Expulsions.csv
+CRDC/School/Geometry.csv
+CRDC/School/Gifted and Talented.csv
+CRDC/School/Harassment and Bullying.csv
+CRDC/School/International Baccalaureate.csv
+CRDC/School/Internet Access and Devices.csv
+CRDC/School/Justice Facilities.csv
+CRDC/School/Offenses.csv
+CRDC/School/Physics.csv
+CRDC/School/Referrals and Arrests.csv
+CRDC/School/Restraint and Seclusion.csv
+CRDC/School/Retention.csv
+CRDC/School/SAT and ACT.csv
+CRDC/School/School Characteristics.csv
+CRDC/School/School Support.csv
+CRDC/School/Single sex Athletics.csv
+CRDC/School/Single sex Classes.csv
+CRDC/School/Suspensions.csv
+CRDC/School/Transfers.csv
+EDFacts/FS195 DG814/
+EDFacts/FS195 DG814/ID 814 SCH - Chronic Absenteeism.csv
