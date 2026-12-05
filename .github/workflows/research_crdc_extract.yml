@@ -2,15 +2,15 @@ name: Research extract - CRDC enrollment and suspension, earlier years
 
 # Downloads the 2017-18 and 2020-21 Civil Rights Data Collection files and keeps only the school-level
 # enrollment, suspension and school characteristic columns needed for the English learner and IEP study.
-# The extract is uploaded as a workflow artifact (kept 30 days). Nothing is published to the site.
+# It then builds one compact school file per year in research/data/ and commits it. Nothing is published to the site.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/research_crdc_extract.yml", "research/crdc_extract.py"]
+    paths: [".github/workflows/research_crdc_extract.yml", "research/crdc_extract.py", "research/build_school_panel.py"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   extract:
@@ -23,8 +23,13 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas requests
       - run: python research/crdc_extract.py 2017-18 2020-21
-      - uses: actions/upload-artifact@v4
-        with:
-          name: crdc-extract
-          path: research/out/
-          retention-days: 30
+      - run: python research/build_school_panel.py 2017-18 2020-21
+      - name: Save the school files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp research/out/*_files.txt research/data/ || true
+          for f in research/out/*_enrollment.csv.gz research/out/*_suspensions.csv.gz; do python -c "import pandas as pd,sys; print(*pd.read_csv(sys.argv[1], nrows=1).columns, sep='\n')" "$f" > "research/data/$(basename "$f" .csv.gz)_columns.txt"; done
+          git add research/data
+          git commit -m "Research: CRDC school files for 2017-18 and 2020-21" || exit 0
+          git pull --rebase && git push
