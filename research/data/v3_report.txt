@@ -1,27 +1,106 @@
 
-== ACS-ED ==
-  catalog ACS-ED Total Population Economic Characteristics DP03 404
-  catalog ACS-ED Parents Economic Characteristics 404
-  catalog ACS-ED Parents Social Characteristics 404
-  catalog ACS-ED Total Population Social Characteristics DP02 404
-  catalog ACS-ED 2019-2023 404
-  catalog ACS-ED 2018-2022 404
-  ACS-ED titles found: 0
-PART FAILED acsed Traceback (most recent call last):
-  File "/home/runner/work/idea-atlas/idea-atlas/research/v3_extract.py", line 148, in <module>
-    try: part()
-         ^^^^^^
-  File "/home/runner/work/idea-atlas/idea-atlas/research/v3_extract.py", line 58, in acsed
-    if not cands: raise RuntimeError("no ACS-ED titles parsed")
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: no ACS-ED titles parsed
-
+== ACS-ED (ArcGIS Online search) ==
+    ACS-ED 2014-2018 Total Population: Economic Characteristics (DP03) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/9
+    ACS-ED 2013-2017 Total Population: Economic Characteristics (DP03) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/9
+    Selected Economic Characteristics, NM, Small Areas, 2006 - 2010 | EMcRae_NMCDC | https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/DP03_NMSA_Gen/FeatureServer
+    Selected Economic Characteristics, New Mexico, Counties, 2006-2010 | EMcRae_NMCDC | https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/DP03_NMCO_Gen/FeatureServer
+    ACS-ED 2013-2017 Total Population: Social Characteristics (DP02) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/0
+    ACS-ED 2014-2018 Total Population: Social Characteristics (DP02) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/8
+    Central Valley College Towns_WFL1 | ttran299_ucmerced | https://services2.arcgis.com/wx8u046p68e0iGuj/arcgis/rest/services/Central_Valley_College_Towns_WFL1/FeatureServer
+    ACS-ED 2013-2017 Children-Enrolled Public: Economic Characteristics (CDP03) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/3
+    ACS-ED 2014-2018 Children-Enrolled Public: Demographic Characteristics (CDP05) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/7
+    ACS-ED 2013-2017 Total Population: Demographic Characteristics (DP05) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/11
+    ACS-ED 2013-2017 Children-Enrolled Public: Social Characteristics (CDP02) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/1
+    ACS-ED 2014-2018 Children-Enrolled Public: Housing Characteristics (CDP04) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/5
+    ACS-ED 2013-2017 Children-Enrolled Public: Housing Characteristics (CDP04) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/5
+    ACS-ED 2013-2017 Children-Enrolled Public: Demographic Characteristics (CDP05) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/7
+    ACS-ED 2014-2018 Children-Enrolled Public: Social Characteristics (CDP02) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/1
+    ACS-ED 2014-2018 Total Population: Housing Characteristics (DP04) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/10
+    ACS-ED 2013-2017 Total Population: Housing Characteristics (DP04) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/10
+    ACS-ED 2014-2018 Total Population: Demographic Characteristics (DP05) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/11
+    ACS-ED 2014-2018 Children-Enrolled Public: Economic Characteristics (CDP03) | OpenDataMgr_NCES | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/3
+    ACS 2020 Housing Characteristics | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Housing_Characteristics/FeatureServer
+    ACS 2020 By Race Economic | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_By_Race_Economic/FeatureServer
+    2018 SAT Scores in South Carolina School Districts | pierceg@clemson.edu_Clemson | https://services1.arcgis.com/x5wCko8UnSi4h0CB/arcgis/rest/services/2018_SAT_Scores_in_South_Carolina_School_Districts/FeatureServer
+    ACS 2020 Income | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Income/FeatureServer
+    ACS 2020 Poverty | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Poverty/FeatureServer
+    ACS 2020 Unemployment | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Unemployment/FeatureServer
+    ACS 2020 Worker Type | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Worker_Type/FeatureServer
+    ACS 2020 Commuting | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Commuting/FeatureServer
+    ACS 2020 Industry | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Industry/FeatureServer
+    ACS 2020 Occupation | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Occupation/FeatureServer
+    ACS 2020 Health Insurance | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Health_Insurance/FeatureServer
+    ACS 2020 Housing Affordability | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Housing_Affordability/FeatureServer
+    Brownfield Atlas Data 2022 | bmittler_DHHC | https://services3.arcgis.com/9lVOGNODRgsFxu7n/arcgis/rest/services/Brownfield_Atlas_Data_2022/FeatureServer
+    People - Vulnerability - Live - Tract - Community Resilience Estimates 2022 (USCB) | FEMA_Region9_GIS | https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CRE_2022_Tracts_view/FeatureServer
+    People - Vulnerability - Live - County - Community Resilience Estimates (USCB)  | FEMA_Region9_GIS | https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CRE_2022_Counties_view/FeatureServer
+    ESME Management Catchments Phase 4 | chris.osborne_NaturalCapitalSolutions | https://services1.arcgis.com/JZM7qJpmv7vJ0Hzx/arcgis/rest/services/ESME_Management_Catchments_Phase_4/FeatureServer
+    ESME Reaches Phase 4 | chris.osborne_NaturalCapitalSolutions | https://services1.arcgis.com/JZM7qJpmv7vJ0Hzx/arcgis/rest/services/ESME_Reaches_Phase_4/FeatureServer
+    ESME River water bodies Phase 4 | chris.osborne_NaturalCapitalSolutions | https://services1.arcgis.com/JZM7qJpmv7vJ0Hzx/arcgis/rest/services/ESME_River_water_bodies_Phase_4/FeatureServer
+    Tennessee Airports at Risk_ Runway Infrastructure and Natural Hazards_FL | Fnamuli | https://services5.arcgis.com/ZYK688A64hFRZ5yX/arcgis/rest/services/Tennessee_Airports_at_Risk__Runway_Infrastructure_and_Natural_Hazards_WFL1/FeatureServer
+    Censimento Sperimentale, confronto 2008-2012 - Hot Spot Analysis | franca65 | https://services1.arcgis.com/VF6fBvVHDxomBD16/arcgis/rest/services/CensimentoSperimentaleConfronto20082012/FeatureServer
+    Populated Census Blocks - Number of grocery stores per census block | nicole.cevallos_UTA_ArcGIS | https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Populated_Census_Blocks/FeatureServer
+    WA CSZ Tsunami Loss Estimate Study Data Package | Plans.GIS | https://services7.arcgis.com/vUVXhXafpruJFs3l/arcgis/rest/services/WA_CSZ_Tsunami_Loss_Estimate_Study_Data_Feature_Class_Package/FeatureServer
+    Public School Locations - sw | JamesE1963_CCIM | https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/Public_School_Location_201819/FeatureServer
+    Aldine ISD Community Health and Resource Mapping | HCPct2GIS | https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Community_Health_Index_Aldine_ISD_WFL1/FeatureServer
+    Harris County Precinct 2 Childcare Desert Analysis_WFL1 | HCPct2GIS | https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Harris_County_Precinct_2_Childcare_Desert_Analysis_WFL1/FeatureServer
+    TRIP Map Data 2024 | ThriveRegionalPartnership | https://services3.arcgis.com/xpR2E2r2KmCE5hF3/arcgis/rest/services/TRIP2024_WFL1/FeatureServer
+    Deepsea_habitats_pinnepeds_seabirds_reptiles | leunissene_NIWA | https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/Deepsea_habitats_pinnepeds_seabirds_reptiles/FeatureServer
+    Trip Updates 2026 | ThriveRegionalPartnership | https://services3.arcgis.com/xpR2E2r2KmCE5hF3/arcgis/rest/services/Trip_Updates_2025/FeatureServer
+    Nutrition Equity in Denver_WFL1 | mpreston_EGTC | https://services7.arcgis.com/7EYs6KMa4rSDmllk/arcgis/rest/services/Nutrition_Equity_in_Denver_WFL1/FeatureServer
+    Polk TPO _I4 Intermodal Station_WFL1 | Erik.Memmott@hdrinc.com_HDR | https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/Polk_TPO__I4_Intermodal_Station_WFL1/FeatureServer
+    BGs74_10BGs_Buffers_final | dmitsova_fau_surp | https://services5.arcgis.com/iVWY5ObSXSes3SAB/arcgis/rest/services/BGs74_10BGs_Buffers_final/FeatureServer
+    Kensington Schools and Playgrounds_WFL1 | LNI.phl.data | https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Kensington_Schools_and_Playgrounds_WFL1/FeatureServer
+    ATP GIS Package_WFL1 | Rob.Balmes_MarionCountyFL | https://services1.arcgis.com/oMGpBoZpy1Db2sAl/arcgis/rest/services/ATP_GIS_Package_WFL1/FeatureServer
+    SVI_All_5CatagoriesAveraged | 17389_greensboro | https://services1.arcgis.com/A7KFW0gHh8qBaXk3/arcgis/rest/services/SVI_All_5CatagoriesAveraged/FeatureServer
+    Average Household Size in Duval County Target ZIP Codes | Trobinson_JUGIS | https://services7.arcgis.com/dDLFlG1wUG0M1opa/arcgis/rest/services/Average_Household_Size_in_Duval_County_Target_ZIP_Codes_WFL1/FeatureServer
+    City of Macclenny_WFL1 | rcjordan | https://services3.arcgis.com/keLQ6SArK9gpAc22/arcgis/rest/services/City_of_Macclenny_WFL1/FeatureServer
+    Town of Glen St_ Mary_WFL1 | rcjordan | https://services3.arcgis.com/keLQ6SArK9gpAc22/arcgis/rest/services/Town_of_Glen_St__Mary_WFL1/FeatureServer
+    Duval County Weighted Sensitivity_WFL1 | rcjordan | https://services3.arcgis.com/keLQ6SArK9gpAc22/arcgis/rest/services/Duval_County_Weighted_Sensitivity_WFL1/FeatureServer
+    Public School Locations - DISCONTINUED | OpenDataMgr_NCES | https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/Public_School_Location_201819/FeatureServer
+    Agency_Sites_Aggregated_by_County | 4hwake | https://services1.arcgis.com/BzNSKz8LtvMfcPOz/arcgis/rest/services/Agency_Sites_Aggregated_by_County/FeatureServer
+    Agency_by_county_NC_SNAP_Ed | 4hwake | https://services1.arcgis.com/BzNSKz8LtvMfcPOz/arcgis/rest/services/Agency_by_county_NC_SNAP_Ed/FeatureServer
+    Location Affordability Index | dianaclavery_uo | https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Location_Affordability_Index/FeatureServer
+    What age group are part-time workers | Planning_SeattleCityGIS | https://p3eplmys2rvchkjx.svcs.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Labor_Force_Participation_by_Age_View_Boundaries/FeatureServer/2
+    Location Affordability for Moderate-Income Families | UOdocent | https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Location_Affordability_Index/FeatureServer
+    cmp_network_2024_transit_mbta_commuter_rail_stops_fall_2023 | Boston_Region_MPO | https://services1.arcgis.com/jIRgb54Jq9V3BUeD/arcgis/rest/services/cmp_network_2024_transit_mbta_commuter_rail_stops_fall_2023/FeatureServer
+    cmp_network_2024_transit_mbta_rapid_transit_stations_fall_2023_ridership | Boston_Region_MPO | https://services1.arcgis.com/jIRgb54Jq9V3BUeD/arcgis/rest/services/cmp_network_2024_transit_mbta_rapid_transit_stations_fall_2023_ridership/FeatureServer
+    Location Affordability for Moderate-Income Families | admilber | https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Location_Affordability_Index/FeatureServer
+    ACS 2020 Foreign Born | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Foreign_Born/FeatureServer
+    ACS 2020 Opportunity Youth | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Opportunity_Youth/FeatureServer
+    ACS 2020 Family Type | opendata@arc | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ACS_2020_Family_Type/FeatureServer
+    Bureau of Land Management - Other Administrative Types | Esri_US_Federal_Data | https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Bureau_of_Land_Management_Other_Administrative_Types/FeatureServer
+    Ontario Soil Survey Publications Index | danbihari | https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/Ontario_Soil_Survey_Publications_Index/FeatureServer
+    NaturalizedCitizens_BirthContinent | S585565_NWMSUGIS | https://services.arcgis.com/h4jNYexE41HKnu98/arcgis/rest/services/NaturalizedCitizens_BirthContinent/FeatureServer
+    NaturalizedCitizens_BirthPlace | S585565_NWMSUGIS | https://services.arcgis.com/h4jNYexE41HKnu98/arcgis/rest/services/NaturalizedCitizens_BirthPlace/FeatureServer
+    Tennessee_Heart_Health_CBOOnlyMap_WFL1 | eozdener_UT_HSC | https://services1.arcgis.com/fcbxlWrWUjPsOddU/arcgis/rest/services/Tennessee_Heart_Health_CBOOnlyMap_WFL1/FeatureServer
+    Montserrat Vectors | wmcclin | https://services1.arcgis.com/4TXrdeWh0RyCqPgB/arcgis/rest/services/Montserrat_Vectors/FeatureServer
+    Single Family Dwelling OC | CSUF_Dunn | https://services3.arcgis.com/kBkwjVOhc0QonEjP/arcgis/rest/services/Single_Family_Dwelling_OC/FeatureServer
+    Tree Cover_WFL1 | Stinchcomb_Bard | https://services7.arcgis.com/bArMqVntXvGojzII/arcgis/rest/services/Tree_Cover_WFL1/FeatureServer
+    Final Project EJ Grants2_WFL1 | Parreira_Bard | https://services7.arcgis.com/bArMqVntXvGojzII/arcgis/rest/services/Final_Project_EJ_Grants2_WFL1/FeatureServer
+    CCS Projects in the US Map_WFL1 | campos03@stanford.edu_Stanford | https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/CCS_Projects_in_the_US_Map_WFL1/FeatureServer
+    SVI and COI_WFL1 | AriNassUAB | https://services.arcgis.com/B5nw9n9EyXWSnzjv/arcgis/rest/services/SVI_and_COI_WFL1/FeatureServer
+    CUHK_v2_2_WSL15 | kachungtang@cuhk.edu.hk | https://services8.arcgis.com/MpJ5mLM8Jq4YQp3B/arcgis/rest/services/CUHK_v2_2_WSL15/FeatureServer
+    Hudson Health_WFL1 | Stinchcomb_Bard | https://services7.arcgis.com/bArMqVntXvGojzII/arcgis/rest/services/Hudson_Health_WFL1/FeatureServer
+    CDC_SVI_2018___Tracts_Mahoning_Hardest__Hit | jquestfdmc2 | https://services6.arcgis.com/6dv3XZo0UE4So5ot/arcgis/rest/services/CDC_SVI_2018___Tracts_Mahoning_Hardest__Hit/FeatureServer
+    CDC_SVI_2018_Tracts_Mahoning_Hardest_Hit2 | jquestfdmc2 | https://services6.arcgis.com/6dv3XZo0UE4So5ot/arcgis/rest/services/CDC_SVI_2018_Tracts_Mahoning_Hardest_Hit2/FeatureServer
+    Master CHHS Dashboard Upload | KPerri@esri.com_prof_services | https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Master_CHHS_Dashboard_Upload/FeatureServer
+    JAX ADI Analysis_WFL | jonathantjenkins_ufl | https://services.arcgis.com/LBbVDC0hKPAnLRpO/arcgis/rest/services/JAX_ADI_Analysis_WFL/FeatureServer
+    BuildingsTest | cklark_williamsburg | https://services1.arcgis.com/96Dq0JXOtjNW10pz/arcgis/rest/services/BuildingsTest/FeatureServer
+    Join_Features_to_CDC_SVI_2018_Tracts_Mahoning_Hardest_Hit3 | jquestfdmc2 | https://services6.arcgis.com/6dv3XZo0UE4So5ot/arcgis/rest/services/Join_Features_to_CDC_SVI_2018_Tracts_Mahoning_Hardest_Hit3/FeatureServer
+    Stover Creek Parcels Viewer | NTX_LAN | https://services.arcgis.com/1dhyv1UVjXzt5W5a/arcgis/rest/services/Stover_Creek_Parcels_Viewer/FeatureServer
+    NYSI_SIVpopwalk6plusparkactual | ntaie_CSUesri | https://services1.arcgis.com/KNdRU5cN6ENqCTjk/arcgis/rest/services/NYSI_SIVpopwalk6plusparkactual/FeatureServer
+    SFD 2024 Test | CSUF_Dunn | https://services3.arcgis.com/kBkwjVOhc0QonEjP/arcgis/rest/services/SFD_2024_Test/FeatureServer
+  latest vintage ends 2018
+    saved acsed_2014_2018_DP03_Total_Population.csv.gz (13315, 444) first columns: ['DP03_1E', 'DP03_1EM', 'DP03_2E', 'DP03_2EM', 'DP03_2P', 'DP03_2PM', 'DP03_3E', 'DP03_3EM', 'DP03_3P', 'DP03_3PM', 'DP03_4E', 'DP03_4EM', 'DP03_4P', 'DP03_4PM', 'DP03_5E']
+    saved acsed_2014_2018_DP02_Total_Population.csv.gz (13315, 548) first columns: ['DP02_1E', 'DP02_1EM', 'DP02_2E', 'DP02_2EM', 'DP02_2P', 'DP02_2PM', 'DP02_3E', 'DP02_3EM', 'DP02_3P', 'DP02_3PM', 'DP02_4E', 'DP02_4EM', 'DP02_4P', 'DP02_4PM', 'DP02_5E']
+    saved acsed_2014_2018_CDP03_Children_Enrolled_Public.csv.gz (13315, 210) first columns: ['CDP03_1E', 'CDP03_1EM', 'CDP03_2E', 'CDP03_2EM', 'CDP03_2P', 'CDP03_2PM', 'CDP03_3E', 'CDP03_3EM', 'CDP03_4E', 'CDP03_4EM', 'CDP03_4P', 'CDP03_4PM', 'CDP03_5E', 'CDP03_5EM', 'CDP03_6E']
 
 == EDGE locale ==
   https://nces.ed.gov/programs/edge/data/EDGE_GEOCODE_PUBLICLEA_2324.zip 200 8274608
   zip members: ['EDGE_GEOCODE_PUBLICLEA_2324/EDGE_GEOCODE_PUBLICLEA_2324.TXT', 'EDGE_GEOCODE_PUBLICLEA_2324/EDGE_GEOCODE_PUBLICLEA_2324.xlsx', 'EDGE_GEOCODE_PUBLICLEA_2324/Shapefiles_LEA/EDGE_GEOCODE_PUBLICLEA_2324.dbf']
-  read EDGE_GEOCODE_PUBLICLEA_2324/EDGE_GEOCODE_PUBLICLEA_2324.TXT (19636, 3) ['0100002|Alabama Youth Services|01|1000 Industrial School Road|Mt Meigs|AL|36057|01|01101|Montgomery County|32.376397|-86.084642|33860|Montgomery', ' AL|1|388|Montgomery-Selma', ' AL|0102|01075|01025|2023-2024|41|-2|-2|-2|-2|-2|-2|-2|-2|-2|-2|-2|-2']
-  saved edge_lea_locale.csv.gz (19636, 0) year 2324
+  read EDGE_GEOCODE_PUBLICLEA_2324/EDGE_GEOCODE_PUBLICLEA_2324.xlsx (19637, 34) ['LEAID', 'NAME', 'OPSTFIPS', 'STREET', 'CITY', 'STATE', 'ZIP', 'STFIP', 'CNTY', 'NMCNTY', 'LAT', 'LON', 'CBSA', 'NMCBSA', 'CBSATYPE', 'CSA', 'NMCSA', 'CD', 'SLDL', 'SLDU', 'SCHOOLYEAR', 'LOCALE', 'PCT_CITY11', 'PCT_CITY12', 'PCT_CITY13', 'PCT_SUB21', 'PCT_SUB22', 'PCT_SUB23', 'PCT_TOWN31', 'PCT_TOWN32', 'PCT_TOWN33', 'PCT_RURAL41', 'PCT_RURAL42', 'PCT_RURAL43']
+  saved edge_lea_locale.csv.gz (19637, 9) year 2324
 
 == CCD school lunch 2023-24 ==
   api 0/6/0/8/0/0 200 5429 []
