@@ -17,7 +17,8 @@ for year in sys.argv[1:]:
     r = requests.get(URL.format(year), headers=UA, timeout=600); r.raise_for_status()
     z = zipfile.ZipFile(io.BytesIO(r.content))
     hits = [n for n in z.namelist() if re.search(r"(^|/)Enrollment\.csv$", n.replace("\\", "/"), re.I)
-            and "/SCH/" in "/" + n.replace("\\", "/").upper()]
+            and "/LEA/" not in "/" + n.replace("\\", "/").upper()]
+    print(year, "candidates:", hits)
     hits = [n for n in hits if "dual" not in n.lower()] or hits
     n = sorted(hits, key=len)[0]
     df = pd.read_csv(z.open(n), dtype=str, encoding="latin-1", keep_default_na=False,
