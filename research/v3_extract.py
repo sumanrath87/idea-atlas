@@ -38,10 +38,10 @@ def read_table_from_zip(content, prefer=None):
 def acsed():
     log("\n== ACS-ED (ArcGIS Online search) ==")
     items = {}
-    for q in ['ACS-ED DP03', 'ACS-ED PDP03', 'ACS-ED PDP02', 'ACS-ED DP02', 'ACS-ED Economic Characteristics', 'ACS-ED Parents']:
+    for q in ['owner:OpenDataMgr_NCES ACS-ED', 'owner:OpenDataMgr_NCES ACS', 'owner:OpenDataMgr_NCES DP03', 'owner:OpenDataMgr_NCES 2019-2023', 'owner:OpenDataMgr_NCES 2018-2022']:
         for startn in (1, 101, 201):
             r = get("https://www.arcgis.com/sharing/rest/search",
-                    params={"q": q + ' type:"Feature Service"', "num": 100, "start": startn, "f": "json"}, timeout=60)
+                    params={"q": q, "num": 100, "start": startn, "f": "json"}, timeout=60)
             js = r.json(); res = js.get("results", [])
             for it in res:
                 items[it["id"]] = it
@@ -50,7 +50,7 @@ def acsed():
     cands = []
     for it in items.values():
         m = rx.match(it.get("title", ""))
-        log("   ", it.get("title"), "|", it.get("owner"), "|", it.get("url"))
+        if "ACS" in it.get("title", ""): log("   ", it.get("title"), "|", it.get("type"), "|", it.get("url"))
         if m and it.get("url"): cands.append((m, it))
     if not cands: raise RuntimeError("no ACS-ED services parsed")
     last = max(int(m.group(2)) for m, _ in cands)

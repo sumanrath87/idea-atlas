@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas requests openpyxl
-      - run: python research/v3_extract.py census
+      - run: python research/v3_extract.py acsed
       - name: Save the files
         run: |
           git config user.name "github-actions[bot]"
