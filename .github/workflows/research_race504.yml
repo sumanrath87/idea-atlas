@@ -1,0 +1,32 @@
+name: Research extract - 504 and IEP by race, earlier years
+
+# Downloads the 2017-18 and 2020-21 Civil Rights Data Collection files and keeps only school-level
+# enrollment, IEP and Section 504 counts by race, for the 504 and district wealth study.
+# Commits research/data/race504_<year>.csv.gz. Nothing is published to the site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/research_race504.yml", "research/race504_extract.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - run: python research/race504_extract.py 2017-18 2020-21
+      - name: Save the files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/data/race504_*.csv.gz
+          git commit -m "Research: 504 and IEP by race, 2017-18 and 2020-21" || exit 0
+          git pull --rebase && git push
