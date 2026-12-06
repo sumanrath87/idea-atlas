@@ -163,7 +163,29 @@ def census_acs():
             log("  saved census_acs5_sd.csv.gz", out.shape, out.geo.value_counts().to_dict()); return
     raise RuntimeError("Census API failed")
 
-PARTS = {"acsed": acsed, "edge": edge_locale, "lunch": ccd_lunch, "census": census_acs}
+
+# ---------------- 5. Census ACS 2019-2023 5-year table-based summary file (no key needed) ----------------
+def census_sf():
+    log("\n== Census ACS 2019-2023 table-based summary file ==")
+    base = "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-{}.dat"
+    out = None
+    for tb in ("b19013", "b19125", "b15003", "b17010"):
+        r = get(base.format(tb), timeout=900); log(" ", tb, r.status_code, len(r.content))
+        if r.status_code != 200: continue
+        df = pd.read_csv(io.BytesIO(r.content), sep="|", dtype=str)
+        idc = df.columns[0]
+        df = df[df[idc].str[:3].isin(["950", "960", "970"])].copy()
+        df["LEAID"] = df[idc].str[-7:]; df["sdtype"] = df[idc].str[:3]
+        keep = [c for c in df.columns if c.endswith("_E001") or c.endswith("_E002") or c in ("LEAID", "sdtype")
+                or (tb == "b15003" and any(c.endswith(f"_E{n:03d}") for n in (1, 22, 23, 24, 25)))]
+        df = df[keep]
+        log("   school-district rows", len(df), "columns", keep[:8])
+        out = df if out is None else out.merge(df.drop(columns=["sdtype"]), on="LEAID", how="outer")
+    if out is None: raise RuntimeError("no summary file tables")
+    out.to_csv(OUT / "census_acs5_2023_sd.csv.gz", index=False)
+    log("  saved census_acs5_2023_sd.csv.gz", out.shape)
+
+PARTS = {"sf": census_sf, "acsed": acsed, "edge": edge_locale, "lunch": ccd_lunch, "census": census_acs}
 for part in [PARTS[a] for a in sys.argv[1:]] or PARTS.values():
     try: part()
     except Exception: log("PART FAILED", part.__name__, traceback.format_exc()[-1500:])
