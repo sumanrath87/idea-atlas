@@ -1,0 +1,11 @@
+
+== Census ACS 2019-2023 table-based summary file ==
+  b19013 200 17884943
+   school-district rows 13387 columns ['B19013_E001', 'LEAID', 'sdtype']
+  b19125 200 17591194
+   school-district rows 13387 columns ['B19125_E001', 'B19125_E002', 'LEAID', 'sdtype']
+  b15003 200 92129874
+   school-district rows 13387 columns ['B15003_E001', 'B15003_E002', 'B15003_E022', 'B15003_E023', 'B15003_E024', 'B15003_E025', 'LEAID', 'sdtype']
+  b17010 200 140562452
+   school-district rows 13387 columns ['B17010_E001', 'B17010_E002', 'LEAID', 'sdtype']
+  saved census_acs5_2023_sd.csv.gz (15031, 13)
