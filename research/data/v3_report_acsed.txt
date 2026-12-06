@@ -1,0 +1,23 @@
+
+== ACS-ED (ArcGIS Online search) ==
+    ACS-ED 2013-2017 Total Population: Social Characteristics (DP02) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/0
+    ACS-ED 2014-2018 Total Population: Economic Characteristics (DP03) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/9
+    ACS-ED 2013-2017 Children-Enrolled Public: Social Characteristics (CDP02) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/1
+    ACS-ED 2014-2018 Total Population: Social Characteristics (DP02) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/8
+    ACS-ED 2014-2018 Children-Enrolled Public: Demographic Characteristics (CDP05) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/7
+    ACS-ED 2013-2017 Children-Enrolled Public: Housing Characteristics (CDP04) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/5
+    ACS-ED 2013-2017 Total Population: Demographic Characteristics (DP05) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/11
+    ACS-ED 2013-2017 Children-Enrolled Public: Economic Characteristics (CDP03) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/3
+    ACS-ED 2014-2018 Children-Enrolled Public: Social Characteristics (CDP02) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/1
+    ACS-ED 2014-2018 Children-Enrolled Public: Housing Characteristics (CDP04) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/5
+    ACS-ED 2013-2017 Children-Enrolled Public: Demographic Characteristics (CDP05) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/7
+    ACS-ED 2014-2018 Total Population: Demographic Characteristics (DP05) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/11
+    ACS-ED 2013-2017 Total Population: Economic Characteristics (DP03) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/9
+    ACS-ED 2014-2018 Total Population: Housing Characteristics (DP04) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/10
+    ACS-ED 2013-2017 Total Population: Housing Characteristics (DP04) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1317/MapServer/10
+    ACS-ED Maps | Web Mapping Application | https://nces.ed.gov/programs/maped/ACSMaps/
+    ACS-ED 2014-2018 Children-Enrolled Public: Economic Characteristics (CDP03) | Feature Service | https://nces.ed.gov/opengis/rest/services/Social_Economic/ACS_OpenData_1418/MapServer/3
+  latest vintage ends 2018
+    saved acsed_2014_2018_DP03_Total_Population.csv.gz (13315, 444) first columns: ['DP03_1E', 'DP03_1EM', 'DP03_2E', 'DP03_2EM', 'DP03_2P', 'DP03_2PM', 'DP03_3E', 'DP03_3EM', 'DP03_3P', 'DP03_3PM', 'DP03_4E', 'DP03_4EM', 'DP03_4P', 'DP03_4PM', 'DP03_5E']
+    saved acsed_2014_2018_DP02_Total_Population.csv.gz (13315, 548) first columns: ['DP02_1E', 'DP02_1EM', 'DP02_2E', 'DP02_2EM', 'DP02_2P', 'DP02_2PM', 'DP02_3E', 'DP02_3EM', 'DP02_3P', 'DP02_3PM', 'DP02_4E', 'DP02_4EM', 'DP02_4P', 'DP02_4PM', 'DP02_5E']
+    saved acsed_2014_2018_CDP03_Children_Enrolled_Public.csv.gz (13315, 210) first columns: ['CDP03_1E', 'CDP03_1EM', 'CDP03_2E', 'CDP03_2EM', 'CDP03_2P', 'CDP03_2PM', 'CDP03_3E', 'CDP03_3EM', 'CDP03_4E', 'CDP03_4EM', 'CDP03_4P', 'CDP03_4PM', 'CDP03_5E', 'CDP03_5EM', 'CDP03_6E']
