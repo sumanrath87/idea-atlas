@@ -22,11 +22,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas requests openpyxl
-      - run: python research/v3_extract.py
+      - run: python research/v3_extract.py census
       - name: Save the files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in research/data/v3_report.txt research/data/acsed_*.csv.gz research/data/edge_lea_locale.csv.gz research/data/ccd_sch_lunch.csv.gz; do [ -f "$f" ] && git add "$f"; done
+          for f in research/data/v3_report.txt research/data/acsed_*.csv.gz research/data/edge_lea_locale.csv.gz research/data/ccd_sch_lunch.csv.gz research/data/census_acs5_sd.csv.gz research/data/v3_report_*.txt; do [ -f "$f" ] && git add "$f"; done
           git commit -m "Research: ACS-ED, EDGE locale and CCD lunch files" || exit 0
           git pull --rebase && git push

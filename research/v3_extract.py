@@ -134,7 +134,29 @@ def ccd_lunch():
         return
     raise RuntimeError("no CCD school lunch file found")
 
-for part in (acsed, edge_locale, ccd_lunch):
+
+# ---------------- 4. Census ACS 2019-2023 5-year, school district geography ----------------
+def census_acs():
+    log("\n== Census ACS 5-year by school district ==")
+    vars_ = ["NAME", "B19013_001E", "B19125_002E", "B15003_001E", "B15003_022E", "B15003_023E", "B15003_024E", "B15003_025E"]
+    for yr in ("2023", "2022"):
+        frames = []
+        for geo in ("school district (unified)", "school district (elementary)", "school district (secondary)"):
+            r = get(f"https://api.census.gov/data/{yr}/acs/acs5", params={"get": ",".join(vars_), "for": f"{geo}:*", "in": "state:*"}, timeout=300)
+            log(" ", yr, geo, r.status_code, len(r.content))
+            if r.status_code != 200: log("   ", r.text[:300]); break
+            js = r.json(); df = pd.DataFrame(js[1:], columns=js[0])
+            code = [c for c in df.columns if c.startswith("school district")][0]
+            df["LEAID"] = df["state"] + df[code]; df["geo"] = geo.split("(")[1].rstrip(")")
+            frames.append(df.drop(columns=[code]))
+        if len(frames) == 3:
+            out = pd.concat(frames, ignore_index=True); out["acs_year"] = yr
+            out.to_csv(OUT / "census_acs5_sd.csv.gz", index=False)
+            log("  saved census_acs5_sd.csv.gz", out.shape, out.geo.value_counts().to_dict()); return
+    raise RuntimeError("Census API failed")
+
+PARTS = {"acsed": acsed, "edge": edge_locale, "lunch": ccd_lunch, "census": census_acs}
+for part in [PARTS[a] for a in sys.argv[1:]] or PARTS.values():
     try: part()
     except Exception: log("PART FAILED", part.__name__, traceback.format_exc()[-1500:])
-(OUT / "v3_report.txt").write_text("\n".join(LOG))
+(OUT / ("v3_report_" + "_".join(sys.argv[1:]) + ".txt" if sys.argv[1:] else "v3_report.txt")).write_text("\n".join(LOG))
