@@ -1,0 +1,38 @@
+
+== ACS-ED ==
+  catalog ACS-ED Total Population Economic Characteristics DP03 404
+  catalog ACS-ED Parents Economic Characteristics 404
+  catalog ACS-ED Parents Social Characteristics 404
+  catalog ACS-ED Total Population Social Characteristics DP02 404
+  catalog ACS-ED 2019-2023 404
+  catalog ACS-ED 2018-2022 404
+  ACS-ED titles found: 0
+PART FAILED acsed Traceback (most recent call last):
+  File "/home/runner/work/idea-atlas/idea-atlas/research/v3_extract.py", line 148, in <module>
+    try: part()
+         ^^^^^^
+  File "/home/runner/work/idea-atlas/idea-atlas/research/v3_extract.py", line 58, in acsed
+    if not cands: raise RuntimeError("no ACS-ED titles parsed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: no ACS-ED titles parsed
+
+
+== EDGE locale ==
+  https://nces.ed.gov/programs/edge/data/EDGE_GEOCODE_PUBLICLEA_2324.zip 200 8274608
+  zip members: ['EDGE_GEOCODE_PUBLICLEA_2324/EDGE_GEOCODE_PUBLICLEA_2324.TXT', 'EDGE_GEOCODE_PUBLICLEA_2324/EDGE_GEOCODE_PUBLICLEA_2324.xlsx', 'EDGE_GEOCODE_PUBLICLEA_2324/Shapefiles_LEA/EDGE_GEOCODE_PUBLICLEA_2324.dbf']
+  read EDGE_GEOCODE_PUBLICLEA_2324/EDGE_GEOCODE_PUBLICLEA_2324.TXT (19636, 3) ['0100002|Alabama Youth Services|01|1000 Industrial School Road|Mt Meigs|AL|36057|01|01101|Montgomery County|32.376397|-86.084642|33860|Montgomery', ' AL|1|388|Montgomery-Selma', ' AL|0102|01075|01025|2023-2024|41|-2|-2|-2|-2|-2|-2|-2|-2|-2|-2|-2|-2']
+  saved edge_lea_locale.csv.gz (19636, 0) year 2324
+
+== CCD school lunch 2023-24 ==
+  api 0/6/0/8/0/0 200 5429 []
+  api 0/4/0/8/0/0 200 5429 []
+  api 0/6/0/0/0/0 200 5429 []
+  api 0/7/0/8/0/0 200 5429 []
+  api 0/6/38/8/0/0 200 5429 []
+  api 0/3/0/8/0/0 200 5429 []
+  https://nces.ed.gov/ccd/Data/zip/ccd_sch_033_2324_l_1a_073124.zip 200 14147498
+  zip members: ['ccd_sch_033_2324_l_1a_073124.csv']
+  read ccd_sch_033_2324_l_1a_073124.csv (468060, 17) ['SCHOOL_YEAR', 'FIPST', 'STATENAME', 'ST', 'SCH_NAME', 'STATE_AGENCY_NO', 'UNION', 'ST_LEAID', 'LEAID', 'ST_SCHID', 'NCESSCH', 'SCHID', 'DATA_GROUP', 'LUNCH_PROGRAM', 'STUDENT_COUNT', 'TOTAL_INDICATOR', 'DMS_FLAG']
+  saved ccd_sch_lunch.csv.gz (280836, 8)
+  programs: {'Free lunch qualified': 93612, 'Reduced-price lunch qualified': 93612, 'No Category Codes': 93612}
+  groups: {'Free and Reduced-price Lunch Table': 280836}
