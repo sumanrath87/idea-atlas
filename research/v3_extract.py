@@ -36,64 +36,54 @@ def read_table_from_zip(content, prefer=None):
 
 # ---------------- 1. ACS-ED district tables via data.gov catalog ----------------
 def acsed():
-    log("\n== ACS-ED ==")
-    api = "https://catalog.data.gov/api/3/action/package_search"
-    seen = {}
-    for q in ["ACS-ED Total Population Economic Characteristics DP03",
-              "ACS-ED Parents Economic Characteristics", "ACS-ED Parents Social Characteristics",
-              "ACS-ED Total Population Social Characteristics DP02", "ACS-ED 2019-2023", "ACS-ED 2018-2022"]:
-        for start in (0, 100):
-            r = get(api, params={"q": q, "rows": 100, "start": start}, timeout=60)
-            if r.status_code != 200: log("  catalog", q, r.status_code); break
-            res = r.json()["result"]["results"]
-            for p in res:
-                seen[p["title"]] = p
-            if len(res) < 100: break
-    titles = sorted(t for t in seen if t.startswith("ACS-ED"))
-    log("  ACS-ED titles found:", len(titles))
-    for t in titles: log("   ", t)
-    # vintage and table code
+    log("\n== ACS-ED (ArcGIS Online search) ==")
+    items = {}
+    for q in ['ACS-ED DP03', 'ACS-ED PDP03', 'ACS-ED PDP02', 'ACS-ED DP02', 'ACS-ED Economic Characteristics', 'ACS-ED Parents']:
+        for startn in (1, 101, 201):
+            r = get("https://www.arcgis.com/sharing/rest/search",
+                    params={"q": q + ' type:"Feature Service"', "num": 100, "start": startn, "f": "json"}, timeout=60)
+            js = r.json(); res = js.get("results", [])
+            for it in res:
+                items[it["id"]] = it
+            if js.get("nextStart", -1) == -1 or not res: break
     rx = re.compile(r"ACS-ED (\d{4})-(\d{4}) (.+?): (\w+) Characteristics \((\w+)\)")
-    cands = [(m, seen[t]) for t in titles if (m := rx.match(t))]
-    if not cands: raise RuntimeError("no ACS-ED titles parsed")
+    cands = []
+    for it in items.values():
+        m = rx.match(it.get("title", ""))
+        log("   ", it.get("title"), "|", it.get("owner"), "|", it.get("url"))
+        if m and it.get("url"): cands.append((m, it))
+    if not cands: raise RuntimeError("no ACS-ED services parsed")
     last = max(int(m.group(2)) for m, _ in cands)
+    log("  latest vintage ends", last)
     want = {"DP03", "DP02", "PDP03", "PDP02", "CDP03"}
-    for m, p in cands:
-        if int(m.group(2)) != last or m.group(5) not in want: continue
-        code = m.group(5); pop = re.sub(r"\W+", "_", m.group(3))
-        tag = f"acsed_{m.group(1)}_{m.group(2)}_{code}_{pop}"
-        dists = p.get("resources", [])
-        csvs = [d["url"] for d in dists if (d.get("format") or "").upper() == "CSV" and d.get("url")]
-        rest = [d["url"] for d in dists if "FeatureServer" in (d.get("url") or "") or "MapServer" in (d.get("url") or "")]
-        log(f"  {p['title']}\n    csv: {csvs}\n    rest: {rest}")
-        df = None
-        for u in csvs:
-            for attempt in range(12):
-                try:
-                    r = get(u, timeout=300)
-                    ct = r.headers.get("content-type", "")
-                    if r.status_code == 200 and ("csv" in ct or r.content[:200].count(b",") > 5):
-                        df = pd.read_csv(io.BytesIO(r.content), dtype=str, keep_default_na=False, encoding="utf-8-sig"); break
-                    log("    csv status", r.status_code, ct[:40]); time.sleep(15)
-                except Exception as e:
-                    log("    csv error", e); time.sleep(15)
-            if df is not None: break
-        if df is None and rest:
-            base = rest[0].rstrip("/")
-            if not re.search(r"/\d+$", base): base += "/0"
+    done = set()
+    for m, it in cands:
+        code = m.group(5)
+        if int(m.group(2)) != last or code not in want: continue
+        pop = re.sub(r"\W+", "_", m.group(3)); tag = f"acsed_{m.group(1)}_{m.group(2)}_{code}_{pop}"
+        if tag in done: continue
+        base = it["url"].rstrip("/")
+        try:
+            meta = get(base, params={"f": "json"}, timeout=60).json()
+            lyr = (meta.get("layers") or [{"id": 0}])[0]["id"]
+            if re.search(r"/\d+$", base): lyrurl = base
+            else: lyrurl = f"{base}/{lyr}"
             rows, off = [], 0
             while True:
-                r = get(base + "/query", params={"where": "1=1", "outFields": "*", "returnGeometry": "false",
-                                                 "f": "json", "resultOffset": off, "resultRecordCount": 2000}, timeout=120)
-                feats = r.json().get("features", [])
+                r = get(lyrurl + "/query", params={"where": "1=1", "outFields": "*", "returnGeometry": "false",
+                                                   "f": "json", "resultOffset": off, "resultRecordCount": 1000}, timeout=180)
+                js = r.json()
+                if "error" in js: raise RuntimeError(str(js["error"])[:300])
+                feats = js.get("features", [])
                 rows += [f["attributes"] for f in feats]
-                if len(feats) < 2000: break
-                off += 2000
+                if not feats or (len(feats) < 1000 and not js.get("exceededTransferLimit")): break
+                off += len(feats)
             df = pd.DataFrame(rows).astype(str)
-        if df is None: log("    FAILED", tag); continue
-        df = df[[c for c in df.columns if c.lower() not in ("shape", "geometry", "the_geom")]]
-        df.to_csv(OUT / f"{tag}.csv.gz", index=False)
-        log(f"    saved {tag}.csv.gz", df.shape, "columns:", list(df.columns)[:12])
+            df = df[[c for c in df.columns if not c.lower().startswith("shape")]]
+            df.to_csv(OUT / f"{tag}.csv.gz", index=False); done.add(tag)
+            log(f"    saved {tag}.csv.gz", df.shape, "first columns:", list(df.columns)[:15])
+        except Exception as e:
+            log("    FAILED", tag, e)
 
 # ---------------- 2. EDGE locale for each school district ----------------
 def edge_locale():
@@ -103,7 +93,7 @@ def edge_locale():
                   f"https://nces.ed.gov/programs/edge/data/EDGE_GEOCODE_PUBLICLEA_{yy}_1.zip"):
             r = get(u); log(" ", u, r.status_code, len(r.content))
             if r.status_code != 200 or not r.content.startswith(b"PK"): continue
-            df, n = read_table_from_zip(r.content, prefer=r"\.(csv|txt|xlsx)$")
+            df, n = read_table_from_zip(r.content, prefer=r"\.xlsx$")
             log("  read", n, df.shape, list(df.columns))
             keep = [c for c in df.columns if c.upper() in ("LEAID", "NAME", "STFIP", "LOCALE", "CNTY", "NMCNTY", "LAT", "LON", "SCHOOLYEAR")]
             df[keep].to_csv(OUT / "edge_lea_locale.csv.gz", index=False)
