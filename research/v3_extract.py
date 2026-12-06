@@ -141,15 +141,23 @@ def census_acs():
     vars_ = ["NAME", "B19013_001E", "B19125_002E", "B15003_001E", "B15003_022E", "B15003_023E", "B15003_024E", "B15003_025E"]
     for yr in ("2023", "2022"):
         frames = []
+        fips = ["01","02","04","05","06","08","09","10","11","12","13","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","44","45","46","47","48","49","50","51","53","54","55","56"]
+        ok_geo = 0
         for geo in ("school district (unified)", "school district (elementary)", "school district (secondary)"):
-            r = get(f"https://api.census.gov/data/{yr}/acs/acs5", params={"get": ",".join(vars_), "for": f"{geo}:*", "in": "state:*"}, timeout=300)
-            log(" ", yr, geo, r.status_code, len(r.content))
-            if r.status_code != 200: log("   ", r.text[:300]); break
-            js = r.json(); df = pd.DataFrame(js[1:], columns=js[0])
-            code = [c for c in df.columns if c.startswith("school district")][0]
-            df["LEAID"] = df["state"] + df[code]; df["geo"] = geo.split("(")[1].rstrip(")")
-            frames.append(df.drop(columns=[code]))
-        if len(frames) == 3:
+            got = 0
+            for st in fips:
+                url = f"https://api.census.gov/data/{yr}/acs/acs5?get={','.join(vars_)}&for={geo.replace(' ', '%20')}:*&in=state:{st}"
+                r = get(url, timeout=120)
+                if r.status_code == 204: continue
+                if r.status_code != 200 or not r.text.lstrip().startswith("["):
+                    log("  ", yr, geo, st, r.status_code, r.text[:200].replace("\n", " ")); continue
+                js = r.json(); df = pd.DataFrame(js[1:], columns=js[0])
+                code = [c for c in df.columns if c.startswith("school district")][0]
+                df["LEAID"] = df["state"] + df[code]; df["geo"] = geo.split("(")[1].rstrip(")")
+                frames.append(df.drop(columns=[code])); got += len(df)
+                time.sleep(0.3)
+            log(" ", yr, geo, "districts", got); ok_geo += got > 0
+        if ok_geo >= 2:
             out = pd.concat(frames, ignore_index=True); out["acs_year"] = yr
             out.to_csv(OUT / "census_acs5_sd.csv.gz", index=False)
             log("  saved census_acs5_sd.csv.gz", out.shape, out.geo.value_counts().to_dict()); return
