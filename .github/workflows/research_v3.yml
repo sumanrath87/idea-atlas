@@ -1,0 +1,32 @@
+name: Research extract - income, locale and school lunch files
+
+# Downloads public ACS-ED district tables, EDGE district locale codes and CCD 2023-24 school lunch
+# counts for version 3 of the 504 and district wealth study. Commits files under research/data/.
+# Nothing is published to the site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/research_v3.yml", "research/v3_extract.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests openpyxl
+      - run: python research/v3_extract.py
+      - name: Save the files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in research/data/v3_report.txt research/data/acsed_*.csv.gz research/data/edge_lea_locale.csv.gz research/data/ccd_sch_lunch.csv.gz; do [ -f "$f" ] && git add "$f"; done
+          git commit -m "Research: ACS-ED, EDGE locale and CCD lunch files" || exit 0
+          git pull --rebase && git push
