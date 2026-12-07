@@ -1190,3 +1190,8 @@ ul.mtg-orgs li::before { content: ""; position: absolute; left: 0; top: .62em; w
 .copy-code pre { margin: .5rem 0 .25rem; padding: .9rem 1rem; background: var(--wash); border: 1px solid var(--rule); border-radius: var(--radius); overflow-x: auto; max-width: 100%; }
 .copy-code code { font-size: .9rem; white-space: pre; }
 .copy-code .row { align-items: center; }
+
+/* Section 504: district beside districts of similar poverty (s504_section.py) */
+.s504-fig { margin: .6rem 0 0; }
+.s504-fig .hint { margin-top: .5rem; max-width: var(--measure); }
+.s504-svg text { font-family: Manrope, "Manrope Fallback", system-ui, sans-serif; }

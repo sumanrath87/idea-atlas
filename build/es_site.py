@@ -368,7 +368,9 @@ def district_es(r, cd: dict, st_med, *, BASE, page, fmt, STATUS, pd, VERSION, AT
 <p class="howto">Cada tema comienza con palabras sencillas y un gráfico. Las preguntas como <em>¿Qué es la mediana?</em> abren una explicación breve.
 Todas las cifras y tablas detalladas están en la <a href="{en}" hreflang="en">página en inglés</a>.</p>
 {sec("Quiénes reciben servicios", "s-who", state_note, ["id_rate", "pct_504"], ("typical", "504", "categories"),
-     extra=ot("i", "Estudiantes con IEP por cada 100 inscritos", "Aproximadamente {va} de cada 100 estudiantes tenían un IEP en {a}, comparado con aproximadamente {vb} en {b}.", sy),
+     extra=ot("i", "Estudiantes con IEP por cada 100 inscritos", "Aproximadamente {va} de cada 100 estudiantes tenían un IEP en {a}, comparado con aproximadamente {vb} en {b}.", sy)
+     + ot("f", "Estudiantes con plan de la Sección 504 por cada 100 inscritos", "Aproximadamente {va} de cada 100 estudiantes tenían un plan de la Sección 504 en {a}, comparado con aproximadamente {vb} en {b}.", sy).replace('<h3 class="ot-h">A lo largo del tiempo</h3>', '<h3 class="ot-h">Planes de la Sección 504 a lo largo del tiempo</h3>', 1)
+     + __import__("s504_section").section(r.leaid, "es", r, state),
      src="conteo de niños de IDEA Parte B por distrito, 2024–25; Common Core of Data, 2024–25; Civil Rights Data Collection, 2023–24")}
 {__import__('schools_section').el_section(r.leaid, 'es', r.state, state, BASE + 'es/')}
 {sec("Dónde aprenden", "s-where", "<p>Estudiantes con IEP en edad escolar, 2024–25.</p>", ["env_80plus", "env_lt40", "env_separate"], ("settings",),

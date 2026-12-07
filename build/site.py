@@ -523,6 +523,7 @@ def main() -> int:
     __import__("schools_section").load(dict(zip(d.leaid, d.state)), nice_name)
     __import__("preschool_section").load(dict(zip(d.leaid, d.state)))
     __import__("ceis_section").load(dict(zip(d.leaid, d.state)))
+    print(f"Section 504 comparison: {__import__('s504_section').load(d):,} districts")
     __import__("meaning").NAMES.update(dict(zip(d.leaid, d.display)))
     _mg = __import__("meaning")
     for _k in ("id_rate", "env_80plus", "grad_regular", "oos_idea", "child_poverty"):
@@ -642,9 +643,11 @@ def main() -> int:
     if tp.exists():
         import gzip, zipfile
         tr_all = json.loads(gzip.open(tp).read())
+        for _lid, _ys in __import__("s504_section").history().items():
+            tr_all.setdefault(_lid, {})["f"] = _ys
         lines = ["leaid,measure,year,value"]
         nm = {"i": "students_with_ieps_per_100_enrolled (fall year)", "s": "current_spending_per_student_2024_dollars (fiscal year)", "p": "children_5_17_in_poverty_per_100 (estimate year)",
-              "d": "out_of_school_suspension_students_with_ieps_per_100 (fall year)", "n": "out_of_school_suspension_students_without_disabilities_per_100 (fall year)"}
+              "d": "out_of_school_suspension_students_with_ieps_per_100 (fall year)", "n": "out_of_school_suspension_students_without_disabilities_per_100 (fall year)", "f": "students_with_section_504_plans_only_per_100_enrolled (fall year)"}
         for lid, ms in sorted(tr_all.items()):
             for k, ys in ms.items():
                 for y, v in sorted(ys.items(), key=lambda kv: int(kv[0])):
@@ -697,6 +700,8 @@ def main() -> int:
     if tpath.exists():
         import gzip
         TRENDS.update(json.loads(gzip.open(tpath).read()))
+    for _lid, _ys in __import__("s504_section").history().items():
+        TRENDS.setdefault(_lid, {})["f"] = _ys
     import disc_hist
     print(f"Discipline history: {disc_hist.load():,} districts")
     gpath = ROOT / "clean" / "output" / "groups.csv.gz"
@@ -1449,6 +1454,10 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
                       "Earlier years: Civil Rights Data Collection, 2009–10 (a sample of about 7,000 districts, with counts rounded to multiples of 5), 2011–12, 2013–14, 2015–16, 2017–18, 2020–21, and 2021–22, summed from schools to the district. 2020–21 was a pandemic year with much remote learning.",
                       "About {va} of every 100 students with IEPs received an out-of-school suspension in {a}, compared with about {vb} in {b}.",
                       comp=("n", r.oos_nodis if str(r.oos_nodis_status) == "ok" else None, "For students without disabilities, it was about {va} in {a} and about {vb} in {b}."))
+    ot_504 = over_time("f", (2023, r.pct_504 if str(r.pct_504_status) == "ok" else None), "Students with Section 504 plans per 100 enrolled", "per100", sy,
+                       "Civil Rights Data Collection, 2017–18, 2020–21, and 2023–24, summed from schools to the district. Students served only under Section 504, not those with IEPs. 2020–21 was a pandemic year with much remote learning.",
+                       "About {va} of every 100 students had a Section 504 plan in {a}, compared with about {vb} in {b}.")
+    ot_504 = (ot_504[0].replace('<h3 class="ot-h">Over time</h3>', '<h3 class="ot-h">Section 504 plans over time</h3>', 1), ot_504[1])
     ot_pv = over_time("p", (2024, r.child_poverty if str(r.child_poverty_status) == "ok" else None), "Children ages 5 to 17 in poverty, per 100", "per100", str,
                       "Earlier years: Census Bureau Small Area Income and Poverty Estimates, 2003 onward.",
                       "About {va} of every 100 children in the district's area lived in poverty in {a}, and about {vb} in {b}.")
@@ -1510,7 +1519,7 @@ def district_page(r, st_med, nat_med, kids_of, by_id, dr=None, tr=None) -> str:
 <a class="button" href="{BASE}meeting/?id={r.leaid}">Open the meeting companion</a></aside>
 {glance_html}
 {howto}
-{sec("Who is served", state_note, ["id_rate", "pct_504"], ["idea_cc", "ccd", "crdc"], "s-who", "per 100 students enrolled", full_who(dr) + grp_block("iep", cd), ("typical", "504", "categories"), trend=ot_iep, more=chart("cats", "Students with IEPs by federal category, per 100 school-age students with IEPs") + detail_table(*cats_args))}
+{sec("Who is served", state_note, ["id_rate", "pct_504"], ["idea_cc", "ccd", "crdc"], "s-who", "per 100 students enrolled", full_who(dr) + grp_block("iep", cd), ("typical", "504", "categories"), trend=(ot_iep[0] + ot_504[0] + __import__("s504_section").section(r.leaid, "en", r, st_name), ot_iep[1] + ot_504[1]), more=chart("cats", "Students with IEPs by federal category, per 100 school-age students with IEPs") + detail_table(*cats_args))}
 {__import__('schools_section').el_section(r.leaid, 'en', r.state, st_name, BASE)}
 {sec("Where students learn", "<p>School-age students with IEPs, 2024–25.</p>", ["env_80plus", "env_lt40", "env_separate"], ["idea_env"], "s-where", "per 100 students with IEPs, ages 5 to 21", full_where(dr), ("settings",), pic=chart("settings", "Time in a general class, school-age students with IEPs"), pic2=rng(["env_80plus", "env_lt40", "env_separate"]))}
 {__import__('preschool_section').section(r.leaid, 'en', r.state, st_name, BASE)}
