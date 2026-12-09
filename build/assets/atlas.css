@@ -1190,3 +1190,26 @@ ul.mtg-orgs li::before { content: ""; position: absolute; left: 0; top: .62em; w
 .copy-code pre { margin: .5rem 0 .25rem; padding: .9rem 1rem; background: var(--wash); border: 1px solid var(--rule); border-radius: var(--radius); overflow-x: auto; max-width: 100%; }
 .copy-code code { font-size: .9rem; white-space: pre; }
 .copy-code .row { align-items: center; }
+
+/* Significant disproportionality over time: year strip (hidden from screen readers; the table says the same) */
+.sd-vis { margin: .6rem 0 .8rem; }
+.sd-scroll { overflow-x: auto; }
+svg.sd-strip { display: block; max-width: none; }
+svg.sd-strip .ax { font-size: 11px; fill: var(--ink-2); }
+svg.sd-strip .sd-yes { fill: var(--accent); }
+svg.sd-strip .sd-no { fill: var(--panel); stroke: var(--accent); stroke-width: 1.5; }
+svg.sd-strip .sd-none { stroke: var(--muted); stroke-width: 1; }
+svg.sd-strip .sd-hl { stroke: var(--muted); stroke-width: 1.4; }
+svg.sd-strip .sd-gap { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+svg.sd-strip .sd-rule { stroke: var(--gold); stroke-width: 2; }
+ul.sd-key { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; padding: 0; margin: .35rem 0 0; font-size: .84rem; color: var(--ink-2); }
+ul.sd-key li { display: flex; align-items: center; gap: .4rem; }
+.sd-k { width: 14px; height: 14px; border-radius: 3px; display: inline-block; box-sizing: border-box; }
+.sd-k-yes { background: var(--accent); }
+.sd-k-no { background: var(--panel); border: 1.5px solid var(--accent); }
+.sd-k-none { border: 1px solid var(--muted); background: repeating-linear-gradient(45deg, var(--muted) 0 1.4px, transparent 1.4px 4px); }
+.sd-k-gap { border: 1.2px dashed var(--muted); }
+.sd-k-rule { width: 3px; border-radius: 0; background: var(--gold); }
+.sd-cap { font-size: .82rem; color: var(--ink-2); margin: .2rem 0 0; }
+@media (forced-colors: active) { svg.sd-strip, .sd-k { forced-color-adjust: none; } }
+@media print { .sd-scroll { overflow: visible; } }

@@ -39,7 +39,7 @@ def sy(y: int) -> str:
 
 def line_chart(series: list[dict], *, ymax: float | None = None, unit: str = "", w: int = 720, h: int = 320,
                xmin: int | None = None, xmax: int | None = None, marks: list[tuple[int, str]] | None = None,
-               ticks: list[float] | None = None, gap_years: int = 3, ylab: str = "sy") -> str:
+               ticks: list[float] | None = None, gap_years: int = 3, ylab: str = "sy", dec: int = 1) -> str:
     """Static SVG line chart. series: [{label, color, points: {year: value}}]. Lines break across gaps longer than
     gap_years (drawn dashed), so missing years are never hidden. Labels sit at the end of each line."""
     L, R, T, B = 48, 190, 14, 34
@@ -48,7 +48,7 @@ def line_chart(series: list[dict], *, ymax: float | None = None, unit: str = "",
     vmax = ymax or max(v for s in series for v in s["points"].values()) * 1.1
     X = lambda y: L + (w - L - R) * (y - x0) / max(1, x1 - x0)
     Y = lambda v: T + (h - T - B) * (1 - v / vmax)
-    geo = {"yl": ylab, "x0": x0, "x1": x1, "vmax": vmax, "L": L, "R": R, "T": T, "B": B, "w": w, "h": h, "unit": unit,
+    geo = {"yl": ylab, "x0": x0, "x1": x1, "vmax": vmax, "L": L, "R": R, "T": T, "B": B, "w": w, "h": h, "unit": unit, "dec": dec,
            "series": [{"label": s_["label"], "pts": [[y, round(v, 1)] for y, v in sorted(s_["points"].items())]} for s_ in series]}
     out = [f'<svg viewBox="0 0 {w} {h}" class="hchart" aria-hidden="true" focusable="false" data-geo="{E(json.dumps(geo, separators=(",", ":"), ensure_ascii=False))}">']
     tks = ticks or [vmax * i / 4 for i in range(5)]
@@ -83,7 +83,7 @@ def line_chart(series: list[dict], *, ymax: float | None = None, unit: str = "",
         lone = {seg[0][0] for seg in segs if len(seg) == 1} | ({p[0] for p in pts} if len(pts) <= 8 else set())
         for y, v in pts:
             if y in lone:
-                out.append(f'<circle cx="{X(y):.1f}" cy="{Y(v):.1f}" r="3" fill="{s["color"]}" stroke="{PAPER}" stroke-width="1.5"><title>{E(s["label"])}, {sy(y)}: {v:,.1f}{unit}</title></circle>')
+                out.append(f'<circle cx="{X(y):.1f}" cy="{Y(v):.1f}" r="3" fill="{s["color"]}" stroke="{PAPER}" stroke-width="1.5"><title>{E(s["label"])}, {sy(y)}: {v:,.{dec}f}{unit}</title></circle>')
         out.append("</g>")
         ly, lv = pts[-1]
         ends.append([Y(lv), s, lv, si])
@@ -92,7 +92,7 @@ def line_chart(series: list[dict], *, ymax: float | None = None, unit: str = "",
         if ends[i][0] - ends[i - 1][0] < 15:
             ends[i][0] = ends[i - 1][0] + 15
     for yy, s, lv, si in ends:
-        val = f"{lv:,.1f}{unit}"
+        val = f"{lv:,.{dec}f}{unit}"
         out.append(f'<text x="{w - R + 8}" y="{yy + 4:.1f}" class="el" data-s="{si}"><tspan class="ev" fill="{INK}">{E(val)}</tspan>'
                    f'<tspan dx="6" fill="{INK2}">{E(s["label"])}</tspan></text>')
     out.append("</svg>")
@@ -318,13 +318,14 @@ def render(page, explain, BASE: str, sources_note: str = "") -> str:
   <p class="source">Source: Digest of Education Statistics, tables 204.70 and 203.20. State shares divide students served by fall public school enrollment.</p>
 </section>"""
 
+    sd = __import__("ceis_history").national_section("en", line_chart, table, numbers, ACCENT, key)   # "" without build/history/ceis_hist.json.gz
     tl = "".join(f'<li><span class="tl-y">{E(lab)}</span><span class="tl-t">{E(txt)}</span></li>' for _, lab, txt in MILESTONES)
     body = f"""
 <h1>Fifty years of special education</h1>
 <p class="lede">How the number of students served, the kinds of disabilities, time in general classes, and graduation have changed since the law was passed in 1975.</p>
 <nav aria-label="On this page" class="toc"><ul>
 <li><a href="#h-time">A short timeline</a></li><li><a href="#h-many">How many students are served</a></li><li><a href="#h-which">Which disabilities</a></li>
-<li><a href="#h-where">Time in general classes</a></li><li><a href="#h-leave">Leaving school</a></li><li><a href="#h-state">Your state over time</a></li></ul></nav>
+<li><a href="#h-where">Time in general classes</a></li><li><a href="#h-leave">Leaving school</a></li><li><a href="#h-state">Your state over time</a></li>{'<li><a href="#h-sd">Significant disproportionality</a></li>' if sd else ''}</ul></nav>
 <div class="page-tools"><button type="button" data-print>Print this page</button><button type="button" data-expand>Show all detail</button></div>
 <section aria-labelledby="h-time">
   <h2 id="h-time">A short timeline</h2>
@@ -332,7 +333,7 @@ def render(page, explain, BASE: str, sources_note: str = "") -> str:
   {timeline([(str(a), c) for a, _, c in MILESTONES], year_facts(nat, "en"), "en")}
   <ol class="timeline">{tl}</ol>
 </section>
-{sec1}{sec2}{sec3}{sec4}{sec5}
+{sec1}{sec2}{sec3}{sec4}{sec5}{sd}
 <section aria-labelledby="h-about">
   <h2 id="h-about">About these figures</h2>
   <p>National and state figures come from the Digest of Education Statistics, which gathers the counts states report each year.
@@ -470,6 +471,7 @@ def render_es(page, explain, BASE: str, state_es: dict) -> str:
   {tmpl}
   <p class="source">Fuente: Digest of Education Statistics, tablas 204.70 y 203.20.</p>
 </section>
+{__import__("ceis_history").national_section("es", line_chart, table, numbers, ACCENT, key)}
 <section aria-labelledby="h-about">
   <h2 id="h-about">Sobre estas cifras</h2>
   <p>Las cifras nacionales y estatales vienen del Digest of Education Statistics, que reúne los conteos que los estados informan cada año. Las reglas de conteo, los nombres de las categorías

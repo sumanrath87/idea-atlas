@@ -141,11 +141,11 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
     if st and st[1] >= 2:
         k, m = st
         if es:
-            s = (f"En {E(st_name)}, {fig(f'{k:,}')} de los {m:,} distritos del archivo federal tuvieron que reservar fondos para CEIS integrales ese año."
-                 if k else f"En {E(st_name)}, ninguno de los {m:,} distritos del archivo federal tuvo que reservar fondos para CEIS integrales ese año.")
+            s = (f"En {E(st_name)}, {fig(f'{k:,}')} de los {m:,} distritos con respuesta en el archivo federal tuvieron que reservar fondos para CEIS integrales ese año."
+                 if k else f"En {E(st_name)}, ninguno de los {m:,} distritos con respuesta en el archivo federal tuvo que reservar fondos para CEIS integrales ese año.")
         else:
-            s = (f"In {E(st_name)}, {fig(f'{k:,}')} of the {m:,} districts in the federal file {'was' if k == 1 else 'were'} required to set aside funds for comprehensive CEIS that year."
-                 if k else f"In {E(st_name)}, none of the {m:,} districts in the federal file were required to set aside funds for comprehensive CEIS that year.")
+            s = (f"In {E(st_name)}, {fig(f'{k:,}')} of the {m:,} districts with an answer in the federal file {'was' if k == 1 else 'were'} required to set aside funds for comprehensive CEIS that year."
+                 if k else f"In {E(st_name)}, none of the {m:,} districts with an answer in the federal file were required to set aside funds for comprehensive CEIS that year.")
         if k and m >= 10:
             s += (f" Es decir, alrededor de {round(100 * k / m):,} de cada 100 distritos." if es else f" In other words, about {round(100 * k / m):,} of every 100 districts.")
         lines.append(s)
@@ -174,8 +174,9 @@ def section(leaid: str, lang: str, state: str, st_name: str, base: str) -> str:
                f'<a href="{base}methods/#sources">About the sources</a></p>')
         fb = f'<a href="{base}methods/#words">What these words mean</a>'
     exp = f'<div class="explainers" data-terms="{" ".join(TERM_KEYS)}"><p class="terms-fallback">{fb}</p></div>'
+    hist = __import__("ceis_history").district_block(leaid, lang)   # "" when build/history/ceis_hist.json.gz is missing
     return (f'<section aria-labelledby="{sid}" class="ceis-sec"><h2 id="{sid}">{E(h2)}</h2>{intro}'
-            f'<ul class="plain">{"".join(f"<li>{x}</li>" for x in lines)}</ul>{exp}{note}{src}</section>')
+            f'<ul class="plain">{"".join(f"<li>{x}</li>" for x in lines)}</ul>{hist}{exp}{note}{src}</section>')
 
 
 def faq(leaid: str, lang: str, name: str) -> tuple[str, str] | None:

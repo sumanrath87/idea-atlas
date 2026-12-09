@@ -854,7 +854,7 @@
     if (years.length < 2) return;
     var X = function (y) { return geo.L + (geo.w - geo.L - geo.R) * (y - geo.x0) / Math.max(1, geo.x1 - geo.x0); };
     var Y = function (v) { return geo.T + (geo.h - geo.T - geo.B) * (1 - v / geo.vmax); };
-    fmtv = fmtv || function (v) { return (+v).toFixed(1); };
+    fmtv = fmtv || function (v) { return geo.dec === 0 ? Math.round(+v).toLocaleString("en-US") : (+v).toFixed(1); };
     var g = svgEl("g", { class: "xhair", visibility: "hidden" }, svg);
     var line = svgEl("line", { y1: geo.T, y2: geo.h - geo.B, class: "xh-line" }, g);
     var dots = svgEl("g", {}, g);

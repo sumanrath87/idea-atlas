@@ -75,10 +75,11 @@ def code_of(c: str) -> str | None:
 # output column -> (EMAPS code, words test)
 WANT = {
     "state": (None, lambda n: n in ("state", "state name", "statename", "state abbreviation", "state abbr") or n.startswith("state name")),
-    "lea_name": ("D", lambda n: ("lea" in n or "esa" in n or "district" in n) and "name" in n),
+    "lea_name": ("D", lambda n: ("lea" in n or "esa" in n or "district" in n or n == "entity name") and "name" in n),
     "leaid": ("E", lambda n: "nces" in n and ("id" in n or "number" in n) and "previous" not in n and "prior" not in n),
     "year": (None, lambda n: n in ("year", "school year", "sy", "data year", "reporting year")),
-    "sd_identification": ("C2A.1", lambda n: "disproportional" in n and "identif" in n and "categor" not in n),
+    "sd_identification": ("C2A.1", lambda n: "disproportional" in n and "categor" not in n
+                          and ("identif" in n or "child with disab" in n or "idwdis" in n)),   # 2023-24: "Reason - Child with disability (IDWDIS)"
     "sd_category": ("C2A.2", lambda n: "disproportional" in n and "categor" in n),
     "sd_placement": ("C2A.3", lambda n: "disproportional" in n and ("placement" in n or "setting" in n)),
     "sd_discipline": ("C2A.4", lambda n: "disproportional" in n and "disciplin" in n),
@@ -87,7 +88,7 @@ WANT = {
                       and not any(w in n for w in ("amount", "identif", "categor", "placement", "setting", "disciplin"))),
     "ceis_voluntary_amount": ("C3B", lambda n: "voluntar" in n and "amount" in n),
     "ceis_voluntary": ("C3A", lambda n: "voluntar" in n and "amount" not in n),
-    "idea_allocation": ("A4", lambda n: "total" in n and "611" in n and "619" in n and "15" not in n.replace("2015", "")),
+    "idea_allocation": ("A4", lambda n: ("total" in n or n.startswith("sum of")) and "611" in n and "619" in n and "15" not in n.replace("2015", "")),
     "moe_reduction_amount": ("B3", lambda n: "reduc" in n and "eligib" not in n and "determin" not in n),
     "children_ceis": ("D2", lambda n: "child" in n and "ceis" in n and "two" not in n and "special education" not in n),
 }
@@ -138,10 +139,12 @@ def clean(p: Path) -> pd.DataFrame:
     year = re.search(r"__(20\d\d-\d\d)", p.name)
     out["year"] = (df[got["year"]].astype(str).str.strip().str.replace(r"^(?:SY\s*)?(20\d\d)\s*-\s*20(\d\d)$", r"\1-\2", regex=True)
                    if "year" in got else (year.group(1) if year else ""))
-    st = df[got["state"]].astype(str).str.strip() if "state" in got else pd.Series([""] * len(df))
+    # "Reporting Year" is the fall year alone (2023 = school year 2023-24) in every file so far
+    out["year"] = out["year"].astype(str).str.replace(r"^(20\d\d)$", lambda m_: f"{m_.group(1)}-{(int(m_.group(1)) + 1) % 100:02d}", regex=True)
+    st = df[got["state"]].fillna("").astype(str).str.strip() if "state" in got else pd.Series([""] * len(df))
     out["state"] = st.map(lambda s: s.upper() if len(s) == 2 and s.isalpha() else STATES.get(s.lower()))
-    ids = df[got["leaid"]].astype(str).str.strip().str.replace(r"\.0$", "", regex=True)
-    ok = ids.str.fullmatch(r"\d{5,7}")   # placeholders such as 12F3456 have no district page
+    ids = df[got["leaid"]].fillna("").astype(str).str.strip().str.replace(r"\.0$", "", regex=True)
+    ok = ids.str.fullmatch(r"\d{5,7}").fillna(False).astype(bool)   # placeholders such as 12F3456 have no district page
     out["leaid"] = ids.where(ok).str.zfill(7)
     out["lea_name"] = df[got["lea_name"]].astype(str).str.strip() if "lea_name" in got else ""
     for k in FLAGS:
