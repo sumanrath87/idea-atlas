@@ -24,10 +24,6 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas requests
       - run: python research/sigdisp_extract.py
-      - name: CRDC by race, 2015-16
-        run: python research/race504_extract.py 2015-16 || echo "2015-16 did not download"
-      - name: CRDC by race, 2021-22
-        run: python research/race504_extract.py 2021-22 || echo "2021-22 did not download"
       - name: Save the files
         run: |
           git config user.name "github-actions[bot]"
