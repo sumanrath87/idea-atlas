@@ -1,11 +1,20 @@
 downloaded https://civilrightsdata.ed.gov/assets/ocr/docs/2011-12-crdc-data.zip (706,971,091 bytes)
-  header not read: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 1-Enrollment/2011-12 Public Use File_SCH_CRDC-collected _Pt 1-Enrollment_$05 - Overall Enrollment.xlsx: File is not a zip file
 2011-12: 93 csv/xlsx files outside LEA folders
-  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-2 - Stud W Dis Receiving one or more i (1).xlsx -> 95,635 schools, 2 columns
-  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-3 - Stud W Dis Receiving only one out- (1).xlsx -> 95,635 schools, 2 columns
-  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-4 - Stud W Dis Receiving more than one out-of (1).xlsx -> 95,635 schools, 2 columns
-  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-5 - Stud W Dis Exp W edu (1).xlsx -> 95,635 schools, 2 columns
-  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-6 - Stud W Dis Exp WO edu (1).xlsx -> 95,635 schools, 2 columns
-disc: saved disc_race_2011-12.csv.gz: 95,635 schools, 10 count columns: M_TOT_IDEA_7_IN_SCH_SUS_DIS F_TOT_IDEA_7_IN_SCH_SUS_DIS M_TOT_IDEA_7_SINGLE_SUS_DIS F_TOT_IDEA_7_SINGLE_SUS_DIS M_TOT_IDEA_7_MULT_SUS_DIS F_TOT_IDEA_7_MULT_SUS_DIS M_TOT_IDEA_7_EXP_SERV_DIS F_TOT_IDEA_7_EXP_SERV_DIS M_TOT_IDEA_7_EXP_NO_SERV_DIS F_TOT_IDEA_7_EXP_NO_SERV_DIS
-  race504: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 1-Enrollment/2011-12 Public Use File_SCH_CRDC-collected _Pt 1-Enrollment_05 - Overall Enrollment.xlsx -> 95,635 schools, 2 columns
-race504: saved race504_2011-12.csv.gz: 95,635 schools, 2 count columns: M_HI_PAC_7_ENROL F_HI_PAC_7_ENROL
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-3 - Stud W Dis Receiving only one out- (1).xlsx -> 95,635 schools, 16 columns
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-4 - Stud W Dis Receiving more than one out-of (1).xlsx -> 95,635 schools, 16 columns
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-5 - Stud W Dis Exp W edu (1).xlsx -> 95,635 schools, 16 columns
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-6 - Stud W Dis Exp WO edu (1).xlsx -> 95,635 schools, 12 columns
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  disc: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 2-Discpline of Students with Disabilities/2011-12 Public Use File_SCH_CRDC-Pt 2_36-7 - Stud W Dis Exp under zero-t (1).xlsx -> 95,635 schools, 16 columns
+disc: saved disc_race_2011-12.csv.gz: 95,635 schools, 76 count columns: SCH_DISCWDIS_SINGOOS_IDEA_AM_M SCH_DISCWDIS_SINGOOS_IDEA_AS_M SCH_DISCWDIS_SINGOOS_IDEA_HI_M SCH_DISCWDIS_SINGOOS_IDEA_BL_M SCH_DISCWDIS_SINGOOS_IDEA_WH_M SCH_DISCWDIS_SINGOOS_IDEA_HP_M SCH_DISCWDIS_SINGOOS_IDEA_TR_M TOT_DISCWDIS_SINGOOS_IDEA_M SCH_DISCWDIS_SINGOOS_IDEA_AM_F SCH_DISCWDIS_SINGOOS_IDEA_AS_F SCH_DISCWDIS_SINGOOS_IDEA_HI_F SCH_DISCWDIS_SINGOOS_IDEA_BL_F SCH_DISCWDIS_SINGOOS_IDEA_WH_F SCH_DISCWDIS_SINGOOS_IDEA_HP_F SCH_DISCWDIS_SINGOOS_IDEA_TR_F TOT_DISCWDIS_SINGOOS_IDEA_F SCH_DISCWDIS_MULTOOS_IDEA_AM_M SCH_DISCWDIS_MULTOOS_IDEA_AS_M SCH_DISCWDIS_MULTOOS_IDEA_HI_M SCH_DISCWDIS_MULT
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  race504: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 1-Enrollment/2011-12 Public Use File_SCH_CRDC-collected _Pt 1-Enrollment_05 - Overall Enrollment.xlsx -> 95,635 schools, 20 columns
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  race504: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 1-Enrollment/2011-12 Public Use File_SCH_CRDC-collected _Pt 1-Enrollment_10-1 - Stud with Dis Served under IDEA Enrollment.xlsx -> 95,635 schools, 14 columns
+  377 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
+  race504: 2011-12 Public Use File/SCH/CRDC-collected data file for schools/Pt 1-Enrollment/2011-12 Public Use File_SCH_CRDC-collected _Pt 1-Enrollment_10-2 - Students with Disabilities Served under 504 Enroll.xlsx -> 95,635 schools, 14 columns
+race504: saved race504_2011-12.csv.gz: 95,635 schools, 48 count columns: SCH_ENR_AM_M SCH_ENR_AS_M SCH_ENR_HI_M SCH_ENR_BL_M SCH_ENR_WH_M SCH_ENR_HP_M SCH_ENR_TR_M TOT_ENR_M TOT_IDEAENR_M TOT_504ENR_M SCH_ENR_AM_F SCH_ENR_AS_F SCH_ENR_HI_F SCH_ENR_BL_F SCH_ENR_WH_F SCH_ENR_HP_F SCH_ENR_TR_F TOT_ENR_F TOT_IDEAENR_F TOT_504ENR_F SCH_IDEAENR_AM_M SCH_IDEAENR_AS_M SCH_IDEAENR_HI_M SCH_IDEAENR_BL_M SCH_IDEAENR_WH_M SCH_IDEAENR_HP_M SCH_IDEAENR_TR_M SCH_IDEAENR_AM_F SCH_IDEAENR_AS_F SCH_IDEAENR_HI_F SCH_IDEAENR_BL_F SCH_IDEAENR_WH_F SCH_IDEAENR_HP_F SCH_IDEAENR_TR_F SCH_504ENR_AM_M SCH_504ENR_AS_M SCH_504ENR_HI_M SCH_504ENR_BL_M SCH_504ENR_WH_M SCH_504ENR_HP_M SCH_504ENR
