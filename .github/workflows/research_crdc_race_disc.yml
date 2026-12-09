@@ -22,10 +22,10 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-          - {year: "2009-10", flags: ""}
-          - {year: "2011-12", flags: "--race504"}
+          - {year: "2009-10", flags: "--rebuild"}
+          - {year: "2011-12", flags: "--race504 --rebuild"}
           - {year: "2013-14", flags: "--race504"}
-          - {year: "2015-16", flags: ""}
+          - {year: "2015-16", flags: "--rebuild"}
           - {year: "2017-18", flags: ""}
           - {year: "2020-21", flags: ""}
           - {year: "2021-22", flags: ""}
