@@ -25,6 +25,10 @@ QUERIES = ["bmaintenancedistrict", "Maintenance of Effort Reduction", "Coordinat
 BASE = "https://data.ed.gov/dataset/8b48c377-6361-4c2f-bc38-4afc4e5be46c/resource/"
 # Addresses as listed on catalog-beta.data.gov (checked 2026-12-09); 2020-21 is published as xlsx
 KNOWN = {
+    "2009-10": "8e4938b2-47c2-468b-90f7-ec3ee3726c62/download/bmaintenancedistrict2009-10.csv",
+    "2010-11": "e10dc86d-7088-4c48-ace3-eacbec2f7675/download/bmaintenancedistrict2010-11.csv",
+    "2011-12": "a347be28-4e21-4cf4-ab62-f3fc49bbcba6/download/bmaintenancedistrict2011-12.csv",
+    "2012-13": "c30c2620-1e4d-4f29-9281-f12325511e33/download/bmaintenancedistrict2012-13.csv",
     "2013-14": "c32b1aee-32fa-4887-a204-b3e04788f4a6/download/bmaintenancedistrict2013-14.csv",
     "2014-15": "b4596f90-5a36-4f8e-a600-fe882468d738/download/bmaintenancedistrict2014-15.csv",
     "2015-16": "e18cb9f5-77b5-4464-88b2-875a57a55983/download/bmaintenancedistrict2015-16.csv",

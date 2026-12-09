@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/research_sigdisp.yml", "research/sigdisp_extract.py"]
+    paths: [".github/workflows/research_sigdisp.yml", "research/sigdisp_extract.py", "research/race504_any.py"]
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas requests
       - run: python research/sigdisp_extract.py
+      - name: CRDC by race, other years
+        run: python research/race504_any.py 2015-16 2011-12 2023-24 2013-14 || echo "some years did not download"
       - name: Save the files
         run: |
           git config user.name "github-actions[bot]"
