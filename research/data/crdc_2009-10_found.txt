@@ -1,13 +1,1 @@
-downloaded https://civilrightsdata.ed.gov/assets/ocr/docs/2009-10-crdc-data.zip (586,581,575 bytes)
-2009-10: 101 csv/xlsx files outside LEA folders
-  255 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
-  disc: 2009-12 Public Use File/CRDC -collected data/School/Pt 2-Discipline of Students with Disabilities/CRDC-data_SCH_Pt 2-Dis of Stud with Dis_Pt 2-Students W Dis Expulsions under zero-tolerance policies.xlsx -> 72,166 schools, 28 columns
-  255 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
-  disc: 2009-12 Public Use File/CRDC -collected data/School/Pt 2-Discipline of Students with Disabilities/CRDC-data_SCH_Pt 2-Dis of Stud with Dis_Pt 2-Students W Dis Expulsions with educational services.xlsx -> 72,166 schools, 28 columns
-  255 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
-  disc: 2009-12 Public Use File/CRDC -collected data/School/Pt 2-Discipline of Students with Disabilities/CRDC-data_SCH_Pt 2-Dis of Stud with Dis_Pt 2-Students W Dis Receiving only one out-of-school suspension.xlsx -> 72,166 schools, 28 columns
-  255 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
-  disc: 2009-12 Public Use File/CRDC -collected data/School/Pt 2-Discipline of Students with Disabilities/CRDC-data_SCH_Pt 2-Disc of Stud with Dis_Pt 2-Students W Dis Expulsions without educational services.xlsx -> 72,166 schools, 28 columns
-  255 COMBOKEY values not 12 digits; rebuilt from LEAID + SCHID
-  disc: 2009-12 Public Use File/CRDC -collected data/School/Pt 2-Discipline of Students with Disabilities/CRDC-data_SCH_Pt 2-Disc of Stud with Dis_Pt 2-Students W Dis Receiving more than 1 out-of-school suspension.xlsx -> 72,166 schools, 28 columns
-disc: saved disc_race_2009-10.csv.gz: 72,166 schools, 140 count columns: SCH_DISCWDIS_EXPZT_IDEA_AM_M_R5 SCH_DISCWDIS_EXPZT_IDEA_AS_M_R5 SCH_DISCWDIS_EXPZT_IDEA_HI_M_R5 SCH_DISCWDIS_EXPZT_IDEA_BL_M_R5 SCH_DISCWDIS_EXPZT_IDEA_WH_M_R5 TOT_DISCWDIS_EXPZT_IDEA_M_R5 SCH_DISCWDIS_EXPZT_IDEA_AM_F_R5 SCH_DISCWDIS_EXPZT_IDEA_AS_F_R5 SCH_DISCWDIS_EXPZT_IDEA_HI_F_R5 SCH_DISCWDIS_EXPZT_IDEA_BL_F_R5 SCH_DISCWDIS_EXPZT_IDEA_WH_F_R5 TOT_DISCWDIS_EXPZT_IDEA_F_R5 SCH_DISCWDIS_EXPZT_IDEA_AM_M SCH_DISCWDIS_EXPZT_IDEA_AS_M SCH_DISCWDIS_EXPZT_IDEA_HI_M SCH_DISCWDIS_EXPZT_IDEA_BL_M SCH_DISCWDIS_EXPZT_IDEA_WH_M SCH_DISCWDIS_EXPZT_IDEA_HP_M SCH_DISCWDIS_EXPZT_IDEA_TR_M TOT_DISCWDIS_EXPZT_
+disc_race_2009-10.csv.gz already exists; not rebuilt
