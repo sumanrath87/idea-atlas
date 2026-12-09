@@ -1,0 +1,48 @@
+name: Research extract - CRDC discipline of students with IEPs by race (EEPA study)
+
+# For each Civil Rights Data Collection year, downloads the public zip and keeps school counts of students with IEPs
+# given one or more out-of-school suspensions, and expulsions where published, by race and sex
+# (research/data/disc_race_<year>.csv.gz). For 2011-12 and 2013-14 also enrollment, IEP and 504 by race
+# (research/data/race504_<year>.csv.gz). Logs: research/data/crdc_<year>_found.txt. Nothing is published to the site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/research_crdc_race_disc.yml", "research/crdc_race_disc.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {year: "2009-10", flags: ""}
+          - {year: "2011-12", flags: "--race504"}
+          - {year: "2013-14", flags: "--race504"}
+          - {year: "2015-16", flags: ""}
+          - {year: "2017-18", flags: ""}
+          - {year: "2020-21", flags: ""}
+          - {year: "2021-22", flags: ""}
+          - {year: "2023-24", flags: ""}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests openpyxl
+      - run: python research/crdc_race_disc.py ${{ matrix.year }} ${{ matrix.flags }} || echo "extract failed"
+      - name: Save the files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in research/data/crdc_${{ matrix.year }}_found.txt research/data/crdc_${{ matrix.year }}_columns.txt research/data/disc_race_${{ matrix.year }}.csv.gz research/data/race504_${{ matrix.year }}.csv.gz; do
+            [ -f "$f" ] && git add "$f"
+          done
+          git commit -m "Research: CRDC IEP discipline by race ${{ matrix.year }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && break; sleep $((RANDOM % 30 + 10)); done
