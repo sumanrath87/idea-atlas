@@ -94,6 +94,15 @@ Figures describe what was reported; they are not grades or rankings. This is gen
 IDEA Part B child count, educational environments and exiting files (U.S. Department of Education); Civil Rights Data Collection 2023–24;
 NCES Common Core of Data; Census Bureau school finance survey and Small Area Income and Poverty Estimates.
 
+## Common questions
+- What is IDEA Atlas? A free website with plain-language special education data for every U.S. school district: students with IEPs and Section 504 plans, where they learn, graduation, discipline, funding and child poverty.
+- Who made it? Suman Rath, Ph.D., assistant professor of special education leadership at Montclair State University.
+- Does it rank districts? No. Figures describe what districts reported and compare each with the typical district in its state; they are not grades.
+- Is it in Spanish? Yes: {es}/es/
+
+## In the news
+- [CEEL Professor Creates Free Tool to Make Special Education Data More Accessible](https://inside.montclair.edu/news/ceel-professor-creates-free-tool-make-special-education-data-more-accessible): Inside Montclair, November 17, 2026
+
 ## Citation
 Rath, S. (2026). IDEA Atlas: Special education data for every U.S. school district. https://doi.org/10.5281/zenodo.24083644
 """

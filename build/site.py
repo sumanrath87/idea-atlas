@@ -847,6 +847,48 @@ def dataset_ld() -> str:
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
+HOME_QA = [
+    [
+        "How do I find special education data for my school district?",
+        "Type the district's name, city or ZIP code in the search box. Each district page shows how many students have IEPs or Section 504 plans, where they learn, graduation, discipline and funding, with each figure explained in a sentence."
+    ],
+    [
+        "What does “per 100 students” mean?",
+        "It is the number of students out of every 100 enrolled. “12 of every 100 students have an IEP” means about 12% of the district’s students receive special education."
+    ],
+    [
+        "How does my district compare with others?",
+        "Every district page compares each figure with the typical district in the same state. The Compare page puts two to four districts side by side."
+    ],
+    [
+        "Which years are the data from?",
+        "The figures are the newest federal data available, mostly from the 2024–25 and 2023–24 school years. Each figure shows its own year and source."
+    ],
+    [
+        "Is a high or low number good or bad?",
+        "Not by itself. The figures describe what districts reported, not how well they serve students. The guides explain what each measure can and cannot tell you and what questions to ask at an IEP meeting."
+    ],
+    [
+        "Can I read the atlas in Spanish?",
+        "Yes. The full atlas is in Spanish at es.atlas.sumanrath.org."
+    ]
+]
+
+
+def home_faq_html() -> str:
+    items = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in HOME_QA)
+    items = items.replace("es.atlas.sumanrath.org.</p>", '<a href="https://es.atlas.sumanrath.org/es/">es.atlas.sumanrath.org</a>.</p>')
+    items = items.replace("The guides explain", f'The <a href="{BASE}guides/">guides</a> explain')
+    items = items.replace("The Compare page", f'The <a href="{BASE}compare/">Compare page</a>')
+    return f'<section aria-labelledby="faq-h" class="faq">\n  <h2 id="faq-h">Questions families and educators ask</h2>\n  {items}\n</section>'
+
+
+def home_faq_ld() -> str:
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_QA]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
 def home_page(n: int) -> str:
     body = f"""
 {pwa.home_line("en", BASE)}
@@ -937,10 +979,12 @@ See the <a href="{BASE}methods/#sources">sources and years</a>.</p>
   and they cannot show the quality of a district's services. A family's own experience, and the district's own reports, add what numbers cannot.</p>
   <p>Read the <a href="{BASE}methods/">methods and sources</a> to see how each figure is made and what it leaves out.</p>
 </section>
+
+{home_faq_html()}
 """
     return page("Special education data for every U.S. school district", body,
                 desc="Search any U.S. school district by ZIP code to see federal special education data: students served, settings, graduation, discipline, Section 504, funding, and poverty.",
-                path=BASE, scripts=("maplibre-gl.js", "atlas.js"), styles=("maplibre-gl.css",), alt=BASE + "es/", extra_head=dataset_ld())
+                path=BASE, scripts=("maplibre-gl.js", "atlas.js"), styles=("maplibre-gl.css",), alt=BASE + "es/", extra_head=dataset_ld() + home_faq_ld())
 
 
 def table_page() -> str:
