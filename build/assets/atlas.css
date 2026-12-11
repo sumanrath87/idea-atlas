@@ -1222,3 +1222,13 @@ details.fold > summary h2::after { content: " \25B8"; font-size: .7em; color: va
 details.fold[open] > summary h2::after { content: " \25BE"; }
 details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media print { details.fold > *:not(summary) { display: block; } }
+
+/* Schools table sorter and name filter (atlas.js) */
+.sch-tools { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: .6rem 0; }
+.sch-tools select, .sch-tools input { font: inherit; padding: .3rem .4rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--panel, #fff); color: inherit; max-width: 100%; }
+.sch-tools .sr-live { flex-basis: 100%; margin: 0; font-size: .9em; color: var(--muted); min-height: 1.2em; }
+table.sch th .sortb { all: unset; cursor: pointer; display: inline; }
+table.sch th .sortb:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+table.sch th[aria-sort="descending"] .sortb::after { content: " \25BE"; }
+table.sch th[aria-sort="ascending"] .sortb::after { content: " \25B4"; }
+@media print { .sch-tools { display: none; } }

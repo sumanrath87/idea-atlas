@@ -2651,3 +2651,69 @@
     document.querySelectorAll("details.fold").forEach(function (d) { d.open = true; });
   });
 })();
+
+/* Schools in this district: sort the table by any column, and filter by name when there are many schools.
+   Built only when JavaScript runs, so nothing is shown that does not work. Every change is spoken through a live region. */
+(function () {
+  var T = {
+    en: { sortBy: 'Sort by', cols: ['School name', 'Students', 'With IEPs, per 100 students', 'Suspended out of school, per 100 students with IEPs', 'Students with IEPs physically restrained'],
+          hi: 'highest first', lo: 'lowest first', az: 'A to Z', za: 'Z to A', find: 'Find a school by name', shown: function (n, t) { return n === t ? 'Showing all ' + t + ' schools.' : 'Showing ' + n + ' of ' + t + ' schools.'; },
+          sorted: function (c, d) { return 'Sorted by ' + c + ', ' + d + '.'; }, none: 'No school matches that name.' },
+    es: { sortBy: 'Ordenar por', cols: ['Nombre de la escuela', 'Estudiantes', 'Con IEP, por cada 100 estudiantes', 'Suspendidos fuera de la escuela, por cada 100 estudiantes con IEP', 'Estudiantes con IEP sujetados físicamente'],
+          hi: 'de mayor a menor', lo: 'de menor a mayor', az: 'de la A a la Z', za: 'de la Z a la A', find: 'Buscar una escuela por nombre', shown: function (n, t) { return n === t ? 'Se muestran las ' + t + ' escuelas.' : 'Se muestran ' + n + ' de ' + t + ' escuelas.'; },
+          sorted: function (c, d) { return 'Ordenado por ' + c + ', ' + d + '.'; }, none: 'Ninguna escuela coincide con ese nombre.' }
+  };
+  function setup(table) {
+    var L = T[table.getAttribute('data-sort')] || T.en, tb = table.tBodies[0];
+    var rows = Array.prototype.slice.call(tb.rows); if (rows.length < 2) return;
+    rows.forEach(function (r, i) { r._i = i; r._n = r.cells[0].firstChild ? r.cells[0].firstChild.textContent.trim() : r.cells[0].textContent.trim(); });
+    var wrap = table.closest('.table-wrap') || table, box = document.createElement('div'); box.className = 'sch-tools';
+    var uid = 'st' + Math.random().toString(36).slice(2, 8);
+    var opts = '';
+    L.cols.forEach(function (c, i) {
+      if (i === 0) { opts += '<option value="0a">' + c + ', ' + L.az + '</option><option value="0d">' + c + ', ' + L.za + '</option>'; }
+      else { opts += '<option value="' + i + 'd">' + c + ', ' + L.hi + '</option><option value="' + i + 'a">' + c + ', ' + L.lo + '</option>'; }
+    });
+    var html = '<label for="' + uid + 's">' + L.sortBy + '</label> <select id="' + uid + 's">' + opts + '</select>';
+    var many = rows.length >= 12;
+    if (many) html += ' <label for="' + uid + 'f">' + L.find + '</label> <input type="search" id="' + uid + 'f" autocomplete="off">';
+    html += '<p class="sr-live" aria-live="polite" id="' + uid + 'l"></p>';
+    box.innerHTML = html; wrap.parentNode.insertBefore(box, wrap);
+    var sel = box.querySelector('select'), inp = box.querySelector('input'), live = box.querySelector('.sr-live');
+    sel.value = '1d'; // the table is built largest school first
+    var ths = table.tHead.rows[0].cells;
+    var cap = table.caption, cap0 = cap ? cap.textContent : '';
+    // Column headings become buttons, so a sort is one keystroke from the table too.
+    Array.prototype.forEach.call(ths, function (th, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'sortb'; b.textContent = th.textContent;
+      th.textContent = ''; th.appendChild(b);
+      b.addEventListener('click', function () {
+        var cur = th.getAttribute('aria-sort'), dir = i === 0 ? (cur === 'ascending' ? 'd' : 'a') : (cur === 'descending' ? 'a' : 'd');
+        sel.value = i + dir; apply(true);
+      });
+    });
+    function val(r, i) { if (i === 0) return r._n.toLowerCase(); var v = r.cells[i].getAttribute('data-v'); return v === '' || v == null ? null : +v; }
+    function apply(speak) {
+      var k = sel.value, i = k ? +k[0] : -1, asc = k && k[1] === 'a';
+      var order = rows.slice().sort(function (a, b) {
+        if (i < 0) return a._i - b._i;
+        var x = val(a, i), y = val(b, i);
+        if (x === null && y === null) return a._i - b._i; if (x === null) return 1; if (y === null) return -1;
+        var c = i === 0 ? x.localeCompare(y) : x - y; if (!asc) c = -c; return c || a._i - b._i;
+      });
+      var q = inp ? inp.value.trim().toLowerCase() : '', n = 0;
+      order.forEach(function (r) { var ok = !q || r._n.toLowerCase().indexOf(q) >= 0; r.hidden = !ok; if (ok) n++; tb.appendChild(r); });
+      if (cap) cap.textContent = k === '1d' ? cap0 : cap0.replace(/, (largest first|de la más grande a la más pequeña)/, '');
+      Array.prototype.forEach.call(ths, function (th, j) { if (j === i) th.setAttribute('aria-sort', asc ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
+      if (speak) {
+        var msg = i < 0 ? '' : L.sorted(L.cols[i], i === 0 ? (asc ? L.az : L.za) : (asc ? L.lo : L.hi)) + ' ';
+        live.textContent = msg + (n ? L.shown(n, rows.length) : L.none);
+      }
+    }
+    sel.addEventListener('change', function () { apply(true); });
+    ths[1].setAttribute('aria-sort', 'descending');
+    if (inp) { var t; inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { apply(true); }, 400); }); }
+  }
+  function init() { Array.prototype.forEach.call(document.querySelectorAll('table.sch[data-sort]'), setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

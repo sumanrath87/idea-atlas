@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-FOLD = {"s-el", "s-pre", "s-acc", "s-sup", "s-ceis", "s-fund", "s-comm", "s-state", "s-sch", "s-rpt", "s-faq", "s-more"}
+FOLD = {"s-el", "s-pre", "s-acc", "s-sup", "s-ceis", "s-fund", "s-comm", "s-state", "s-rpt", "s-faq", "s-more"}
 
 _OPEN = re.compile(r'<section\b[^>]*aria-labelledby="([^"]+)"[^>]*>')
 _TAG = re.compile(r"<(/?)section\b[^>]*>")

@@ -156,10 +156,15 @@ def section(leaid: str, lang: str, name: str, base: str) -> str:
         g = _grades(gr, es)
         g = f'<span class="sg">{E(g)}</span>' if g else ""
         vals = [_cnt(enr, es), _rate(iep, enr, es), _rate(oos, iep, es), _cnt(rp, es)]
-        tds = "".join(f'<td data-label="{E(short[i])}">{v}</td>' for i, v in enumerate(vals))
+        e_, i_, o_, r_ = _num(enr), _num(iep), _num(oos), _num(rp)
+        # Numbers for the sorter (atlas.js); empty when there is no figure, so those rows sort last.
+        nums = [e_, 100 * i_ / e_ if (e_ and i_ is not None and e_ >= MIN_N) else None,
+                100 * o_ / i_ if (i_ and o_ is not None and i_ >= MIN_N) else None, r_]
+        dv = lambda x: "" if x is None else f"{x:.4f}".rstrip("0").rstrip(".")
+        tds = "".join(f'<td data-label="{E(short[i])}" data-v="{dv(nums[i])}">{v}</td>' for i, v in enumerate(vals))
         body.append(f'<tr><th scope="row">{E(_NICE[0](sname))}{g}</th>{tds}</tr>')
     th = "".join(f'<th scope="col">{E(h)}</th>' for h in head)
-    table = (f'<div class="table-wrap" role="region" tabindex="0" aria-labelledby="sch-cap"><table class="profile sch">'
+    table = (f'<div class="table-wrap" role="region" tabindex="0" aria-labelledby="sch-cap"><table class="profile sch" data-sort="{'es' if es else 'en'}">'
              f'<caption id="sch-cap">{E(cap)}</caption><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
     import meaning
     mrows = []
