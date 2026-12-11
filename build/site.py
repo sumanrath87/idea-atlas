@@ -14,6 +14,7 @@ import json
 import os
 
 import abbrev
+import fold
 from typeset import typeset
 import math
 import re
@@ -723,9 +724,9 @@ def main() -> int:
     fast = os.environ.get("ATLAS_FAST")   # testing only: write a few hundred district pages
     for _, r in (d[d.state.isin(["NJ", "AL"])] if fast else d).iterrows():
         dr = detail.loc[r.leaid] if r.leaid in detail.index else None
-        write(f"district/{r.leaid}/index.html", district_page(r, st_med, nat_med, kids_of, by_id, dr, TRENDS.get(r.leaid)))
-        write(f"es/distrito/{r.leaid}/index.html", es_site.district_es(r, LAST_CD, st_med, BASE=BASE, page=page, fmt=fmt, STATUS=STATUS, pd=pd,
-                                                                       VERSION=VERSION, ATLAS_ORIGIN=ATLAS_ORIGIN))
+        write(f"district/{r.leaid}/index.html", fold.fold(district_page(r, st_med, nat_med, kids_of, by_id, dr, TRENDS.get(r.leaid))))
+        write(f"es/distrito/{r.leaid}/index.html", fold.fold(es_site.district_es(r, LAST_CD, st_med, BASE=BASE, page=page, fmt=fmt, STATUS=STATUS, pd=pd,
+                                                                       VERSION=VERSION, ATLAS_ORIGIN=ATLAS_ORIGIN)))
         n += 1
     import site_og
     n_og, n_new = site_og.make_all(OUT, ROOT / ".ogcache")

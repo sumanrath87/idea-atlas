@@ -1213,3 +1213,12 @@ ul.sd-key li { display: flex; align-items: center; gap: .4rem; }
 .sd-cap { font-size: .82rem; color: var(--ink-2); margin: .2rem 0 0; }
 @media (forced-colors: active) { svg.sd-strip, .sd-k { forced-color-adjust: none; } }
 @media print { .sd-scroll { overflow: visible; } }
+
+/* Folded district page sections (build/fold.py): the heading stays a heading inside the summary. */
+details.fold > summary { cursor: pointer; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary h2 { display: inline; }
+details.fold > summary h2::after { content: " \25B8"; font-size: .7em; color: var(--muted); }
+details.fold[open] > summary h2::after { content: " \25BE"; }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media print { details.fold > *:not(summary) { display: block; } }

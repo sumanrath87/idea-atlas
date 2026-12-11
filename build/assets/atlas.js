@@ -2632,3 +2632,22 @@
   }
   document.addEventListener("DOMContentLoaded", function () { initShared(); initMine(); initCopyCode(); initEmbed(); initMenu(); initDisplay(); initOnPage(); initFilters(); initTools(); initShare(); initTables(); initSearch(); initMap(); initTable(); initCompare(); initCharts(); initHistory(); initTimeline(); initHistoryCharts(); initHundred(); initAsk(); initQA(); initQAHelp(); initLike(); });
 })();
+
+// Folded district sections (build/fold.py): open the one a link points into, and open all before printing.
+(function () {
+  function openFor(hash) {
+    if (!hash) return;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    var d = el && el.closest ? el.closest("details.fold") : null;
+    if (d && !d.open) d.open = true;
+  }
+  openFor(location.hash);
+  window.addEventListener("hashchange", function () { openFor(location.hash); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute("href"));
+  });
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details.fold").forEach(function (d) { d.open = true; });
+  });
+})();
